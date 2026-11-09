@@ -1,0 +1,14 @@
+import { Composition } from "remotion";
+import { MusicVideoComposition } from "./Composition";
+import { durationInFrames } from "./lyricsData";
+
+export const Root = () => (
+  <Composition
+    id="MusicVideo"
+    component={MusicVideoComposition}
+    durationInFrames={durationInFrames}
+    fps={30}
+    width={1920}
+    height={1080}
+  />
+);

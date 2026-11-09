@@ -16,6 +16,10 @@ A <aspect, e.g. vertical 1080x1920>, <fps> fps music video for "<TITLE>" by <ART
 
 The story: <one sentence: before → turn → after>.
 
+## Aesthetic
+
+Archetype: `<one of the five in creative-direction.md>` — palette `<hexes>`, type `<faces>`, signatures in use `<list>`. The archetype owns the type and palette; at most one borrowed element from another archetype: `<which, or none>`.
+
 ## Color script (strict)
 
 - `color.ink <hex>` background, `color.night`, `color.paper` type, `color.ash` secondary, `color.smoke` ghost/lines.

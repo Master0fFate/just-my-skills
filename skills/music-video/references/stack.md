@@ -22,6 +22,8 @@ cp "<song file>" PROJECT/public/song.mp3  # create public/ first; keep the real 
 cd PROJECT && npm install
 ```
 
+The quick visualizer path skips this: copy `SKILL/templates/` (procedure in SKILL.md §3) — one self-contained composition, no scenes.
+
 Pinned versions (tested together): remotion / @remotion/cli / @remotion/three / @remotion/media-utils 4.0.539, react 19.3.1, three 0.186.1, @react-three/fiber 9.8.2, gsap 3.15.0, fonts from fontsource (Archivo Variable, Instrument Serif, JetBrains Mono). If a newer Remotion is out, keep all `remotion`/`@remotion/*` on the same exact version.
 
 Edit the top of `src/config.ts`: `meta` (title, artist), `AUDIO` (file name in public/), `ASPECT` ("9:16" | "16:9" | "1:1" | "4:5"), `FPS` (60, or 30 without a GPU), `HUD`, `ACCENT`, `WARM`. Everything else (WIDTH, HEIGHT, SAFE band, palette) derives from those. Edit the neutral colors there if the concept wants a light base. `npm run dev` opens Remotion Studio.
@@ -53,6 +55,8 @@ PROJECT/
 - **With librosa** (`python scripts/analyze.py [audio] [lyrics.csv]`): fills everything plus `curves.json` (`low`, `mid`, `high`, `rms`, `onset`, `energy`, 0..1 at 30 fps) and prints an energy map in 2-second rows. `lyrics.csv` columns: `id,section,text,start,end` (times as seconds or `mm:ss.mmm`; rows without a start are skipped). Convert LRC/SRT/VTT to this CSV yourself — read the file, write the CSV.
 - **Without librosa**: write song.json yourself. Duration: `npx remotion ffprobe public/song.mp3`. Lyrics from the user's file. If the user knows the BPM and when the first downbeat hits, generate `beats` as `offset + k * 60 / bpm` and `downbeats` as every 4th beat; otherwise leave both `[]` (then `pulse()` returns 0 and you use `useLevels()` for hits). Leave `curves.json` as shipped (zeros).
 - `src/data/words.json` (from `words.py`): `{ "<line id>": [{ "w": "word", "start": 8.14, "end": 8.45 }] }`. Without it, words are spread across each line by syllables automatically.
+
+The quick path (templates) instead uses frame-based cues in `src/lyricsData.ts`: `LyricCue[]` with `startFrame = (minutes × 60 + seconds) × FPS` — schema in `templates/Composition.tsx.template`.
 
 ## 3. Time and beats
 

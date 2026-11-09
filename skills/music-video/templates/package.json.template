@@ -1,0 +1,25 @@
+{
+  "name": "remotion-music-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio",
+    "still": "remotion still MusicVideo",
+    "render": "remotion render src/index.ts MusicVideo out/video.mp4 --crf=18 --pixel-format=yuv420p",
+    "check": "tsc -p ."
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.539",
+    "@remotion/media-utils": "4.0.539",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.539"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true
+  }
+}

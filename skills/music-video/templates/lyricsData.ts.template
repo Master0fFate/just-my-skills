@@ -1,0 +1,39 @@
+export type LyricSection =
+  | "intro"
+  | "verse"
+  | "pre-chorus"
+  | "chorus"
+  | "drop"
+  | "bridge"
+  | "breakdown"
+  | "outro";
+
+export type LyricMotion = "slam" | "slide" | "pop" | "stagger" | "float";
+
+export interface LyricCue {
+  id: number;
+  startFrame: number;
+  endFrame: number;
+  text: string;
+  adlib?: string;
+  section: LyricSection;
+  motion: LyricMotion;
+}
+
+export const meta = {
+  artist: "Artist",
+  title: "Song Title",
+  album: "Album",
+};
+
+export const bpm = 92;
+export const crt = true;
+export const chyron: [number, number] = [30, 240];
+
+export const lyrics: LyricCue[] = [
+  { id: 1, startFrame: 90, endFrame: 180, text: "First line of the song", section: "intro", motion: "float" },
+  { id: 2, startFrame: 180, endFrame: 300, text: "Second line of the song", section: "verse", motion: "slam" },
+  { id: 3, startFrame: 300, endFrame: 420, text: "Third line of the song", section: "chorus", motion: "stagger" },
+];
+
+export const durationInFrames = Math.max(1, ...lyrics.map((cue) => cue.endFrame));

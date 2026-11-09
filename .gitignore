@@ -4,6 +4,11 @@
 .codeviewer-mcp.sqlite*
 .latentcontext/
 .playwright-mcp/
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
 skills/angelcore-design/references/look/
 
 # Installed dependencies and Python caches

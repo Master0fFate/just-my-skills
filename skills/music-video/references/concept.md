@@ -2,6 +2,8 @@
 
 Read this before writing DIRECTION.md. The engine can render anything; what makes the result shareable is the concept. Work through the steps in order and write the answers down — vague concepts produce generic videos.
 
+Genre surface — archetype, palette, fonts, aspect, signatures — lives in `creative-direction.md`. Pick the archetype first, then do the story work below: that file is the surface, this one is the structure.
+
 ## Contents
 
 1. Read the song
