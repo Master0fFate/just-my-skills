@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-transparency="glass">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Floating profile · Borderless</title>
+  <link rel="stylesheet" href="./borderless.css">
+</head>
+<body class="bl-root bl-scene">
+  <main class="bl-profile bl-stack">
+    <section class="bl-card bl-hero bl-stack" aria-labelledby="profile-title">
+      <button class="bl-button bl-button--quiet bl-hero-edit" id="open-profile" type="button">Edit profile</button>
+      <img class="bl-avatar bl-avatar--hero" src="./portrait.svg" width="110" height="110" alt="">
+      <div class="bl-stack bl-stack--tight">
+        <h1 id="profile-title" dir="auto">fate</h1>
+        <p class="bl-text-secondary" id="profile-bio" dir="auto">wassup</p>
+      </div>
+      <nav class="bl-cluster bl-socials" aria-label="Social profiles">
+        <a class="bl-button bl-button--quiet bl-icon-button" href="https://github.com/Master0fFate" aria-label="GitHub profile">
+          <svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+        </a>
+        <a class="bl-button bl-button--quiet bl-icon-button" href="https://open.spotify.com/user/therobergt" aria-label="Spotify profile">
+          <svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><g fill="none" stroke="var(--bl-inset-solid)" stroke-linecap="round"><path d="M6 9c4-1.2 8-1 12 1" stroke-width="1.8"/><path d="M7 12.4c3.3-.9 6.7-.5 9.7 1" stroke-width="1.5"/><path d="M8 15.5c2.7-.6 5.2-.3 7.5.8" stroke-width="1.4"/></g></svg>
+        </a>
+      </nav>
+    </section>
+
+    <section class="bl-card bl-card--compact bl-card--inset bl-account" aria-labelledby="account-title">
+      <img class="bl-avatar" src="./portrait.svg" width="52" height="52" alt="">
+      <div class="bl-stack bl-stack--tight">
+        <h2 id="account-title">Master0fFate</h2>
+        <p class="bl-text-muted">GitHub profile</p>
+      </div>
+      <a class="bl-button bl-button--quiet" href="https://github.com/Master0fFate">Profile<span class="bl-sr-only"> on GitHub</span></a>
+    </section>
+
+    <section class="bl-card bl-card--compact bl-card--inset bl-media" aria-labelledby="audio-title">
+      <img class="bl-cover" src="./cover.svg" width="60" height="60" alt="">
+      <div class="bl-stack bl-stack--tight bl-media-meta">
+        <h2 id="audio-title" dir="auto">Local audio</h2>
+        <label class="bl-sr-only" for="audio-seek">Seek audio</label>
+        <input class="bl-range" id="audio-seek" type="range" min="0" max="0" step="0.1" value="0" aria-describedby="audio-time audio-status" disabled>
+        <output class="bl-text-muted" id="audio-time" for="audio-seek" aria-live="off">— / —</output>
+      </div>
+      <div class="bl-media-actions">
+        <button class="bl-button bl-icon-button" id="play-audio" type="button" aria-label="Play audio" aria-describedby="audio-status" disabled>
+          <svg class="bl-icon" id="play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 11 7-11 7Z"/></svg>
+          <svg class="bl-icon" id="pause-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+        </button>
+        <div class="bl-volume">
+          <label class="bl-sr-only" for="audio-volume">Volume</label>
+          <input class="bl-range" id="audio-volume" type="range" min="0" max="1" step="0.01" value="0.7" disabled>
+          <output class="bl-sr-only" id="volume-value" for="audio-volume" aria-live="off">70%</output>
+        </div>
+      </div>
+      <p class="bl-media-status bl-text-muted bl-sr-only" id="audio-status" role="status">Choose a file to play. Audio stays local.</p>
+      <audio id="audio" preload="metadata"></audio>
+    </section>
+
+    <footer class="bl-specimen-footer bl-stack">
+      <div class="bl-cluster">
+        <button class="bl-button bl-button--quiet" id="open-appearance" type="button" aria-describedby="surface-status">Appearance</button>
+        <label class="bl-button bl-button--quiet bl-file-button" for="audio-file">
+          Choose audio
+          <input class="bl-sr-only" id="audio-file" type="file" accept="audio/*" aria-describedby="audio-status">
+        </label>
+      </div>
+      <p class="bl-text-muted" id="surface-status" role="status"></p>
+      <p class="bl-text-muted">Glass preview · local audio · original artwork stand-ins · edits reset on reload.</p>
+    </footer>
+  </main>
+
+  <dialog class="bl-dialog" id="profile-dialog" aria-labelledby="edit-title" aria-describedby="edit-description">
+    <div class="bl-stack">
+      <h2 id="edit-title">Edit profile</h2>
+      <p class="bl-text-secondary" id="edit-description">Changes stay in this page until reload.</p>
+      <form class="bl-stack" id="profile-form" novalidate>
+        <div class="bl-stack bl-stack--tight">
+          <label for="display-name">Display name</label>
+          <input class="bl-field" id="display-name" name="displayName" value="fate" required minlength="2" maxlength="60" autocomplete="off" aria-describedby="name-help name-error" autofocus>
+          <p class="bl-text-muted" id="name-help">Use 2–60 characters, not just spaces.</p>
+          <p class="bl-status bl-status--danger" id="name-error" hidden></p>
+        </div>
+        <div class="bl-stack bl-stack--tight">
+          <label for="bio">Bio</label>
+          <textarea class="bl-field" id="bio" name="bio" rows="3" maxlength="160" aria-describedby="bio-help bio-error">wassup</textarea>
+          <p class="bl-text-muted" id="bio-help">Optional, up to 160 characters.</p>
+          <p class="bl-status bl-status--danger" id="bio-error" hidden></p>
+        </div>
+        <div class="bl-cluster">
+          <button class="bl-button" type="submit">Save locally</button>
+          <button class="bl-button bl-button--quiet" id="close-profile" type="button">Close</button>
+        </div>
+        <p class="bl-status bl-status--success" id="save-result" role="status" aria-atomic="true"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="bl-dialog" id="appearance-dialog" aria-labelledby="appearance-title">
+    <div class="bl-stack">
+      <h2 id="appearance-title">Appearance</h2>
+      <div class="bl-stack bl-stack--tight">
+        <label for="theme">Theme</label>
+        <select class="bl-field" id="theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark" selected>Dark</option>
+        </select>
+      </div>
+      <div class="bl-stack bl-stack--tight">
+        <label for="transparency">Surface</label>
+        <select class="bl-field" id="transparency" aria-describedby="transparency-help">
+          <option value="system">System</option>
+          <option value="glass" selected>Glass</option>
+          <option value="reduce">Solid</option>
+        </select>
+        <p class="bl-text-muted" id="transparency-help">Glass preview starts with Glass selected. System follows your transparency preference. Glass opts into transparency even when your system reduces it. Solid always removes transparency, blur, and glow. Increased contrast, forced colors, or unsupported backdrop filters keep surfaces solid in every mode. Change Surface in Appearance; your system settings stay unchanged.</p>
+      </div>
+      <form method="dialog">
+        <button class="bl-button bl-button--quiet">Close</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    const root = document.documentElement;
+    const theme = document.getElementById('theme');
+    const transparency = document.getElementById('transparency');
+    const profileDialog = document.getElementById('profile-dialog');
+    const appearanceDialog = document.getElementById('appearance-dialog');
+    const form = document.getElementById('profile-form');
+    const displayName = document.getElementById('display-name');
+    const bio = document.getElementById('bio');
+    const nameError = document.getElementById('name-error');
+    const bioError = document.getElementById('bio-error');
+    const saveResult = document.getElementById('save-result');
+
+    function connectDialog(buttonId, dialog) {
+      const opener = document.getElementById(buttonId);
+      opener.addEventListener('click', () => dialog.showModal());
+      dialog.addEventListener('close', () => opener.focus());
+    }
+
+    connectDialog('open-profile', profileDialog);
+    connectDialog('open-appearance', appearanceDialog);
+    document.getElementById('close-profile').addEventListener('click', () => profileDialog.close());
+
+    theme.addEventListener('change', () => {
+      if (theme.value === 'system') root.removeAttribute('data-theme');
+      else root.dataset.theme = theme.value;
+    });
+
+    const reducedTransparency = matchMedia('(prefers-reduced-transparency: reduce)');
+    const increasedContrast = matchMedia('(prefers-contrast: more)');
+    const forcedColors = matchMedia('(forced-colors: active)');
+    const supportsGlass = CSS.supports('(backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))');
+    const surfaceStatus = document.getElementById('surface-status');
+
+    function syncSurfaceStatus() {
+      let message = '';
+      if (forcedColors.matches) message = 'Forced colors uses system surfaces.';
+      else if (increasedContrast.matches) message = 'Increased contrast keeps surfaces solid.';
+      else if (!supportsGlass) message = 'Backdrop filters unavailable; surfaces stay solid.';
+      else if (transparency.value === 'reduce') message = 'Solid surfaces selected in Appearance.';
+      else if (transparency.value === 'system' && reducedTransparency.matches) {
+        message = 'System reduces transparency. Choose Glass in Appearance to opt in.';
+      }
+      surfaceStatus.textContent = message;
+      surfaceStatus.hidden = !message;
+    }
+
+    transparency.addEventListener('change', () => {
+      if (transparency.value === 'system') root.removeAttribute('data-transparency');
+      else root.dataset.transparency = transparency.value;
+      syncSurfaceStatus();
+    });
+    for (const preference of [reducedTransparency, increasedContrast, forcedColors]) {
+      preference.addEventListener('change', syncSurfaceStatus);
+    }
+    syncSurfaceStatus();
+
+    function validateField(field, error, message) {
+      field.setCustomValidity(message);
+      error.textContent = message;
+      error.hidden = !message;
+      if (message) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+      return !message;
+    }
+
+    function validateName() {
+      const length = displayName.value.trim().length;
+      return validateField(displayName, nameError, length === 0 ? 'Enter a display name.' :
+        length < 2 || length > 60 ? 'Use 2–60 characters, not just spaces.' : '');
+    }
+
+    function validateBio() {
+      return validateField(bio, bioError, bio.value.length > 160 ? 'Use up to 160 characters.' : '');
+    }
+
+    displayName.addEventListener('input', () => {
+      saveResult.textContent = '';
+      if (displayName.hasAttribute('aria-invalid')) validateName();
+    });
+
+    bio.addEventListener('input', () => {
+      saveResult.textContent = '';
+      if (bio.hasAttribute('aria-invalid')) validateBio();
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const nameValid = validateName();
+      const bioValid = validateBio();
+      if (!nameValid || !bioValid) {
+        saveResult.textContent = '';
+        (nameValid ? bio : displayName).focus();
+        return;
+      }
+      document.getElementById('profile-title').textContent = displayName.value.trim();
+      document.getElementById('profile-bio').textContent = bio.value.trim();
+      saveResult.textContent = 'Updated for this page only. Nothing was sent to a server.';
+    });
+
+    const audio = document.getElementById('audio');
+    const fileInput = document.getElementById('audio-file');
+    const audioTitle = document.getElementById('audio-title');
+    const audioStatus = document.getElementById('audio-status');
+    const playButton = document.getElementById('play-audio');
+    const playIcon = document.getElementById('play-icon');
+    const pauseIcon = document.getElementById('pause-icon');
+    const seek = document.getElementById('audio-seek');
+    const time = document.getElementById('audio-time');
+    const volume = document.getElementById('audio-volume');
+    const volumeValue = document.getElementById('volume-value');
+    let audioUrl = '';
+    let ready = false;
+    audio.volume = Number(volume.value);
+
+    function setAudioStatus(message, error = false) {
+      audioStatus.textContent = message;
+      audioStatus.classList.toggle('bl-sr-only', !error);
+      audioStatus.classList.toggle('bl-status--danger', error);
+    }
+
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds)) return '—';
+      const total = Math.max(0, Math.floor(seconds));
+      return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+    }
+
+    function syncPlayback() {
+      const playing = !audio.paused && !audio.ended;
+      playButton.setAttribute('aria-label', playing ? 'Pause audio' : 'Play audio');
+      playIcon.toggleAttribute('hidden', playing);
+      pauseIcon.toggleAttribute('hidden', !playing);
+      playButton.disabled = !ready;
+      volume.disabled = !ready;
+    }
+
+    function syncTime() {
+      const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+      seek.disabled = !ready || !duration;
+      seek.max = String(duration);
+      seek.value = String(duration ? audio.currentTime : 0);
+      seek.setAttribute('aria-valuetext', duration ? `${formatTime(audio.currentTime)} of ${formatTime(duration)}` : 'No audio loaded');
+      time.value = duration ? `${formatTime(audio.currentTime)} / ${formatTime(duration)}` : '— / —';
+    }
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+      ready = false;
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      if (audioUrl) URL.revokeObjectURL(audioUrl);
+      audioUrl = URL.createObjectURL(file);
+      audioTitle.textContent = file.name;
+      setAudioStatus('Loading local audio.');
+      audio.src = audioUrl;
+      syncPlayback();
+      syncTime();
+      audio.load();
+      fileInput.value = '';
+    });
+
+    audio.addEventListener('loadedmetadata', syncTime);
+    audio.addEventListener('durationchange', syncTime);
+    audio.addEventListener('timeupdate', syncTime);
+    audio.addEventListener('canplay', () => {
+      ready = true;
+      syncPlayback();
+      syncTime();
+      if (audio.paused) setAudioStatus('Ready. Press Play to listen. Nothing is uploaded.');
+    });
+    audio.addEventListener('play', () => {
+      syncPlayback();
+      setAudioStatus('Playing local audio.');
+    });
+    audio.addEventListener('pause', () => {
+      syncPlayback();
+      if (ready) setAudioStatus(audio.ended ? 'Playback ended.' : 'Paused.');
+    });
+    audio.addEventListener('ended', () => {
+      syncPlayback();
+      syncTime();
+      setAudioStatus('Playback ended.');
+    });
+    audio.addEventListener('error', () => {
+      ready = false;
+      syncPlayback();
+      seek.disabled = true;
+      seek.max = '0';
+      seek.value = '0';
+      seek.setAttribute('aria-valuetext', 'Audio unavailable');
+      time.value = '— / —';
+      setAudioStatus('Cannot play this file. Use Choose audio below to select another file.', true);
+    });
+
+    playButton.addEventListener('click', async () => {
+      if (!audio.paused) {
+        audio.pause();
+        return;
+      }
+      const source = audioUrl;
+      try {
+        await audio.play();
+      } catch {
+        if (source === audioUrl) {
+          syncPlayback();
+          setAudioStatus('Playback could not start. Try Play again or use Choose audio below.', true);
+        }
+      }
+    });
+
+    seek.addEventListener('input', () => {
+      audio.currentTime = Number(seek.value);
+      syncTime();
+    });
+
+    volume.addEventListener('input', () => {
+      audio.volume = Number(volume.value);
+    });
+
+    audio.addEventListener('volumechange', () => {
+      volume.value = String(audio.volume);
+      volumeValue.value = `${Math.round(audio.volume * 100)}%`;
+    });
+
+    window.addEventListener('pagehide', () => {
+      audio.pause();
+      if (audioUrl) {
+        URL.revokeObjectURL(audioUrl);
+        audioUrl = '';
+      }
+    });
+  </script>
+</body>
+</html>

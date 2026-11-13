@@ -1,6 +1,6 @@
 # Skill pack
 
-Eleven primary skills. Nine on-demand Sexyness playbooks. One owner per job.
+Twelve primary skills. Nine on-demand Sexyness playbooks. One owner per job.
 Use the smallest route that produces the requested result; do not stack general
 planning, audit, and polish loops on every task.
 
@@ -10,6 +10,7 @@ planning, audit, and polish loops on every task.
 | --- | --- | --- |
 | [adaptive-orchestrator](adaptive-orchestrator/SKILL.md) | Coordinate useful independent workers, integrate evidence, verify results | Add a team to simple work or replace the task owner |
 | [angelcore-design](angelcore-design/SKILL.md) | Angel Core 2026: hard-edged monochrome UI with chiaroscuro whitewashed light, strict duotone, ornaments, serif voice, dither, and terminal rules | Pastel angelcore, generic dark UI, or a mandatory mascot/layout |
+| [borderless-design](borderless-design/SKILL.md) | Floating slate-glass UI: translucent panels, backdrop blur, ambient depth, restrained glow, accessible states, and light/dark themes | Removing keyboard focus, opaque-only minimalism, or imposing glass on an existing brand |
 | [calibrate-how-we-work](calibrate-how-we-work/SKILL.md) | Explicit interview and approved durable collaboration profile | Ordinary task questions or unsolicited profiling |
 | [deep-work](deep-work/SKILL.md) | Explicitly requested high-effort work: three candidate attempts, three challenge reviews, repair, and a fresh acceptance check | A default for ordinary requests or a stand-in for real verification |
 | [explain](explain/SKILL.md) | Beginner explanations and useful visual HTML artifacts | Forced insults, mandatory files, or media-generation substitutes |
