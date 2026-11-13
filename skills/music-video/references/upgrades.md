@@ -1,65 +1,63 @@
-# Checking the machine and offering upgrades
+# Capabilities, not an upgrade questionnaire
 
-This skill gets shared, so never assume what's installed. Probe, then offer upgrades in one question, then build with whatever the user picks. Every upgrade is optional; the video is still full quality without them, just less exact.
+Load only when a chosen shot or verification step needs a capability. Start with available tools and build autonomously. Do not interrupt every project with a multi-select installation offer, require an image plugin, or imply a procedural film is an inferior fallback.
 
-## 1. Probe (plain commands, read-only)
+## Check the relevant tools
 
-| What | Command | Notes |
-|---|---|---|
-| Node (required, ≥ 18) | `node -v` | Missing → ask the user to install Node LTS from nodejs.org, then continue. |
-| Python | `python3 --version` (macOS/Linux), `python --version` or `py --version` (Windows) | Use whichever answers. Don't pass `-I` when running scripts later; user site-packages must load. |
-| librosa | `python -c "import librosa, numpy; print(librosa.__version__)"` | Beat-analysis upgrade already present if this prints a version. |
-| Whisper stack | `python -c "import torch, transformers; print(torch.__version__, torch.cuda.is_available())"` | Word-timing upgrade present if it prints; `True` means a usable GPU. |
-| GPU | Windows: `powershell -NoProfile -Command "Get-CimInstance Win32_VideoController \| Select-Object -ExpandProperty Name"` · macOS: `system_profiler SPDisplaysDataType \| grep -i chipset` · Linux: `nvidia-smi -L` or `lspci \| grep -iE "vga\|3d"` | No discrete GPU → suggest 30 fps and lighter 3D. |
-| ffmpeg (full build) | `ffmpeg -version` | Needed for contact sheets and fades in exports. Remotion's bundled one (`npx remotion ffmpeg`) only scales and encodes. |
-| Image generation | look at your own tool list for an image tool (`generate_image`, imagegen, …) | If one exists, test it with one small image before planning plates around it. |
-| Subagents | is an Agent/Task tool available? | Decides parallel vs. solo build. |
+Read the project's manifest/lockfile and the installed CLI's help before assuming compatibility. These foundations pin Remotion packages to `4.0.539` and React/React DOM to `19.3.1`; keep the exact versions aligned. Check the Node requirement of that installed stack rather than copying an old blanket minimum. Official environment guidance: [Remotion setup](https://www.remotion.dev/docs).
 
-Chrome is not needed: Remotion downloads its own headless Chrome on first render.
-
-## 2. The offer (one question)
-
-Ask once, multi-select, plain words, recommendation first. Skip options that are already installed. Example wording:
-
-- **Beat-locked editing (recommended)** — "Analyzes the song so every cut and hit lands exactly on the beat. Installs librosa for Python (~100 MB)." → `python -m pip install --user librosa numpy soundfile`
-- **Exact word timing** — "Words pop the instant they're sung instead of being spread across the line. Installs torch + transformers (~2–3 GB) and downloads a ~1.6 GB Whisper model on first run; ~10 min per song on CPU." → `python -m pip install --user torch transformers numpy librosa`
-- **ffmpeg** — "Lets me make contact sheets while reviewing and fade the end of the short cut. Small install." → Windows `winget install --id Gyan.FFmpeg -e`, macOS `brew install ffmpeg`, Linux `sudo apt install ffmpeg` (or the distro's package manager).
-- **Photo backgrounds** — "Adds cinematic photo plates behind some scenes using a local image model on your GPU. Installs the free imagegen-cc plugin (by this skill's author) and a 7–18 GB model; needs a Claude Code restart." → see §3
-- **None — build with what's here.**
-
-If Python itself is missing, mention that installing Python 3 (python.org, or the OS package manager) unlocks the first two, and let the user decide.
-
-Run install commands only after a clear yes. If an install fails, say so with the error and fall back; don't loop on it.
-
-## 3. imagegen-cc
-
-Repo: https://github.com/Master0fFate/imagegen-cc — local models via stable-diffusion.cpp (picks a model that fits the GPU), or the user's ComfyUI, or an OpenAI-compatible image API.
+Useful read-only probes, only as needed:
 
 ```bash
-claude plugin marketplace add Master0fFate/imagegen-cc
-claude plugin install imagegen-cc@imagegen-cc
+node --version
+npm --version
+python --version
+ffmpeg -version
 ```
 
-Then the user restarts Claude Code and runs `/imagegen-cc:setup` (opens a local page: Local models → pick the "Best fit" model → Install, then Backends → Test). Slash commands are for the user to type. The image tools only appear after the restart, so offer two paths: pause and resume after setup (the project folder keeps all progress), or keep building procedurally now and add plates on the next run.
+Use `python3` or `py` instead when that is the available interpreter. Probe an optional dependency with that same interpreter:
 
-## 4. What each choice changes
+```bash
+python -c "import librosa, numpy; print(librosa.__version__)"
+python -c "import torch, transformers; print(torch.__version__, transformers.__version__, torch.cuda.is_available())"
+```
 
-| Situation | Build approach |
-|---|---|
-| librosa available | `analyze.py` → beat grid + curves + energy map. Cuts with `cutBefore()`, hits with `pulse()`, levels with `curve()`. |
-| No librosa | Write `song.json` yourself (stack.md §2). Ask for BPM + first downbeat if the user knows them (producers usually do) to build a grid; otherwise `useLevels()` drives hits and cuts sit on lyric starts. |
-| Whisper available | `words.py` in the background → `words.json`; words land on the syllable. |
-| No Whisper | Syllable-weighted words within each timed line (automatic). |
-| Lyrics are plain text, no timing | Whisper can time them: run it over the whole song and match the known lines (adapt `words.py`: transcribe in ~30 s windows, align the full word list, derive line start/end). No Whisper → ask for a timed file (LRC/SRT from any lyric or subtitle tool), or place lines per section by ear from the energy map and say that timing is approximate. |
-| No lyrics at all | Visual-only video on the beat and energy; titles from the song name. Never invent or fetch lyrics. |
-| Image generation on | Generate all plates before building scenes (production.md §1). |
-| Image generation off | Fully procedural scenes. |
-| No system ffmpeg | Review with individual stills; exports via `npx remotion ffmpeg` with the clip ending on a scene cut (no fades). |
-| No subagents | Build scenes yourself in order of impact. |
-| No GPU | 30 fps, fewer 3D scenes, longer render. |
+A successful import does not prove model availability, enough memory, good singing recognition, or render throughput. Likewise a GPU's presence does not dictate frame rate. Default to 30 fps unless the chosen visual language or destination justifies another rate. Measure the difficult scene before increasing complexity.
 
-## 5. Caches to mention at hand-off
+## Optional rhythm analysis
 
-- Whisper model in the Hugging Face cache (`~/.cache/huggingface`, ~1.6 GB).
-- Remotion's headless Chrome under the project's `node_modules/.remotion`.
-- imagegen-cc models live in the plugin's data folder and leave with its own uninstall.
+If suitable Python packages already exist, `assets/analyze.py` can be copied into the new project's `scripts/` and used to propose tempo, beat/downbeat candidates, band curves, and an energy map. Inspect its inputs and output paths first: it writes the full route's `src/data/song.json` and `curves.json`, replacing existing data there.
+
+```bash
+python scripts/analyze.py public/track.wav lyrics.csv
+```
+
+The lyric CSV is optional for a visual-only build; a nonexistent file results in no lyric rows. When supplied, its columns are `id,section,text,start,end`; provide valid start/end ranges and verify parser behavior against the actual script. Do not discard a trusted authored timing map merely to regenerate one.
+
+This script estimates beats and uses a four-beat phase heuristic for downbeats. Its low-band onsets are kick candidates, not instrument classification. It does not guarantee exact beats, actual snares, meter, or semantic sections. Review important events, handle empty/uncertain output, and do not extend a tempo hypothesis into unsupported certainty. Preserve the independently verified source duration in the final data.
+
+Without analysis, author `song.json` directly from the recording and available cues. Use no beat grid when unknown. Visual-only phrase choreography does not require an installation.
+
+## Optional word estimates
+
+`assets/words.py` consumes existing timed, verified lyric lines in full-route `song.json`; it is not a prerequisite for a non-lyric video and does not magically turn arbitrary text into checked alignment. It uses a Whisper model through Transformers, matches recognized words, and spreads unmatched runs. Its normalization/matching is language-sensitive and its output needs review, especially for singing, sustained vowels, layered vocals, line starts, and repeated words.
+
+If already provisioned and needed, copy it into `scripts/`, inspect the actual version and model requirements, then run with the recording and language code:
+
+```bash
+python scripts/words.py public/track.wav en
+```
+
+It writes `src/data/words.json`. Check fallback reports and important word cues; do not call those timings exact. Without alignment, use approximate line/word timing honestly, select fewer typographic events, or make a visual-only treatment. Model download size and runtime depend on the environment; do not promise fixed figures.
+
+## Media and review tools
+
+Use authorized local footage, images, or an existing generation tool when the concept benefits. No specific plugin, external service, or model installation is required. If generation is unavailable, redesign the mechanism using achievable materials rather than making setup homework. Generated assets still need quality and rights review.
+
+A system FFmpeg can help with contact sheets, decoding, and derivatives. Inspect available filters/codecs before prescribing a command; do not assume the bundled build has the same features. Without contact-sheet support, inspect separate Remotion stills and playable clips. Browser/download requirements also depend on the renderer's installed configuration; check [browser setup](https://www.remotion.dev/docs/renderer/ensure-browser).
+
+## Permission and fallback
+
+Ask before system-wide installs, paid operations, external uploads, or large model downloads. Explain only the capability actually needed and its known cost; do not guess download sizes, licensing thresholds, or completion times. If permission is declined or a dependency fails, report the specific limitation and choose a feasible direction. A missing render prerequisite is a real blocker to rendering, not permission to claim a finished file.
+
+Track any new downloads or project caches and mention material leftovers at handoff. Remove only temporary artifacts you created, never pre-existing models, user media, or another project's cache.

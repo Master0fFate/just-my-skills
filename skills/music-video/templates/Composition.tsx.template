@@ -1,334 +1,144 @@
-import React from "react";
+import "@fontsource-variable/archivo/wdth.css";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   AbsoluteFill,
-  interpolate,
-  spring,
+  Audio,
+  cancelRender,
+  continueRender,
+  delayRender,
+  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import {
-  bpm,
-  chyron,
-  crt,
-  lyrics,
-  meta,
-  type LyricCue,
-} from "./lyricsData";
+import { evaluateWorld, SpaceGoldDiscoBackground, type WorldState } from "./Background";
+import { lyrics, video, type LyricCue } from "./lyricsData";
 
-const getBeatMetrics = (frame: number, fps: number, bpm: number) => {
-  const framesPerBeat = (60 / bpm) * fps;
-  const beatTotal = frame / framesPerBeat;
-  const beatInBar = Math.floor(beatTotal % 4);
-  const beatProgress = (frame % framesPerBeat) / framesPerBeat;
-  const kickThump = Math.exp(-beatProgress * 4.5);
-  const snareSnap =
-    beatInBar === 1 || beatInBar === 3 ? Math.exp(-beatProgress * 6) : 0;
-  return { kickThump, snareSnap };
-};
+const fontHandle = delayRender("Loading Archivo");
+const fontReady = document.fonts
+  .load("700 100px 'Archivo Variable'")
+  .then((faces) => {
+    if (faces.length === 0) throw new Error("Archivo did not load");
+    continueRender(fontHandle);
+  })
+  .catch(cancelRender);
 
-const get3DShadow = (strokeColor: string, shadowColor: string) =>
-  [
-    `3px 3px 0 ${strokeColor}`,
-    `-3px -3px 0 ${strokeColor}`,
-    `3px -3px 0 ${strokeColor}`,
-    `-3px 3px 0 ${strokeColor}`,
-    `5px 5px 0 ${shadowColor}`,
-    `6px 6px 0 ${shadowColor}`,
-    `7px 7px 0 ${shadowColor}`,
-    "9px 9px 12px rgba(0,0,0,0.85)",
-  ].join(", ");
+const CueText = ({ cue, world }: { cue: LyricCue; world: WorldState }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const textRef = useRef<HTMLDivElement>(null);
+  const maximumSize = Math.min(width * (width < height ? 0.115 : 0.085), height * 0.105);
+  const [fontSize, setFontSize] = useState(maximumSize);
 
-const CrtScanlines: React.FC = () => (
-  <div
-    style={{
-      position: "absolute",
-      inset: 0,
-      pointerEvents: "none",
-      zIndex: 90,
-      background:
-        "repeating-linear-gradient(0deg, rgba(0,0,0,0.28) 0px, rgba(0,0,0,0.28) 1.5px, transparent 1.5px, transparent 3px)",
-      boxShadow: "inset 0 0 90px rgba(0,0,0,0.9)",
-      borderRadius: 16,
-    }}
-  />
-);
+  useLayoutEffect(() => {
+    const handle = delayRender("Fitting lyric");
+    let cancelled = false;
+    let pending = true;
+    const release = () => {
+      if (!pending) return;
+      pending = false;
+      continueRender(handle);
+    };
 
-const MtvChyron: React.FC<{ fps: number; frame: number }> = ({ fps, frame }) => {
-  const [start, end] = chyron;
-  if (frame < start || frame > end) return null;
+    fontReady
+      .then(() => {
+        if (cancelled || !textRef.current) return;
+        const element = textRef.current;
+        let low = 1;
+        let high = maximumSize;
+        for (let step = 0; step < 12; step++) {
+          const size = (low + high) / 2;
+          element.style.fontSize = `${size}px`;
+          if (element.scrollHeight > height * 0.72 || element.scrollWidth > element.clientWidth) {
+            high = size;
+          } else {
+            low = size;
+          }
+        }
+        element.style.fontSize = `${low}px`;
+        setFontSize(low);
+        release();
+      })
+      .catch(cancelRender);
 
-  const localFrame = frame - start;
-  const slideIn = spring({ frame: localFrame, fps, config: { damping: 14 } });
-  const slideOut = interpolate(
-    localFrame,
-    [end - start - 20, end - start],
-    [0, -400],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
-  );
-  const xPos = interpolate(slideIn, [0, 1], [-400, 32]) + slideOut;
+    return () => {
+      cancelled = true;
+      release();
+    };
+  }, [cue.text, height, maximumSize, width]);
+
+  const duration = cue.endFrame - cue.startFrame;
+  const entranceFrames = Math.min(Math.round(fps * 0.2), duration - 1);
+  const progress = entranceFrames <= 0
+    ? 1
+    : Math.min(1, (frame - cue.startFrame) / entranceFrames);
+  const remaining = (1 - progress) ** 3;
+  const unit = Math.min(width, height);
+  const entranceY = cue.motion === "rise" ? remaining * unit * 0.025 : 0;
+  const entranceScale = cue.motion === "scale" ? 1 - remaining * 0.06 : 1;
+  const kick = world.impulse;
+  const eventX = world.action === "rush" ? kick * unit * 0.018 : 0;
+  const eventY = world.action === "orbit" ? -kick * unit * 0.012 : 0;
+  const eventScale = world.action === "gather" ? 1 - kick * 0.035
+    : world.action === "burst" ? 1 + kick * 0.035
+      : 1;
+  const transform = `translate(${eventX}px, ${entranceY + eventY}px) scale(${entranceScale * eventScale})`;
+  let wordIndex = 0;
 
   return (
-    <div
-      style={{
-        position: "absolute",
-        bottom: 36,
-        left: 0,
-        transform: `translateX(${xPos}px)`,
-        display: "flex",
-        flexDirection: "column",
-        gap: 2,
-        zIndex: 80,
-        fontFamily: "'Helvetica Neue', Arial, sans-serif",
-      }}
-    >
-      <div style={{ background: "#000", color: "#FFF", padding: "4px 12px", fontSize: 16, fontWeight: 900 }}>
-        "{meta.title.toUpperCase()}"
-      </div>
-      <div style={{ background: "#000", color: "#FFE600", padding: "4px 12px", fontSize: 14, fontWeight: 900 }}>
-        {meta.artist.toUpperCase()}
-      </div>
-      {meta.album && (
-        <div style={{ background: "rgba(0,0,0,0.85)", color: "#CCC", padding: "3px 10px", fontSize: 11 }}>
-          {meta.album}
-        </div>
-      )}
-    </div>
-  );
-};
-
-const VuMeters: React.FC<{ frame: number; kick: number; snare: number }> = ({
-  frame,
-  kick,
-  snare,
-}) => {
-  const needle = (level: number, seed: number) => {
-    const wobble = Math.sin(frame * (0.7 + seed * 0.13)) * 0.12;
-    const v = Math.min(1, Math.max(0, level + wobble));
-    const angle = -34 + v * 68;
-
-    return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
       <div
+        ref={textRef}
         style={{
-          position: "relative",
-          width: 132,
-          height: 72,
-          background: "#0A0A0A",
-          borderRadius: 6,
-          border: "2px solid #2A2A2A",
-          overflow: "hidden",
+          width: width * 0.84,
+          fontFamily: "'Archivo Variable'",
+          fontWeight: 700,
+          fontSize,
+          lineHeight: 1.12,
+          letterSpacing: "-0.035em",
+          color: "#fff6df",
+          textShadow: "0 2px 18px rgba(0, 0, 0, 0.6)",
+          fontVariationSettings: "'wdth' 100",
+          textAlign: "center",
+          whiteSpace: "pre-wrap",
+          overflowWrap: "anywhere",
+          transform,
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            left: "50%",
-            bottom: 10,
-            width: 3,
-            height: 56,
-            background: "#FFB703",
-            transformOrigin: "50% 100%",
-            transform: `translateX(-50%) rotate(${angle}deg)`,
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            left: 0,
-            right: 0,
-            bottom: 4,
-            height: 4,
-            background: "#E63946",
-            opacity: 0.7,
-          }}
-        />
+        {cue.words?.length
+          ? cue.text.split(/(\s+)/u).map((token, index) => {
+              if (!token.trim()) return token;
+              const word = cue.words![wordIndex++];
+              return (
+                <span
+                  key={index}
+                  style={{
+                    opacity: frame >= word.startFrame ? 1 : 0,
+                    color: frame < word.endFrame ? "#fff6df" : "#d9c6a3",
+                  }}
+                >
+                  {token}
+                </span>
+              );
+            })
+          : cue.text}
       </div>
-    );
-  };
-
-  return (
-    <div
-      style={{
-        position: "absolute",
-        bottom: 36,
-        right: 40,
-        display: "flex",
-        gap: 10,
-        zIndex: 80,
-      }}
-    >
-      {needle(kick, 1)}
-      {needle(snare, 2)}
-    </div>
+    </AbsoluteFill>
   );
 };
 
 export const MusicVideoComposition = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  const { kickThump, snareSnap } = getBeatMetrics(frame, fps, bpm);
-
+  const { fps, width, height } = useVideoConfig();
+  const world = evaluateWorld(frame, fps);
   const active = lyrics.find(
-    (cue) => frame >= cue.startFrame && frame < cue.endFrame
+    (cue) => frame >= cue.startFrame && frame < cue.endFrame,
   );
-  const localFrame = active ? frame - active.startFrame : 0;
-  const duration = active ? active.endFrame - active.startFrame : 1;
-
-  const slam = spring({
-    frame: localFrame,
-    fps,
-    config: { mass: 0.6, damping: 9, stiffness: 220 },
-  });
-  const slide = spring({
-    frame: localFrame,
-    fps,
-    config: { damping: 14, stiffness: 100 },
-  });
-  const pop = spring({
-    frame: localFrame,
-    fps,
-    config: { damping: 8, stiffness: 250 },
-  });
-
-  const fadeOut = active
-    ? interpolate(localFrame, [duration - 6, duration], [1, 0], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-      })
-    : 0;
-
-  const motionStyle = (cue: LyricCue): React.CSSProperties => {
-    switch (cue.motion) {
-      case "slam":
-        return { transform: `scale(${2.5 - 1.5 * slam})` };
-      case "slide":
-        return { transform: `translateX(${-80 + 80 * slide}px)` };
-      case "pop":
-        return {
-          transform: `rotate(${-5 * (1 - pop)}deg) scale(${0.6 + 0.4 * pop})`,
-        };
-      case "float":
-        return {
-          transform: `translateY(${Math.sin(localFrame * 0.15) * 6}px)`,
-        };
-      default:
-        return {};
-    }
-  };
-
-  const lyricStyle: React.CSSProperties = {
-    fontSize: 64,
-    fontWeight: 900,
-    fontFamily: "'Impact', 'Arial Black', sans-serif",
-    color: "#FFF",
-    textTransform: "uppercase",
-    letterSpacing: 2,
-    textShadow: get3DShadow("#E11D48", "#000"),
-    margin: 0,
-  };
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#09090b", overflow: "hidden" }}>
-      {/* Layer 1 — reactive canvas */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          transform: `scale(${1 + kickThump * 0.03})`,
-          transformOrigin: "center",
-          backgroundImage: "radial-gradient(#27272a 1.5px, transparent 1.5px)",
-          backgroundSize: "24px 24px",
-          opacity: 0.35,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background:
-            "radial-gradient(circle at 50% 45%, rgba(225,29,72,0.22), transparent 60%)",
-          opacity: 0.3 + kickThump * 0.5,
-        }}
-      />
-
-      {/* Layer 2 — kinetic focal */}
-      {active && (
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "0 60px",
-            textAlign: "center",
-            opacity: fadeOut,
-          }}
-        >
-          {active.motion === "stagger" ? (
-            <h1 style={lyricStyle}>
-              {active.text.split(" ").map((word, i) => {
-                const wordSpring = spring({
-                  frame: Math.max(0, localFrame - i * 2),
-                  fps,
-                  config: { damping: 10, mass: 0.5, stiffness: 200 },
-                });
-                return (
-                  <span
-                    key={i}
-                    style={{
-                      display: "inline-block",
-                      transform: `scale(${wordSpring})`,
-                      margin: "0 8px",
-                    }}
-                  >
-                    {word}
-                  </span>
-                );
-              })}
-            </h1>
-          ) : (
-            <h1 style={{ ...lyricStyle, ...motionStyle(active) }}>
-              {active.text}
-            </h1>
-          )}
-
-          {active.adlib && (
-            <span
-              style={{
-                marginTop: 18,
-                fontSize: 28,
-                fontFamily: "cursive, sans-serif",
-                color: "#FACC15",
-                textShadow: "2px 2px 0 #000",
-                transform: "rotate(-3deg)",
-              }}
-            >
-              {active.adlib}
-            </span>
-          )}
-        </div>
-      )}
-
-      {/* Layer 3 — UI & lower-thirds */}
-      <MtvChyron fps={fps} frame={frame} />
-      <VuMeters frame={frame} kick={kickThump} snare={snareSnap} />
-      {snareSnap > 0.02 && (
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background: "#FFF",
-            opacity: 0.15 * snareSnap,
-            zIndex: 94,
-            pointerEvents: "none",
-          }}
-        />
-      )}
-
-      {/* Layer 4 — post-processing */}
-      {crt && <CrtScanlines />}
+    <AbsoluteFill style={{ backgroundColor: "#02040c", overflow: "hidden" }}>
+      {video.audioFile !== null && <Audio src={staticFile(video.audioFile)} />}
+      <SpaceGoldDiscoBackground frame={frame} fps={fps} width={width} height={height} world={world} />
+      {active && <CueText key={active.id} cue={active} world={world} />}
     </AbsoluteFill>
   );
 };

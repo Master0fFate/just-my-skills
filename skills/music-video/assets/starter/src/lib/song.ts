@@ -8,7 +8,7 @@ export type CurveName = keyof typeof curveData;
 
 export const DURATION = song.duration;
 export const BPM = song.bpm;
-export const BEAT = 60 / song.bpm;
+export const BEAT = song.bpm > 0 ? 60 / song.bpm : 0;
 export const beats: readonly number[] = song.beats;
 export const downbeats: readonly number[] = song.downbeats;
 
@@ -31,17 +31,18 @@ const lastAtOrBefore = (list: readonly number[], t: number) => {
 const gridAt = (list: readonly number[], t: number, span: number) => {
   if (list.length === 0) return { index: -1, start: 0, since: Infinity, until: Infinity, phase: 0 };
   const index = lastAtOrBefore(list, t);
-  const start = index < 0 ? list[0] - span : list[index];
-  const next = list[index + 1] ?? start + span;
+  if (index < 0) return { index, start: list[0], since: Infinity, until: list[0] - t, phase: 0 };
+  const start = list[index];
+  const next = list[index + 1] ?? (span > 0 ? start + span : Infinity);
   const since = t - start;
-  return { index, start, since, until: next - t, phase: Math.min(1, since / (next - start)) };
+  return { index, start, since, until: Math.max(0, next - t), phase: Number.isFinite(next) && next > start ? Math.min(1, since / (next - start)) : 0 };
 };
 
 export const beatAt = (t: number) => gridAt(beats, t, BEAT);
 
 export const barAt = (t: number) => {
   const bar = gridAt(downbeats, t, BEAT * 4);
-  return { ...bar, beatInBar: Math.min(3, Math.floor(bar.phase * 4)) };
+  return { ...bar, beatInBar: bar.index < 0 ? -1 : Math.min(3, Math.floor(bar.phase * 4)) };
 };
 
 export const pulse = (t: number, decay = 9) => Math.exp(-Math.max(0, beatAt(t).since) * decay);
@@ -51,7 +52,8 @@ export const barPulse = (t: number, decay = 5) => Math.exp(-Math.max(0, barAt(t)
 export const nearestBeat = (t: number) => {
   if (beats.length === 0) return t;
   const index = lastAtOrBefore(beats, t);
-  const before = beats[Math.max(0, index)];
+  if (index < 0) return beats[0];
+  const before = beats[index];
   const after = beats[Math.min(beats.length - 1, index + 1)];
   return t - before <= after - t ? before : after;
 };
@@ -89,7 +91,7 @@ const spreadWords = (text: string, start: number, end: number): Word[] => {
 
 const timedWords = wordData as Record<string, Word[]>;
 
-export const lines: Line[] = song.lyrics.map((entry) => ({
+export const lines: Line[] = song.lyrics.map((entry: Omit<Line, "words">) => ({
   ...entry,
   words: timedWords[String(entry.id)] ?? spreadWords(entry.text, entry.start, entry.end),
 }));

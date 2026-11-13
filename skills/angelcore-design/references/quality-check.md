@@ -7,10 +7,11 @@ and test method. A source-file scan is not a browser render. A browser render is
 not a user test. A contrast calculation is not a full accessibility audit.
 
 Use `../tools/audit.py` for local package, palette, and source-style checks.
-Use `../tests/browser_check.py` for the included web examples. Its `--offline`
-mode inlines the same trusted local assets when HTTP navigation is unavailable;
-that mode does not check HTTP asset loading. Use the unit tests
-for the renderer and terminal example. None of these tools proves visual appeal.
+The repository's [development checks](https://github.com/Master0fFate/just-my-skills/tree/main/tests/angelcore-design)
+include a browser check for the web examples and unit tests for the renderer and
+terminal example. Browser `--offline` mode inlines trusted local assets when HTTP
+navigation is unavailable; it does not check HTTP asset loading. None of these
+tools proves visual appeal.
 
 ## Hard failures
 

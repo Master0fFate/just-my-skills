@@ -1,10 +1,11 @@
-const FRAMES = { "9:16": [1080, 1920], "16:9": [1920, 1080], "1:1": [1080, 1080], "4:5": [1080, 1350] } as const;
+const FRAMES = { "9:16": [1080, 1920], "16:9": [1920, 1080], "1:1": [1080, 1080], "4:5": [1080, 1350], "4:3": [1440, 1080] } as const;
 
-export const meta = { title: "Untitled", artist: "Artist" } as const;
+export const meta = { title: "", artist: "" } as const;
 export const AUDIO = "song.mp3";
-export const ASPECT: keyof typeof FRAMES = "9:16";
-export const FPS = 60;
-export const HUD = true;
+export const ASPECT: keyof typeof FRAMES = "16:9";
+export const FPS = 30;
+export const HUD = false;
+export const GRADE = false;
 
 const ACCENT = "#6666ff";
 const WARM = "#ffb36b";

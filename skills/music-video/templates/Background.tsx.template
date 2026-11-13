@@ -1,0 +1,277 @@
+import { random } from "remotion";
+import { lyrics, video, type LyricVisual } from "./lyricsData";
+
+type Action = LyricVisual["action"];
+type Formation = Record<Action, number>;
+
+export interface WorldState {
+  formation: Formation;
+  intensity: number;
+  action: Action;
+  impulse: number;
+  eventAge: number;
+}
+
+interface WorldEvent extends LyricVisual {
+  duration: number;
+  from: Formation;
+  fromIntensity: number;
+}
+
+const initialFormation: Formation = { gather: 0.4, burst: 0, orbit: 0.6, rush: 0 };
+const easeOut = (value: number) => 1 - (1 - Math.min(1, Math.max(0, value))) ** 3;
+const blendFormation = (event: WorldEvent, frame: number): Formation => {
+  const progress = easeOut((frame - event.atFrame + 1) / event.duration);
+  return {
+    gather: event.from.gather * (1 - progress) + Number(event.action === "gather") * progress,
+    burst: event.from.burst * (1 - progress) + Number(event.action === "burst") * progress,
+    orbit: event.from.orbit * (1 - progress) + Number(event.action === "orbit") * progress,
+    rush: event.from.rush * (1 - progress) + Number(event.action === "rush") * progress,
+  };
+};
+const blendIntensity = (event: WorldEvent, frame: number) =>
+  event.fromIntensity +
+  (event.intensity - event.fromIntensity) * easeOut((frame - event.atFrame + 1) / event.duration);
+
+const worldEvents = lyrics.reduce<WorldEvent[]>((events, cue) => {
+  if (!cue.visual) return events;
+  const previous = events[events.length - 1];
+  events.push({
+    ...cue.visual,
+    duration: Math.max(1, Math.min(Math.round(video.fps * 0.42), cue.endFrame - cue.visual.atFrame)),
+    from: previous ? blendFormation(previous, cue.visual.atFrame - 1) : initialFormation,
+    fromIntensity: previous ? blendIntensity(previous, cue.visual.atFrame - 1) : 0.45,
+  });
+  return events;
+}, []);
+
+export const evaluateWorld = (frame: number, fps: number): WorldState => {
+  let event: WorldEvent | undefined;
+  for (let index = worldEvents.length - 1; index >= 0; index--) {
+    if (worldEvents[index].atFrame <= frame) {
+      event = worldEvents[index];
+      break;
+    }
+  }
+  if (!event) {
+    return { formation: initialFormation, intensity: 0.45, action: "orbit", impulse: 0, eventAge: 0 };
+  }
+  const eventAge = (frame - event.atFrame) / fps;
+  return {
+    formation: blendFormation(event, frame),
+    intensity: blendIntensity(event, frame),
+    action: event.action,
+    impulse: event.intensity * Math.exp(-eventAge / 0.28),
+    eventAge,
+  };
+};
+
+const stars = Array.from({ length: 156 }, (_, index) => ({
+  x: random(`space-star-x-${index}`),
+  y: random(`space-star-y-${index}`),
+  depth: 0.15 + random(`space-star-depth-${index}`) * 0.85,
+  light: random(`space-star-light-${index}`),
+}));
+const gold = Array.from({ length: 1450 }, (_, index) => ({
+  angle: (index / 1450) * Math.PI * 2,
+  strand: index % 2,
+  spread: (random(`gold-spread-${index}`) + random(`gold-width-${index}`) - 1),
+  depth: random(`gold-depth-${index}`),
+  size: random(`gold-size-${index}`),
+  light: random(`gold-light-${index}`),
+}));
+const flecks = Array.from({ length: 44 }, (_, index) => ({
+  angle: random(`fleck-angle-${index}`) * Math.PI * 2,
+  depth: random(`fleck-depth-${index}`),
+  radius: 0.25 + random(`fleck-radius-${index}`) * 0.8,
+}));
+const goldColors = ["#bd7b2e", "#eeb044", "#ffda82", "#fff2cb"];
+const point = (value: number) => value.toFixed(1);
+const wrap = (value: number) => ((value % 1) + 1) % 1;
+export const SpaceGoldDiscoBackground = ({
+  frame,
+  fps,
+  width,
+  height,
+  world,
+}: {
+  frame: number;
+  fps: number;
+  width: number;
+  height: number;
+  world: WorldState;
+}) => {
+  const time = frame / fps;
+  const unit = Math.min(width, height);
+  const { formation, intensity, impulse } = world;
+  const gesture = impulse * Math.sin(Math.min(1, world.eventAge / 0.48) * Math.PI);
+  const ringX = width * (width < height ? 0.62 : 0.49);
+  const ringY = height * (width < height ? 0.4 : 0.59);
+  const dust = Array.from({ length: 16 }, () => "");
+  const trails = Array.from({ length: 12 }, () => "");
+  const glints: { x: number; y: number; radius: number; light: number }[] = [];
+
+  for (const particle of gold) {
+    const travel = particle.angle / (Math.PI * 2);
+    const angle = particle.angle + time * 0.34;
+    const gatheredAngle = particle.angle * 0.82 + particle.strand * Math.PI + time * 0.26;
+    const gatheredRadius = 0.18 + travel * 0.72 + particle.spread * 0.23 - gesture * 0.12;
+    const orbitAngle = particle.angle * 1.32 + particle.strand * Math.PI + time * 0.46 +
+      Math.sin(particle.angle * 2 + time * 0.23) * 0.26 + gesture * 0.6;
+    const orbitRadius = 0.26 + travel * 0.78 + particle.spread * 0.24;
+    const braid = particle.angle * 3 + particle.strand * Math.PI + time * 0.31;
+    const burstAngle = angle * 0.82 + particle.spread * 0.18;
+    const burstRadius = 0.17 + particle.depth ** 0.7 * 0.96 + particle.spread * 0.12 + gesture * 0.22;
+    const depth = wrap(particle.depth - time * 0.65);
+    const projection = 1 / (0.48 + depth * 1.85);
+    const rushRadius = projection * (0.25 + travel ** 0.6 * 0.84) * (1 + gesture * 0.28);
+    const localX = ringX * (
+      (Math.cos(gatheredAngle) * gatheredRadius + Math.sin(gatheredAngle * 2) * 0.08) * formation.gather +
+      Math.cos(burstAngle) * burstRadius * formation.burst +
+      (Math.cos(orbitAngle) * orbitRadius + Math.sin(braid) * 0.1) * formation.orbit +
+      Math.cos(particle.angle) * rushRadius * formation.rush
+    );
+    const localY = ringY * (
+      (Math.sin(gatheredAngle) * gatheredRadius * 0.86 + particle.spread * 0.16) * formation.gather +
+      Math.sin(burstAngle) * burstRadius * 0.87 * formation.burst +
+      (Math.sin(orbitAngle) * orbitRadius * 0.8 + Math.cos(braid) * 0.15) * formation.orbit +
+      Math.sin(particle.angle) * rushRadius * formation.rush
+    );
+    const localZ = (0.5 + Math.sin(gatheredAngle + 0.6) * 0.38) * formation.gather +
+      particle.depth * formation.burst +
+      (0.5 + Math.sin(orbitAngle + 0.7) * 0.42) * formation.orbit +
+      (1 - depth) * formation.rush;
+    const centerDistance = Math.hypot(localX / (width * 0.4), localY / (height * 0.105));
+    const clearance = 0.22 + 0.78 * Math.min(1, Math.max(0, (centerDistance - 0.45) / 0.7));
+    const edgeFade = 1 - formation.rush + formation.rush * Math.min(1, depth * 16, (1 - depth) * 16);
+    const lightPlane = localX / ringX * 0.72 - localY / ringY * 0.38 - Math.sin(time * 0.32) * 0.7 - gesture * 0.65;
+    const reflection = Math.exp(-lightPlane * lightPlane * 7);
+    const light = Math.min(1, (0.45 + particle.light * 0.42 + reflection * 0.25) * clearance * edgeFade);
+    const radius = unit * (0.001 + particle.size ** 2.4 * 0.0038) * (0.7 + localZ * 0.8);
+    const x = width / 2 + localX;
+    const y = height / 2 + localY;
+    if (x < -unit * 0.1 || x > width + unit * 0.1 || y < -unit * 0.1 || y > height + unit * 0.1) continue;
+    const color = Math.min(3, Math.floor(particle.light * 2.6 + reflection * 1.2));
+    const opacity = Math.min(3, Math.floor(light * 4));
+    const diameter = point(radius * 2);
+    dust[color * 4 + opacity] += `M${point(x - radius)} ${point(y)}a${point(radius)} ${point(radius)} 0 1 0 ${diameter} 0a${point(radius)} ${point(radius)} 0 1 0 -${diameter} 0`;
+    const tangent = gatheredAngle + Math.PI / 2;
+    const streak = formation.rush * (1 - depth) ** 2.4 * unit * 0.13;
+    const curl = (formation.gather + formation.orbit) * radius * (2 + localZ * 3.5);
+    const burstTrail = formation.burst * unit * (0.003 + particle.depth * 0.014);
+    const tailX = Math.cos(tangent) * curl + Math.cos(particle.angle) * streak + Math.cos(burstAngle) * burstTrail;
+    const tailY = Math.sin(tangent) * curl + Math.sin(particle.angle) * streak + Math.sin(burstAngle) * burstTrail;
+    if (particle.size > 0.48) {
+      const weight = Math.min(2, Math.floor(localZ * 3));
+      trails[color * 3 + weight] += `M${point(x - tailX)} ${point(y - tailY)}L${point(x)} ${point(y)}`;
+    }
+    if (particle.size > 0.86 && particle.light > 0.7 && clearance > 0.65) {
+      glints.push({ x, y, radius, light });
+    }
+  }
+
+  return (
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+      <defs>
+        <radialGradient id="space-base" cx="70%" cy="25%" r="85%">
+          <stop offset="0" stopColor="#203d6c" />
+          <stop offset="0.48" stopColor="#0d1533" />
+          <stop offset="1" stopColor="#030510" />
+        </radialGradient>
+        <radialGradient id="gold-atmosphere">
+          <stop offset="0" stopColor="#cf852c" stopOpacity="0.28" />
+          <stop offset="0.45" stopColor="#a56125" stopOpacity="0.12" />
+          <stop offset="1" stopColor="#743b19" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="gold-halo">
+          <stop offset="0" stopColor="#fff7d1" stopOpacity="0.8" />
+          <stop offset="0.15" stopColor="#ffdf8a" stopOpacity="0.42" />
+          <stop offset="0.42" stopColor="#ffba47" stopOpacity="0.14" />
+          <stop offset="1" stopColor="#ffb33d" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="type-space">
+          <stop offset="0" stopColor="#030712" stopOpacity="0.64" />
+          <stop offset="0.5" stopColor="#030712" stopOpacity="0.36" />
+          <stop offset="1" stopColor="#030712" stopOpacity="0" />
+        </radialGradient>
+        <filter id="dust-bloom" x="-20%" y="-30%" width="140%" height="160%">
+          <feGaussianBlur stdDeviation={unit * 0.009} />
+        </filter>
+      </defs>
+      <rect width={width} height={height} fill="url(#space-base)" />
+      <ellipse
+        cx={width * 0.19}
+        cy={height * 0.78}
+        rx={width * 0.62}
+        ry={height * 0.56}
+        fill="url(#gold-atmosphere)"
+      />
+      {stars.map((star, index) => {
+        const speed = 0.008 + star.depth * 0.018;
+        const x = wrap(star.x - time * speed) * width;
+        const y = wrap(star.y + time * speed * 0.22) * height;
+        const radius = unit * (0.00035 + star.depth ** 3 * 0.0011);
+        return (
+          <circle
+            key={`star-${index}`}
+            cx={x}
+            cy={y}
+            r={radius}
+            fill={star.light > 0.85 ? "#ebefff" : "#6e93c5"}
+            opacity={0.15 + star.depth * 0.38}
+          />
+        );
+      })}
+      <g filter="url(#dust-bloom)" opacity={0.28} strokeWidth={unit * 0.012}>
+        {dust.map((path, index) => (
+          <path key={`bloom-${index}`} d={path} fill={goldColors[Math.floor(index / 4)]} stroke={goldColors[Math.floor(index / 4)]} opacity={0.25 + index % 4 * 0.2} />
+        ))}
+      </g>
+      {trails.map((path, index) => (
+        <path
+          key={`trail-${index}`}
+          d={path}
+          fill="none"
+          stroke={goldColors[Math.floor(index / 3)]}
+          strokeWidth={unit * (0.0008 + index % 3 * 0.00065)}
+          strokeLinecap="round"
+          opacity={0.3 + index % 3 * 0.18}
+        />
+      ))}
+      {dust.map((path, index) => (
+        <path key={`dust-${index}`} d={path} fill={goldColors[Math.floor(index / 4)]} opacity={0.22 + index % 4 * 0.24} />
+      ))}
+      {glints.map((glint, index) => (
+        <g key={`glint-${index}`} opacity={glint.light}>
+          <circle cx={glint.x} cy={glint.y} r={glint.radius * 9} fill="url(#gold-halo)" />
+          <path
+            d={`M${point(glint.x - glint.radius * 3.5)} ${point(glint.y)}h${point(glint.radius * 7)}M${point(glint.x)} ${point(glint.y - glint.radius * 2)}v${point(glint.radius * 4)}`}
+            stroke="#fff2cf"
+            strokeWidth={unit * 0.0007}
+            opacity={0.65}
+          />
+        </g>
+      ))}
+      <ellipse cx={width / 2} cy={height / 2} rx={width * 0.45} ry={height * 0.105} fill="url(#type-space)" />
+      {flecks.map((fleck, index) => {
+        const depth = wrap(fleck.depth - time * 1.1);
+        const projection = 1 / (0.35 + depth * 1.7);
+        const x = Math.cos(fleck.angle) * ringX * fleck.radius * projection;
+        const y = Math.sin(fleck.angle) * ringY * fleck.radius * projection;
+        const clearance = Math.min(1, Math.max(0, Math.hypot(x / (width * 0.43), y / (height * 0.11)) - 0.65));
+        const length = unit * (0.008 + (1 - depth) ** 3 * (0.025 + formation.rush * 0.11));
+        return (
+          <path
+            key={`fleck-${index}`}
+            d={`M ${width / 2 + x} ${height / 2 + y} l ${Math.cos(fleck.angle) * length} ${Math.sin(fleck.angle) * length}`}
+            stroke={index % 4 === 0 ? "#a4c9fa" : "#f5ce85"}
+            strokeWidth={unit * (0.0007 + (1 - depth) * 0.002)}
+            strokeLinecap="round"
+            opacity={clearance * Math.min(1, depth * 10, (1 - depth) * 10) * (0.4 + intensity * 0.25)}
+          />
+        );
+      })}
+
+    </svg>
+  );
+};

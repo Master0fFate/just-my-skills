@@ -5,7 +5,7 @@ import shutil
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2] / "skills/angelcore-design"
 spec = importlib.util.spec_from_file_location("audit", ROOT / "tools/audit.py")
 a = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(a)
@@ -23,7 +23,7 @@ def test_contrast_known_values():
 
 @pytest.mark.parametrize("missing", [
     "references/tokens.json", "assets/angelcore.css", "references/no-cages.md",
-    "tests/test_renderer.py", "examples/web/assets/sample-1bit.png",
+    "tools/whitewash.py", "examples/web/assets/sample-1bit.png",
 ])
 def test_missing_package_file_reports_failure(tmp_path, missing):
     root = tmp_path / "bundle"

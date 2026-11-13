@@ -24,4 +24,4 @@ Load `SKILL.md` using the host's documented skill mechanism. Map briefing, waiti
 
 ## Check the installation
 
-Use `evals/trigger-evals.json` for routing cases and `evals/behavior-evals.md` for observable behavior. A trigger means assess coordination value, not automatically create workers. These fixtures are evaluation inputs, not proof of a passing live run.
+The full source repository contains [routing cases](https://github.com/Master0fFate/just-my-skills/blob/main/tests/adaptive-orchestrator/trigger-evals.json) and [behavior cases](https://github.com/Master0fFate/just-my-skills/blob/main/tests/adaptive-orchestrator/behavior-evals.md) for development evaluation. They are not included in the installed skill or downloadable source archive. A trigger means assess coordination value, not automatically create workers. These fixtures are evaluation inputs, not proof of a passing live run.

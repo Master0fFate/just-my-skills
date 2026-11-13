@@ -46,7 +46,7 @@ Do not make 97.7% darkness a release rule. More content, larger text, active wor
 and accessible controls change pixel distribution. The capture is at device
 scale 1. Do not copy its small text sizes at the cost of reading.
 
-The raw measurement output is in `../evidence/reference-measurements.json`.
+The [historical measurement output](https://github.com/Master0fFate/just-my-skills/blob/main/docs/angelcore-design/evidence/reference-measurements.json) is in the repository.
 
 ## Where v4 is good
 

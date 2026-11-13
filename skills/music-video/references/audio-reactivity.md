@@ -1,64 +1,72 @@
-# Audio reactivity & beat-sync math
+# Invisible synchronization
 
-In Remotion, rhythm is encoded directly into deterministic math — no audio events, no listeners. Every reactive value is a pure function of the frame number, so parallel frame renders stay in sync.
+Load when a shot needs rhythmic or spectral behavior. Timing is machinery, not on-screen content. Beat markers, meters, timecodes, and waveform graphics are not required to prove synchronization.
 
-## 1. The beat clock
+## Choose the right evidence
 
-Given a song's BPM and the composition's frame rate:
+A manually checked cue can be stronger than an automatic grid. Use phrase boundaries, a held note, an actual transient, an arrangement change, or silence where that serves the shot. Constant pulsing is not the goal.
 
-```typescript
-export const getBeatMetrics = (frame: number, fps: number, bpm: number) => {
-  const framesPerBeat = (60 / bpm) * fps;
-  const beatTotal = frame / framesPerBeat;
-  const currentBar = Math.floor(beatTotal / 4);
-  const beatInBar = Math.floor(beatTotal % 4); // 0..3 = beats 1..4
-  const beatProgress = (frame % framesPerBeat) / framesPerBeat;
+BPM gives a periodic tempo hypothesis. It does not identify actual kicks, snares, meter, or the first downbeat. A low-frequency peak is not necessarily a kick. Automatic beat and downbeat candidates require listening/review, especially with pickups, tempo changes, swing, rubato, or sparse drums. Do not call beats 2 and 4 “detected snares.”
 
-  // Punch curve: sharp rise, exponential decay
-  const kickThump = Math.exp(-beatProgress * 4.5);
+Unknown BPM means no fabricated rhythm. Leave beat/downbeat arrays empty and set the full-route schema's `bpm` to `0`. Use checked cues, slow phrase choreography, or bounded audio-derived values instead. Quick-route optional beat settings may be absent. Do not substitute a plausible genre tempo.
 
-  // Snare snap: fires on beats 2 and 4
-  const isSnareBeat = beatInBar === 1 || beatInBar === 3;
-  const snareSnap = isSnareBeat ? Math.exp(-beatProgress * 6.0) : 0;
+## Global source time versus local scene time
 
-  return { currentBar, beatInBar, beatProgress, kickThump, snareSnap };
+`useCurrentFrame()` inside a `Sequence` is local to that sequence. Using it directly to sample the recording restarts analysis at each cut. The starter's `Clock` above the scenes provides global seconds through `useTime()`; `useScene()` also provides local seconds for choreography.
+
+Use global source time for lyrics, beat candidates, and audio analysis. Use local time for a shot's entrance or reveal. If the recording starts at composition frame zero and is neither trimmed nor sped up, `sourceFrame = Math.round(globalSeconds * fps)`. If you deliberately edit the source, map composition time to source time explicitly and use the same mapping for playback and analysis.
+
+Nested sequences do not change the recording's origin. Test a late-song scene by seeking directly into it; the value must correspond to that part of the file, not its opening.
+
+## A tempo clock without drift
+
+Keep the beat period fractional. At 92 BPM and 30 fps it is about 19.565 frames; rounding the period to 20 creates cumulative drift. Specify the offset in source seconds, and round individual event timestamps only when assigning frames.
+
+```ts
+export const beatSignal = (
+  sourceFrame: number,
+  fps: number,
+  bpm: number | null,
+  offsetSeconds: number,
+) => {
+  if (bpm === null || !Number.isFinite(bpm) || bpm <= 0) {
+    return { index: -1, phase: 0, pulse: 0 };
+  }
+  const elapsed = sourceFrame / fps - offsetSeconds;
+  if (elapsed < 0) return { index: -1, phase: 0, pulse: 0 };
+  const total = elapsed * bpm / 60;
+  const index = Math.floor(total);
+  const phase = total - index;
+  return { index, phase, pulse: Math.exp(-phase * 6) };
 };
 ```
 
-Mapping to visuals:
+This is a synthetic tempo pulse, not a kick detector. Its offset does not prove the bar phase. Specify a meter and a separately checked first downbeat only if the shot actually needs bars. For changing tempo, use reviewed event timestamps instead of extending a fixed clock across the whole recording.
 
-| Signal | Use |
-|---|---|
-| `kickThump` | camera scale pulse `1 + kickThump * 0.035`, VU needles, width-axis pump |
-| `snareSnap` | 1-frame white flash at ~15% opacity, contrast flip, accent inversion |
-| `beatProgress` | phase for oscillators, shimmer, reticle lock-on |
-| `currentBar` | scene logic, palette inversions on bar boundaries |
+The full starter supplies `beatAt`, `barAt`, `pulse`, `barPulse`, and beat queries in `src/lib/song.ts`. Empty grids must remain inactive. `cutBefore()` is a convenience, not a direction rule: use it only when snapping improves the intended cut.
 
-**Full-path equivalent:** the starter's `src/lib/song.ts` already implements this against an analyzed beat grid — `pulse(t)`, `barPulse(t)`, `beatAt(t)`, `curve(name, t)` (stack.md §3). Use those in full-path projects; the function above is for the quick path and any project without librosa.
+## Audio data and the correct API
 
-**If you have no BPM:** ask the user (producers usually know), or take it from `analyze.py`'s output. Without either, drive motion from Remotion's built-in audio levels (§2).
+[`useAudioData`](https://www.remotion.dev/docs/use-audio-data) loads analysis data for a source. [`visualizeAudio`](https://www.remotion.dev/docs/visualize-audio) returns a `number[]`, not an object with `samples[i].value`:
 
-## 2. Real waveform data (optional)
-
-If the audio file is in `public/`, `@remotion/media-utils` extracts exact per-frame visualization data:
-
-```tsx
-import { useAudioData, visualizeAudio } from "@remotion/media-utils";
-import { staticFile } from "remotion";
-
-const audioSrc = staticFile("song.mp3");
-
-// Inside a Remotion component:
-const audioData = useAudioData(audioSrc);
-if (!audioData) return null;
-
-const visualization = visualizeAudio({
-  fps,
-  frame,
+```ts
+const spectrum = visualizeAudio({
   audioData,
-  numberOfSamples: 16, // 16-band EQ visualizer
+  fps,
+  frame: globalSourceFrame,
+  numberOfSamples: 64,
 });
-// visualization.samples[i].value is 0..1 per band at this frame
+const firstBin = spectrum[0] ?? 0;
 ```
 
-The starter wraps this as `useLevels()` → `{ low, mid, high }` for the current frame (stack.md §3).
+Call this only after `audioData` has loaded. `globalSourceFrame` must address the actual recording. FFT samples are analysis values over a window, not exact semantic events or a guaranteed isolated instrument signal. The starter's `useLevels()` provides coarse `low`, `mid`, and `high` bands; inspect its normalization before treating those values as physical measurements.
+
+Map a signal to one controlled property with a bounded range. For example, a reflective surface can become slightly rougher through a dense passage while the camera remains fixed. A light source can respond in a small part of the image without flashing the entire frame. Establish a designed baseline so silence still produces a composed image.
+
+For smoothing, sample a deterministic neighborhood of source data or precompute curves. Do not accumulate levels from the previous rendered frame: Remotion can render out of order. Never use live audio playback events, wall-clock timers, or mutable simulation history as the animation clock.
+
+## Cue quantization
+
+Keep authoritative cue timestamps in source seconds where available. Convert each shared boundary once with `Math.round(seconds * fps)`. Treat a cue as `[startFrame, endFrame)`: visible when `frame >= startFrame && frame < endFrame`. Consecutive shots must reuse the same rounded boundary. Reject collapsed or negative spans rather than hiding them with arbitrary extra frames.
+
+Composition duration is different: use `Math.ceil(sourceDuration * fps)` so the final partial frame and complete audio tail are retained. Do not derive duration from the final lyric or beat. Uniform delays and syllable-weighted word spreads are approximate design timing unless checked against aligned vocals; see `kinetic-typography.md`.

@@ -1,14 +1,93 @@
-import { Composition } from "remotion";
+import { getAudioDurationInSeconds } from "@remotion/media-utils";
+import { Composition, staticFile } from "remotion";
 import { MusicVideoComposition } from "./Composition";
-import { durationInFrames } from "./lyricsData";
+import { lyrics, video } from "./lyricsData";
+
+const validateCues = (durationInFrames: number) => {
+  let previousEnd = 0;
+  const ids = new Set<string | number>();
+
+  for (const cue of lyrics) {
+    if (
+      ids.has(cue.id) ||
+      !Number.isInteger(cue.startFrame) ||
+      !Number.isInteger(cue.endFrame) ||
+      cue.startFrame < previousEnd ||
+      cue.endFrame <= cue.startFrame ||
+      cue.endFrame > durationInFrames ||
+      !cue.text.trim()
+    ) {
+      throw new Error(`Invalid lyric cue: ${cue.id}`);
+    }
+    ids.add(cue.id);
+    previousEnd = cue.endFrame;
+
+    if (
+      cue.visual &&
+      (!(["gather", "burst", "orbit", "rush"] as const).includes(cue.visual.action) ||
+        !Number.isInteger(cue.visual.atFrame) ||
+        cue.visual.atFrame < cue.startFrame ||
+        cue.visual.atFrame >= cue.endFrame ||
+        !Number.isFinite(cue.visual.intensity) ||
+        cue.visual.intensity < 0 ||
+        cue.visual.intensity > 1)
+    ) {
+      throw new Error(`Invalid visual event in cue: ${cue.id}`);
+    }
+
+    if (!cue.words?.length) continue;
+    const tokens = cue.text.match(/\S+/gu) ?? [];
+    let previousWordEnd = cue.startFrame;
+
+    if (tokens.length !== cue.words.length) {
+      throw new Error(`Word timing does not match cue: ${cue.id}`);
+    }
+
+    for (const [index, word] of cue.words.entries()) {
+      if (
+        word.text !== tokens[index] ||
+        !Number.isInteger(word.startFrame) ||
+        !Number.isInteger(word.endFrame) ||
+        word.startFrame < previousWordEnd ||
+        word.endFrame <= word.startFrame ||
+        word.endFrame > cue.endFrame
+      ) {
+        throw new Error(`Invalid word timing in cue: ${cue.id}`);
+      }
+      previousWordEnd = word.endFrame;
+    }
+  }
+};
+
+const previewDurationInFrames = Math.max(
+  1,
+  Math.ceil(video.previewDurationInSeconds * video.fps),
+);
 
 export const Root = () => (
   <Composition
     id="MusicVideo"
     component={MusicVideoComposition}
-    durationInFrames={durationInFrames}
-    fps={30}
-    width={1920}
-    height={1080}
+    durationInFrames={previewDurationInFrames}
+    fps={video.fps}
+    width={video.width}
+    height={video.height}
+    calculateMetadata={async () => {
+      const seconds =
+        video.audioFile === null
+          ? video.previewDurationInSeconds
+          : await getAudioDurationInSeconds(staticFile(video.audioFile));
+      if (!Number.isFinite(seconds) || seconds <= 0) {
+        throw new Error("Audio or preview duration must be positive and finite");
+      }
+      const durationInFrames = Math.ceil(seconds * video.fps);
+      validateCues(durationInFrames);
+      if (video.audioFile !== null && lyrics.length > 0 && !lyrics.some((cue) => cue.visual)) {
+        throw new Error(
+          "Lyrics have no authored visual events. Add visual: { action, atFrame, intensity } to selected cues in src/lyricsData.ts; leave other cues unmapped to hold the world. Use lyrics: [] for a visual-only film.",
+        );
+      }
+      return { durationInFrames };
+    }}
   />
 );

@@ -21,6 +21,31 @@ If a `scripts/palette.py` sits next to this file, use it to generate tints, shad
 - **Consistency beats cleverness.** One typeface, one icon set, one corner radius, one spacing scale, one shadow recipe. Inconsistency is the #1 tell of amateur work; sameness is what makes a product feel engineered.
 - **Dribbble is not a product.** Showcase shots optimize for the thumbnail: oversized paddings, stacked effects, 3D everything. Real products need tighter spacing, fewer effects, and states for every element. Borrow the taste, not the specs.
 
+### Anti-template rules
+
+These common AI design patterns are exclusions by default, not evidence of authorship. They override generic recommendations and starter recipes throughout this skill, including `references/css-recipes.md`. Make exceptions only for an explicit user request or an established brand requirement, never merely to look premium. Accessibility and readability remain non-negotiable: keep real statuses, useful controls, accessible labels, keyboard behavior, and focus states.
+
+1. **Purple-to-blue gradient:** Avoid this default backdrop. Use solid brand surfaces and content-led hierarchy instead.
+2. **Gradient hero text:** Avoid gradient-filled headlines. Use readable solid text and hierarchy driven by the message.
+3. **Emojis in your headings:** Avoid emoji decoration in headings. Keep headings factual text without substituting decorative glyphs.
+4. **Inter font everywhere:** Avoid choosing Inter by reflex. Select type for the product, language support, and density; retain an explicitly chosen brand font.
+5. **Colored border cards:** Avoid gratuitous colored card frames. Keep necessary focus, selection, and error indicators clear.
+6. **Glassmorphism cards:** Avoid translucent, blurred cards by default. Use opaque, readable surfaces and establish grouping with layout and spacing first.
+7. **Low-contrast dark mode:** Avoid dim text and indistinct controls. Measure contrast and keep type and control states legible; no exception waives accessibility.
+8. **3 icon boxes in a row:** Avoid forcing content into a three-feature icon-card strip. Let the content shape the layout and use actual product visuals only when needed, without filler.
+9. **Badge above the headline:** Avoid decorative eyebrow pills. Place meaningful status in its relevant context rather than hiding it.
+10. **Lucide icons everywhere:** Avoid icons on every element. Keep the existing icon set consistent, use icons only to clarify actions or state, avoid unnecessary text-and-icon duplication, and preserve accessible labels.
+11. **Untouched shadcn UI:** Avoid shipping its default appearance unchanged. Use shadcn as an accessible starting point and customize tokens, type, spacing, layout, and states without replacing working keyboard behavior, focus, or semantics for novelty.
+12. **Fade-in on scroll:** Avoid blanket opacity-zero scroll reveals. Keep content visible by default and respect reduced-motion preferences.
+13. **Cursor-following beam:** Avoid pointer-chasing decoration or replacing the cursor. Let the content and controls carry the interface.
+14. **Buttons fade on hover:** Avoid lowering an active button's whole opacity on hover. Use readable fill, border, or press states, retain focus visibility, and distinguish disabled opacity.
+15. **Inconsistent spacing:** Avoid ad hoc gaps. Use shared spacing tokens and proximity to make groups clear.
+16. **Em dashes everywhere:** Avoid relying on em dashes throughout the copy. Write short, direct sentences with normal punctuation, preserving quoted and legal text.
+17. **Generic buzzword copy:** Avoid “revolutionary,” “seamless,” “unleash,” and “supercharge” filler. State the actual product action or outcome using supported facts, never fabricated claims.
+18. **Serif italic accents:** Avoid a random serif italic word as a decorative headline flourish. Choose typography from the hierarchy and actual emphasis.
+19. **Space Grotesk + Instrument Serif:** Avoid this stock pairing by reflex. Choose type to fit the brief rather than swapping in another canned pair.
+20. **Grain over a gradient:** Avoid grain over a generic gradient as instant personality or a contrast cover-up. Use solid brand surfaces, readable solid text, and content-led hierarchy.
+
 ---
 
 ## 2. Workflow (do this in order)
@@ -87,7 +112,7 @@ The user's eye follows a predictable path. You control it with a small set of le
 - Sans-serif is the default for UI. Serifs for long-form reading or a formal/editorial personality. Scripts and display faces: headlines only, if ever.
 - Requirements: legible at 12px *and* handsome at 64px; **4+ weights** (you'll need at least Regular, Medium, SemiBold/Bold); tabular figures if you show numbers in columns; good hinting / wide language support.
 - If pairing two: make them *obviously* different (a geometric sans with a serif), never two similar sans. Pair by contrast or don't pair.
-- Safe, excellent defaults: Inter, Geist, SF Pro/system-ui, Manrope, DM Sans, Plus Jakarta Sans, Source Sans 3 (sans); Fraunces, Newsreader, Source Serif 4, Lora (serif); JetBrains Mono, Geist Mono (mono). Tailor to personality: rounded sans (Nunito, Quicksand) = playful; high-contrast serif = luxury/formal.
+- Choose type for the product, audience, and established brand rather than prescribing a fashionable default. Check language coverage, readability, and density against the actual content.
 
 ### Type scale — build it by hand, not by ratio
 Ratio-based scales (golden ratio, major third) leave gaps exactly where UI needs sizes most (14 → 23 is useless). Instead:
@@ -156,10 +181,8 @@ Hue = the color. Saturation = pure ↔ gray. Lightness = black ↔ white. Tint =
 8. Name tokens by role, not by color (`--color-text-muted`, not `--gray-500`) so dark mode is a remap, not a rewrite.
 
 ### Gradients
-- Use them to add depth or distinctiveness to a *few* elements (hero backgrounds, the main CTA, an app icon) — not everywhere. Many gradients = visual noise.
-- **Same-hue family gradients are smooth**: start with one color and shift the hue of the end stop by ~20–30°, and/or lightness by 10–15%. Opposite hues through a gradient pass through a dead gray midpoint — avoid.
-- Linear for surfaces and buttons; radial for spotlight/glow effects and 3D-ish shapes; conic almost never in product UI; mesh gradients for hero art only, sparingly.
-- Subtle beats loud: a 5–10% lightness shift on a button reads as "finished", a rainbow reads as 2016.
+- Gradients are opt-in only for an explicit brief or established brand requirement, not routine hero or CTA decoration. Prefer solid surfaces and readable solid text.
+- When requested or brand-required, keep gradients purposeful and check contrast across the whole surface; same-hue transitions are often smoother than opposing hues.
 
 ### Dark mode
 - Not inverted light mode. Background is a dark gray (`#0F1115`–`#1A1D23`, tinted to brand), never `#000` unless OLED-deliberate.
@@ -186,7 +209,7 @@ Hue = the color. Saturation = pure ↔ gray. Lightness = black ↔ white. Tint =
 
 ### Buttons
 - **Hierarchy by job**: CTA (the one conversion action on a landing page) > Primary (the main action in a flow: Continue, Save) > Secondary (the alternative: Back, Cancel) > Tertiary (situational: Share, Bookmark). One primary per view. Visual weight follows the hierarchy: filled → outline/soft tint → ghost/text.
-- **Sizing**: height **40–48px** default (36 compact, 56 for mobile CTAs; never under 40 on touch). Horizontal padding ~**24–32px** or 1.5–2× the font size. Mobile forms: full-width primary. Text **14–16px**, Medium/SemiBold. Icon + label improves scannability; icon-only is fine only for universally known icons (search, close, settings).
+- **Sizing**: height **40–48px** default (36 compact, 56 for mobile CTAs; never under 40 on touch). Horizontal padding ~**24–32px** or 1.5–2× the font size. Mobile forms: full-width primary. Text **14–16px**, Medium/SemiBold. Use icons only where they clarify the action; icon-only controls need accessible names.
 - **Tap target ≥ 44×44px** including invisible padding, even if the visual is smaller (icon buttons, text links).
 - **Radius consistent** across every button in the product. Match it to inputs.
 - **Every state**: default, hover (lighten/darken ~6–8% or lift shadow), focus-visible (2px ring, offset 2px, in primary color), active/pressed (darker, shadow removed, optional 1px translate), disabled (reduced opacity 40–50% or gray fill, no shadow, `cursor: not-allowed`), loading (spinner replaces label; keep width stable).
@@ -221,11 +244,11 @@ Goal = completion rate. Every rule serves that.
 
 ### Icons
 - **Icons replace or reinforce text; they must be understood in a glance.** If you've never seen an icon used without a label in a successful product, label it.
-- **One icon set, one style** (line *or* filled; one stroke width — usually 1.5 or 2px; one corner style). Mixing sets is instantly visible. Recommended sets: Lucide, Phosphor, Heroicons, Tabler, Radix, Material Symbols, SF Symbols on Apple.
+- **One icon set, one style** (line *or* filled; one stroke width — usually 1.5 or 2px; one corner style). Keep an existing set consistent and use icons sparingly for actions or state.
 - Icons live in a **square bounding box** (16 / 20 / 24 / 32px). Size the box, not the glyph. Optical centering > mathematical centering.
 - **Match stroke weight to adjacent text weight** (1.5px stroke next to Regular text; 2px next to SemiBold).
 - Tab bar convention: filled icon = active tab, line = inactive. The one acceptable place to mix styles.
-- Two jobs: *clarifying* icons (categories, feature lists — decorative, no hit area needed) and *interactive* icons (buttons — need 44px target, tooltip on desktop, `aria-label`).
+- Use clarifying icons only when they add meaning; interactive icons need a 44px target, tooltip on desktop, and an accessible label.
 - Simple always wins. Detail disappears at 16px.
 
 ### Navigation
@@ -243,7 +266,7 @@ Goal = completion rate. Every rule serves that.
 - A "bad photo" is one that doesn't serve the page's purpose, regardless of quality. Travel page ≠ grocery aisle photo.
 - **Real over stock**: natural expressions, real settings, no handshake-in-front-of-a-laptop clichés. Mild emotion reads authentic; ecstatic stock-faces read fake.
 - **Photos sell emotion, not inventory**: show the outcome (people cooking together), not just the object (a pile of forks) — except on product pages, where the exact product must be shown accurately.
-- **Text on photos needs an overlay**: dark gradient (bottom/left), 30–60%, or a brand-tinted overlay; keep the image visible. Check contrast on the lightest region, not the average.
+- **Text on photos needs a readable backdrop**: use a solid scrim, an opaque text panel, or a safer crop rather than adding a decorative gradient by default. Check contrast behind every text region, not the image average.
 - **One focal point** per image. **Gaze direction leads attention** — a face looking toward the headline/CTA pulls the eye there.
 - **Consistency across images**: similar lighting/tone, or a uniform subtle color overlay/grading. Not for product shots that must be color-accurate.
 - **Source high-res, serve responsive** (`srcset`, WebP/AVIF, lazy below the fold). **Test every crop ratio** you'll actually use (1:1, 4:5, 4:3, 16:9). Reserve the aspect box to avoid layout shift.
@@ -336,7 +359,7 @@ Set these first, derive everything from them. Adjust values to the personality; 
 ```css
 :root {
   /* type */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: system-ui, sans-serif;
   --text-xs: 12px; --text-sm: 14px; --text-base: 16px; --text-lg: 18px;
   --text-xl: 20px; --text-2xl: 24px; --text-3xl: 32px; --text-4xl: 40px; --text-5xl: 56px;
   --leading-tight: 1.15; --leading-snug: 1.3; --leading-normal: 1.55;
@@ -415,7 +438,7 @@ Tailwind users: put the same values in `theme.extend` and use semantic names (`b
 - [ ] Semantic colors unambiguous vs. brand color
 - [ ] All text ≥ 4.5:1; components ≥ 3:1; checked numerically, both themes
 - [ ] Shadows soft, tinted, only on raised/interactive surfaces; ≤ 4 elevation levels
-- [ ] Gradients (if any) same-hue-family, few, subtle
+- [ ] Gradients only when explicitly requested or required by the established brand; contrast checked
 
 **Components**
 - [ ] Every interactive element has hover, focus-visible, active, disabled (and loading/empty/error where relevant)
@@ -436,6 +459,7 @@ Tailwind users: put the same values in `theme.extend` and use semantic names (`b
 - [ ] Layout holds at 320px and 1920px; no layout shift from images/fonts
 
 **Final**
+- [ ] Pass all 20 Anti-template rules, with exceptions only for an explicit request or established brand requirement and no accessibility regressions
 - [ ] You can state the reason for every non-default choice in one sentence
 - [ ] The amateur tells are gone: default drop shadows, pure black, mixed icon sets, placeholder-only labels, three accent colors, centered paragraphs, inconsistent radii, buttons that say "Submit"
 

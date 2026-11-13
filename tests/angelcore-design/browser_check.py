@@ -20,7 +20,8 @@ import threading
 
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[2]
+ROOT = REPO_ROOT / "skills/angelcore-design"
 SIZES = [(2048, 835), (1440, 900), (768, 1024), (390, 844), (320, 800)]
 CAGE_CHECK_JS = r"""els => els.filter(e => {
     const s = getComputedStyle(e);
@@ -42,7 +43,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "evidence")
+    parser.add_argument("--output", type=Path, default=REPO_ROOT / ".cache/angelcore-design")
     parser.add_argument("--offline", action="store_true", help="Inline trusted local assets; no HTTP server or navigation is used.")
     parser.add_argument("--no-sandbox", action="store_true", help="Opt out only for trusted local demos in an approved isolated environment.")
     parser.add_argument("--executable", type=Path, help="Use an existing Chromium-compatible browser instead of downloading one.")

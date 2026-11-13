@@ -1,182 +1,47 @@
-# Analog shaders, post-processing & CRT overlays
+# Effects that serve the image
 
-Clean digital video looks cheap. Subtle CRT, film, or lens artifacts create tactile presence. All components below are pure functions of the frame — safe for parallel rendering.
+Load when the chosen image needs a material treatment, compositing event, or optical finish. Clean digital work is not inherently cheap, and analog damage is not inherently authored. Begin with a strong untreated composition.
 
-## 1. CRT scanlines & barrel vignette
+## Assign a job before an effect
 
-```tsx
-export const CrtScanlines: React.FC = () => (
-  <div
-    style={{
-      position: "absolute",
-      inset: 0,
-      pointerEvents: "none",
-      zIndex: 90,
-      background: "repeating-linear-gradient(0deg, rgba(0,0,0,0.28) 0px, rgba(0,0,0,0.28) 1.5px, transparent 1.5px, transparent 3px)",
-      boxShadow: "inset 0 0 90px rgba(0,0,0,0.9)",
-      borderRadius: 16,
-    }}
-  />
-);
-```
+Name the visible cause and the desired consequence. Refraction might make a barrier hard to perceive; a shadow might reveal an unseen object; a small bloom might separate a light source from its surroundings. “The chorus needs more stuff” is not a useful effect brief.
 
-## 2. VHS tracking-bar jitter
+Prefer one coherent material system over a stack of unrelated filters. It can change with the song, but the audience should recognize why. Do not use a fixed four-layer architecture. Footage alone, procedural geometry alone, type alone, or a carefully combined image can be complete.
 
-Periodic horizontal displacement bars — use on heavy 808 drops (cyberpunk) or for Y2K paper jitter.
+## Practical treatments
 
-```tsx
-export const VhsTrackingBar: React.FC<{ frame: number; height?: number }> = ({ frame, height = 1080 }) => {
-  const cycle = frame % 120;
-  if (cycle > 14) return null; // only show periodically
+### A light moving through a material
 
-  const yPos = (cycle / 14) * height;
-  return (
-    <div
-      style={{
-        position: "absolute",
-        top: yPos,
-        left: 0,
-        right: 0,
-        height: 18,
-        backgroundColor: "rgba(255,255,255,0.08)",
-        filter: "blur(2px)",
-        transform: `skewX(${Math.sin(frame) * 10}deg)`,
-        pointerEvents: "none",
-        zIndex: 95,
-      }}
-    />
-  );
-};
-```
+Build a stable base surface, a restrained illuminated region, and an occlusion mask. Animate the source across the mask over a phrase; keep the camera fixed so changes in thickness become visible. Add a small local bloom only around the brightest source, not a white overlay across the frame. At the arrival, reveal a new opening rather than flashing the screen. In 2D, use layered masks and gradients; in 3D, control light size, roughness, and exposure before adding post-processing.
 
-## 3. MTV-style chyron lower-third
+### A collage that physically changes
 
-```tsx
-export const MtvChyron: React.FC<{
-  frame: number;
-  fps: number;
-  song: string;
-  artist: string;
-  album?: string;
-  trigger?: [number, number]; // [startFrame, endFrame]
-}> = ({ frame, fps, song, artist, album, trigger = [30, 240] }) => {
-  const [start, end] = trigger;
-  if (frame < start || frame > end) return null;
+Separate foreground pieces from their backing. Give the pieces consistent paper thickness, shadow direction, and hinge or tear edges. Animate one meaningful peel, fold, or registration shift, then hold its result. Photocopy compression or halftone can belong to the material, but random stickers and frame-wide jitter do not explain an action. Use repeatable authored states so direct seeking lands on the correct fold without simulation warm-up.
 
-  const localFrame = frame - start;
-  const slideIn = spring({ frame: localFrame, fps, config: { damping: 14 } });
-  const slideOut = interpolate(localFrame, [end - start - 20, end - start], [0, -400], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+### A depth reveal from a flat image
 
-  const xPos = interpolate(slideIn, [0, 1], [-400, 32]) + slideOut;
+Split a plate into a small number of intentional depth layers. Fill exposed edges before moving them. Use a restrained lateral move with foreground occlusion to reveal depth, then stop before parallax exposes the composite. Match the next shot on a dominant shape. Avoid large zooms that simply enlarge a low-resolution plate or rely on grain to hide defects.
 
-  return (
-    <div
-      style={{
-        position: "absolute",
-        bottom: 36,
-        left: 0,
-        transform: `translateX(${xPos}px)`,
-        display: "flex",
-        flexDirection: "column",
-        gap: 2,
-        zIndex: 80,
-        fontFamily: "'Helvetica Neue', Arial, sans-serif",
-      }}
-    >
-      <div style={{ background: "#000", color: "#FFF", padding: "4px 12px", fontSize: 16, fontWeight: 900 }}>
-        "{song.toUpperCase()}"
-      </div>
-      <div style={{ background: "#000", color: "#FFE600", padding: "4px 12px", fontSize: 14, fontWeight: 900 }}>
-        {artist.toUpperCase()}
-      </div>
-      {album && (
-        <div style={{ background: "rgba(0,0,0,0.85)", color: "#CCC", padding: "3px 10px", fontSize: 11 }}>
-          {album}
-        </div>
-      )}
-    </div>
-  );
-};
-```
+### An interruption with consequences
 
-## 4. Analog VU meter
+If damage or glitch belongs in the concept, attach it to an object or transition. For example, briefly misregister a reflection while the physical subject stays coherent, then retain a changed reflection afterward. Use a selected source cue, a bounded region, and a designed recovery. A periodic tracking bar every few seconds is a timer loop, not a narrative event.
 
-Needles bounce to the beat. Drive from `kickThump` / `snareSnap` (beat clock) or real audio bands (`useAudioData`). Two needles with different seeds and different drive (R driven by snare) read as stereo.
+## Optional finish vocabulary
 
-```tsx
-export const VuMeters: React.FC<{ frame: number; kick: number; snare: number }> = ({ frame, kick, snare }) => {
-  const needle = (level: number, seed: number) => {
-    const wobble = Math.sin(frame * (0.7 + seed * 0.13)) * 0.12;
-    const v = Math.min(1, Math.max(0, level + wobble));
-    const angle = -34 + v * 68; // -34deg .. +34deg
+Grain can bind composited sources; check it at output size after compression. Vignette can direct attention, but may crush important edge detail. Chromatic separation can describe a specific lens or instability, but often harms small type. Scanlines and CRT curvature imply a display surface; use them when that surface matters, not as an ambient quality upgrade.
 
-    return (
-      <div style={{ position: "relative", width: 132, height: 72, background: "#0A0A0A", borderRadius: 6, border: "2px solid #2A2A2A", overflow: "hidden" }}>
-        <div
-          style={{
-            position: "absolute",
-            left: "50%",
-            bottom: 10,
-            width: 3,
-            height: 56,
-            background: "#FFB703",
-            transformOrigin: "50% 100%",
-            transform: `translateX(-50%) rotate(${angle}deg)`,
-          }}
-        />
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 4, height: 4, background: "#E63946", opacity: 0.7 }} />
-      </div>
-    );
-  };
+The starter's `Grade` and `Hud` are optional helpers, not required global layers. Keep them disabled unless the direction calls for their actual output. Enabling `Hud` adds track metadata, timing, and beat graphics; do not substitute generic labels if the brief does not want these. Do not duplicate grade layers across scenes.
 
-  return (
-    <div style={{ position: "absolute", bottom: 36, right: 40, display: "flex", gap: 10, zIndex: 80 }}>
-      {needle(kick, 1)}
-      {needle(snare, 2)}
-    </div>
-  );
-};
-```
+## Deterministic does not mean pleasant
 
-## 5. 16mm film dust
+Derive procedural changes from source/global or shot-local time as appropriate. Use seeded randomness or sampled noise; no timers, `Math.random()`, CSS animation clocks, or state advanced from previously rendered frames. A seeded noise pattern can still shimmer distractingly, alias, or obscure the focal subject. Watch consecutive frames and encoded motion, not only stills.
 
-Frame-deterministic dust — reseed every 2 frames so it shimmers without flickering:
+For intentional texture motion, choose temporal behavior appropriate to the material: a stationary surface texture, a slowly moving medium, or a discrete authored change. Do not describe reseeding every few frames as automatically flicker-free. Budget large blurs, layered shadows, high-resolution displacement, and overlapping WebGL canvases by measuring sample renders.
 
-```tsx
-export const FilmDust: React.FC<{ frame: number; opacity?: number }> = ({ frame, opacity = 0.18 }) => {
-  const seed = Math.floor(frame / 2);
-  const spots = Array.from({ length: 14 }, (_, i) => {
-    const r1 = Math.abs(Math.sin(seed * 12.9898 + i * 78.233) * 43758.5453) % 1;
-    const r2 = Math.abs(Math.sin(seed * 9.871 + i * 311.7) * 26251.353) % 1;
-    return { x: r1 * 100, y: r2 * 100, s: 0.8 + r1 * 1.6 };
-  });
+## Comfort and review
 
-  return (
-    <div style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 92, opacity }}>
-      {spots.map((p, i) => (
-        <div
-          key={i}
-          style={{
-            position: "absolute",
-            left: `${p.x}%`,
-            top: `${p.y}%`,
-            width: p.s,
-            height: p.s,
-            borderRadius: "50%",
-            background: "rgba(255,255,240,0.9)",
-          }}
-        />
-      ))}
-    </div>
-  );
-};
-```
+Avoid full-screen flashes, strobes, and rapid contrast inversions by default. Prefer spatial reveals, controlled movement, local light changes, or cuts between similarly exposed images. Opacity and intensity alone do not establish safety; neither does a blanket “four flashes per second” rule.
 
-For always-on grain and vignette, the starter's `<Grade>` component in the full path already covers it — don't double up.
+When flashing is explicitly requested, consider area, luminance, saturated color, repetition, duration, and viewing conditions with appropriate specialist guidance. Do not certify safety from code inspection. Offer a restrained version and state what assessment was actually performed.
 
-## 6. Chromatic aberration
-
-Sub-pixel RGB split for cyberpunk / Y2K: `textShadow: "-2px 0 #00F0FF, 2px 0 #FF0044"` on the type layer. Scale the offset with `kickThump` so the split widens on hits.
+Review the untreated image beside the finished image. Keep an effect only if it strengthens focal hierarchy, material, spatial logic, or a purposeful transition. If removing it improves the shot, remove it from the project rather than defending the effort spent on it.

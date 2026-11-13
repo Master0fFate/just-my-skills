@@ -4,11 +4,12 @@
   "type": "module",
   "scripts": {
     "dev": "remotion studio",
-    "still": "remotion still MusicVideo",
-    "render": "remotion render src/index.ts MusicVideo out/video.mp4 --crf=18 --pixel-format=yuv420p",
+    "still": "remotion still src/index.ts MusicVideo",
+    "render": "remotion render src/index.ts MusicVideo",
     "check": "tsc -p ."
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "5.3.0",
     "@remotion/cli": "4.0.539",
     "@remotion/media-utils": "4.0.539",
     "react": "19.3.1",

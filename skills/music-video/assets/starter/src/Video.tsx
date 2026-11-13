@@ -3,7 +3,7 @@ import "./fonts";
 import { Grade } from "./components/Grade";
 import { Hud } from "./components/Hud";
 import { Placeholder } from "./components/Placeholder";
-import { AUDIO, color, HUD } from "./config";
+import { AUDIO, color, GRADE, HUD } from "./config";
 import { Clock, Scene } from "./lib/clock";
 import { DURATION } from "./lib/song";
 
@@ -12,9 +12,9 @@ export const Video = () => (
     <Audio src={staticFile(AUDIO)} />
     <Clock>
       <Scene name="Intro" from={0} to={DURATION}>
-        <Placeholder title="Intro" />
+        <Placeholder title="Development placeholder" />
       </Scene>
-      <Grade />
+      {GRADE && <Grade />}
       {HUD && <Hud />}
     </Clock>
   </AbsoluteFill>

@@ -1,156 +1,122 @@
 ---
 name: music-video
 description: >-
-  Direct and build beat-synced music videos and kinetic lyric visualizers in
-  Remotion (React for video). Use when someone hands over an audio track
-  (mp3/wav/m4a), timed lyrics (CSV/LRC/SRT/VTT), or a music-video brief and
-  wants a music video, an animated video for their song, a lyric motion
-  video, kinetic typography for a track, a lyric visualizer, or "a banger
-  video for socials" — even if they never mention Remotion, code, or lyrics
-  files. You act as creative director and motion-graphics engineer: map the
-  song's sections and beat grid, pick a genre-matched aesthetic archetype
-  (90s MTV CRT, Swiss brutalism, cyberpunk, Y2K xerox, liquid dreamwave),
-  then build a production-grade Remotion project with spring physics,
-  beat-reactive canvas, kinetic typography, and analog post-processing.
-  Renders to MP4 for X/Twitter, TikTok, Reels, Shorts, or YouTube.
+  Direct, build, and render original music videos in Remotion from an audio
+  track or music-video brief. Use for music videos, kinetic lyrics, visualizers,
+  song animations, and social edits. Own the creative decisions: a song-specific
+  visual world, lyrics that drive the environment, expressive motion, selective
+  musical sync, contrast, and a memorable payoff. No default HUD, beat markers, artist/title
+  labels, timecodes, or preset look. Deliver a verified video, not just a plan.
 ---
 
-# Music Video
+# Music video
 
-Music videos are not slideshows with captions. They are living visual translations of rhythm, tone, and culture. You act as **creative director and motion-graphics engineer**: analyze the song's sonic structure, pick an unapologetic aesthetic, and build a production-grade Remotion project with frame-accurate timing, spring-physics typography, beat-reactive canvas, and analog post-processing.
+Act as the director, editor, and Remotion engineer. Given a song, make the creative decisions and carry them through to a rendered video. The user should not need to supply a shot list, BPM, timestamps, artist name, palette, or effects menu to get started.
 
-Two build paths, one skill:
+The goal is a film that belongs to this song, not a decorated audio player. A successful render is the technical floor, not the creative finish line.
 
-- **Full music video** (default): copy `assets/starter` — a Remotion project with a scene per lyric line, Three.js worlds, GSAP easing, beat clock, word-level timing. The quality bar is `examples/been-alone-until-you/` (3:43, 9:16, 60 fps, 22 scenes): its `DIRECTION.md` and scene code are the reference.
-- **Kinetic lyric visualizer** (quick path): copy `templates/` — one self-contained Remotion composition with the four visual layers (reactive canvas, kinetic typography, UI & lower-thirds, post-processing), beat clock, MTV chyron, VU meters, CRT overlay. Faster, less story.
+## The default contract
 
-## The bar
+- Use Remotion. React, SVG, canvas, images, footage, and optional Three.js are materials; none is a mandatory visual style.
+- Start from the track and the user's intent. Choose the direction yourself unless they asked to approve it. Ask only for an indispensable missing input or permission.
+- Keep timing machinery off-screen. No default beat dots, timecodes, progress bars, BPM readouts, artist names, song titles, lower-thirds, meters, watermarks, corner labels, or placeholder copy. Metadata belongs in project files. Credits and graphic interfaces require a specific brief or a genuine role within a scene; they are never filler.
+- Nothing must happen on every beat. Sync selected gestures, cuts, reveals, and releases. Holds, negative space, slow motion, and visual silence make the loud moments matter.
+- No prescribed archetype, font trio, palette, camera move, layer count, or scene-per-line structure. No automatic CRT, grain, glitch, glow, extrusion, or full-screen flash. Every visible choice must earn its place.
+- Lyrics are one possible subject, not a permanent caption track. Use supplied or verified transcribed words. No lyrics available: make a visual-only video without blocking on a transcript. If the user explicitly requests complete lyrics, preserve their text and coverage.
+- A short visualizer is a legitimate format, not permission to loop a stock background under tiny text. In a lyric-led piece, featured phrases must drive or meaningfully reflect an environmental transformation; text and imagery share an authored event, not just matching colors. A sustained phrase can hold an established state without a new effect on every line.
+- Respect an explicit energy brief. “Fast, flashy, disco, space, gold dust” calls for visible spatial motion, lively light accents, and dynamic material—not a static image, a slow zoom, or a barely drifting abstract shape. No HUD does not mean no spectacle. Keep quieter treatments for songs or briefs that actually call for them.
+- Preserve the source track and the user's files. Do not invent artist information, present guessed timing as exact, or overwrite a source asset.
 
-- **A music video, not a lyric video.** Every line has a visual idea, usually a literal pun where the words are the objects. Words appear when they're sung.
-- **A genre-reactive aesthetic.** One archetype from `references/creative-direction.md` (or one intentional blend). No white-text-on-black-box, no neon-everything.
-- **A story with a color script.** Restrained base world, one accent color revealed at the story's turn, a motif that pays off at the end (`references/concept.md`).
-- **Frame 0 hooks on mute.** Feeds autoplay muted; the first frame is the thumbnail. Never black.
-- **Something lands on every beat.** Cuts, bumps, ticks, flashes — driven by the beat clock, not CSS timers.
-- **Distinct, readable scenes.** Big type inside the safe band, strong first frame per scene, hard cuts on beats, choruses that escalate instead of repeating.
-- **An ending.** Callbacks in the final section, the outro resolves the opening image, a title card.
-- **Deterministic.** Same frame, same pixels, every render. No flicker.
+## Start with what is available
 
-## Ground rules
+Find the supplied track and relevant files in the stated workspace. Read existing direction, lyrics, images, and requested output constraints before asking anything. Do not search unrelated personal folders.
 
-- **Lyrics come from the user** — their lyrics file, or a transcription of the audio they gave you. Don't look lyrics up online or write them from memory. No lyrics → ask for a file, or make a visual-only video.
-- **Visuals are original.** Invent characters, UIs and marks. A "call screen" or "chat thread" is your own design, never a copy of a real app. No brand logos, no well-known characters.
-- If the track is clearly someone else's commercial release, mention once that posting it may get claimed, then carry on.
-- Remotion is free for individuals and companies up to 3 people; bigger companies need a license (remotion.pro). Mention it once if relevant.
+If no track is provided, ask for it once; a visual brief can support concept work but not a claimed finished music video. If no format is specified, choose a format that suits the requested destination; otherwise use 16:9 at 30 fps for a full video. A vertical social edit or film-like 24 fps is a deliberate alternative, not an upgrade questionnaire. Measure duration from the file, never from the last lyric.
 
-## Workflow
+Check the local project, Node, package versions, and rendering tools. Use existing capabilities. Optional analysis, transcription, generated media, or 3D must not become setup homework. Ask before paid work, large model downloads, external uploads, or system-wide installations. See [capabilities](references/upgrades.md) only when relevant.
 
-`SKILL` = this skill's folder. `PROJECT` = the video project you create.
+`SKILL` below means this skill's directory; `PROJECT` means the output project. Resolve bundled paths relative to this file.
 
-### 1. Intake
+## 1. Understand the song
 
-Collect from the conversation, then ask once (AskUserQuestion if available) only for what's missing:
+Read [audio-reactivity](references/audio-reactivity.md) for the timing contract.
 
-- audio file (required) and lyrics file (CSV, LRC, SRT, VTT or plain text — any timed format is best)
-- title and artist (default: parse "Artist - Title.mp3")
-- platform → aspect (default X/TikTok: 9:16 at 60 fps; YouTube: 16:9)
-- accent / brand color (optional; otherwise pick one in the concept)
+Listen when the available tools genuinely support listening. Otherwise use the user's description, supplied lyrics, duration, waveform/energy analysis, and verified timing. Do not claim to hear a mood, instrument, lyric, or downbeat that you did not establish.
 
-### 2. Check the machine and offer upgrades
+Privately map the song's changes: space, density, vocal phrasing, recurring hooks, transitions, anticipation, peak, release, and ending. A beat grid is optional supporting data, not the concept. A BPM estimate does not identify kicks, snares, downbeats, or time signature.
 
-Probe, don't assume. Read `references/upgrades.md` for the exact commands and what each result means. In short:
+Keep confirmed facts, measured estimates, and creative interpretations distinct. Use approximate line timing honestly; never call a uniform word stagger word-level alignment. Leave instrumental passages room to become their own images.
 
-- **Node ≥ 18 is required** (the stack is Remotion). If it's missing, stop and ask the user to install Node LTS.
-- Then offer the upgrades in ONE question with plain costs, and build with whatever the user picks:
-  1. **Beat analysis** (Python + `librosa`): exact beat grid, downbeats, bass/mid/high curves → cuts and hits land on the beat. Without it: the beat clock in `references/audio-reactivity.md` (BPM + first downbeat, or Remotion's built-in audio levels).
-  2. **Word timing** (Python + Whisper): every word pops exactly when sung. Without it: words are spread across each line by syllables.
-  3. **Photo plates** (image generation): if you have no image tool, offer the author's free plugin imagegen-cc (local models on your GPU): https://github.com/Master0fFate/imagegen-cc. Without it: everything is procedural, which is how the strongest scenes in the reference were made anyway.
-  4. **ffmpeg** (system build): contact sheets for review and fades on the short cut. Without it: review individual stills; exports still work with Remotion's bundled ffmpeg.
-  5. **No GPU**: suggest 30 fps.
+## 2. Choose a direction worth making
 
-### 3. Set up the project
+Read [concept](references/concept.md) and [creative direction](references/creative-direction.md). For lyric-led work, also read [lyrics drive the world](references/lyric-worlds.md); it defines the event map, the space/gold-dust/disco treatment, and the background-quality gates.
 
-- **Full music video:** follow `references/stack.md` §1 — copy `assets/starter` to PROJECT (prefer a short path like `~/videos/<song>` — Windows breaks on very deep folders), copy the audio to `public/`, set title/artist/aspect/fps/accent in `src/config.ts`, `npm install`.
-- **Quick visualizer:**
+Consider a few genuinely different concepts privately, then choose the one with the strongest relationship to the song and the resources available. Do not make the user direct a list of presets. Make a concrete decision about:
 
-```bash
-mkdir -p PROJECT/src
-cp SKILL/templates/package.json.template PROJECT/package.json
-cp SKILL/templates/remotion.config.ts PROJECT/remotion.config.ts
-cp SKILL/templates/tsconfig.json.template PROJECT/tsconfig.json
-cp SKILL/templates/index.ts.template PROJECT/src/index.ts
-cp SKILL/templates/Root.tsx.template PROJECT/src/Root.tsx
-cp SKILL/templates/lyricsData.ts.template PROJECT/src/lyricsData.ts
-cp SKILL/templates/Composition.tsx.template PROJECT/src/Composition.tsx
-cd PROJECT && npm install
-```
+- The central image or mechanism: what could someone remember or describe after one viewing?
+- The world: material, space, light, palette, lens/composition, and any typography. Explain how it expresses this song rather than a genre stereotype.
+- The motion language: what builds, what releases, what remains still, and which musical events receive visual emphasis.
+- The development: how an idea returns changed, where the most surprising image lands, and how the ending resolves or reframes the opening.
 
-Then fill `src/lyricsData.ts` (cues: `startFrame = (minutes × 60 + seconds) × FPS`), set `durationInFrames` in `src/Root.tsx` to `ceil(duration seconds × fps)`, and `npm run dev` opens Remotion Studio.
+Write a concise `PROJECT/DIRECTION.md` using [the direction template](references/direction-template.md). For featured lyrics, record the phrase's meaning, environment action, type action, trigger, and resulting state. Author this map yourself from the supplied material; do not give the user more setup homework. Evaluate each event once and share its state between type and background. Give the user a short concept sentence and keep building. The document is an implementation brief, not the deliverable.
 
-Then the song data:
+Use enough distinct shot families to sustain the track: changes of scale, subject, framing, depth, spatial relationship, material, or rhythm. Changing a background color or adding another overlay is not a new scene. Avoid random variety: the shots should still belong to the same film.
 
-- With the beat-analysis upgrade: convert the lyrics to `lyrics.csv` (`id,section,text,start,end`; you can read LRC/SRT/VTT and write the CSV yourself), copy `assets/analyze.py` into `scripts/` and run it. It writes `src/data/song.json` and `curves.json` and prints an energy map — your score.
-- With the word-timing upgrade: copy `assets/words.py` and run it in the background (`src/data/words.json`; ~10 min on CPU).
-- Without upgrades: write `src/data/song.json` yourself from the lyrics file (shape in `references/stack.md` §2) and use `useLevels()` for audio reactivity. For the quick path, write frame-based cues in `src/lyricsData.ts` instead.
+## 3. Prove the idea, then build the film
 
-### 4. Sonic & lyric map
+Read [stack](references/stack.md) for executable setup and [production](references/production.md) for the review loop.
 
-Before any creative decisions, establish the numbers:
+Choose the smallest foundation that serves the direction:
 
-- **FPS:** 60 on a GPU (starter default; 30 without one, 24 for vintage film). The 90s MTV archetype is happiest at 30 fps — it reads as video of its era.
-- **BPM → frames:** `framesPerBeat = (60 / BPM) × FPS`. At 92 BPM / 30 fps a beat is ~19.56 frames. Every cut, slam and flash derives from this clock (`references/audio-reactivity.md`).
-- **Aspect ratio:** `16:9` (1920×1080) modern widescreen / YouTube; `4:3` (960×720) 90s MTV / CRT retro; `9:16` (1080×1920) TikTok / Reels / Shorts. The chosen archetype may dictate this (creative-direction.md).
-- **Structure the song:** map timestamps into `intro`, `verse`, `pre-chorus`, `chorus/drop`, `bridge`, `breakdown`, `outro`. Mark:
-  - **downbeats** (kick on 1) → impact slams, scene cuts;
-  - **backbeats** (snare on 2 & 4) → camera pulse, 15%-opacity white flashes, contrast flips;
-  - **chorus transitions** → palette inversions, typography scale jumps of 25–40%, secondary ad-lib layers.
+- `assets/starter/`: a scene-based Remotion project for a developed music video. Three.js, GSAP, and its historical helpers are optional. HUD and grading are off by default. Development placeholders must be replaced before delivery.
+- `templates/`: a lighter composition with an authored lyric/environment event contract and a dynamic space/gold-dust reference treatment. No metadata or player UI. Supply the real track, map visual events to its lyrics, and adapt the world to the brief. Its silent preview is not a finished song video; an audio-present lyric export must not silently accept an entirely unmapped caption track.
 
-### 5. Creative direction
+Do not ship either scaffold unchanged. Both are infrastructure, not the creative answer. Use a new project directory and retain exact compatible versions across all Remotion packages. Check installed APIs rather than copying obsolete examples.
 
-- **Aesthetic:** read `references/creative-direction.md`. Pick ONE of the five archetypes (or one intentional blend) for the song's genre — its palette, fonts, aspect ratio and signature elements all follow from it.
-- **Story:** read `references/concept.md` — the story and its turn, the color script, the motif, the type system, a role per section, one visual idea per lyric line.
-- Write `PROJECT/DIRECTION.md` from `references/direction-template.md`; it's the contract every scene follows. Tell the user the concept in 5–8 lines and keep going, unless they asked to approve it first.
+Build a short representative proof before multiplying scenes: the opening image, the defining transformation, and a transition or sustained passage that tests the motion language. If the recording has strong dynamic changes, prove the contrast; a uniformly quiet or continuous track can instead develop through subtle changes in material, viewpoint, or attention. Render and inspect it at the intended aspect and phone-size viewing scale. For an energetic lyric brief, the proof must include two different lyric-driven environmental actions and show their lead-in, trigger, transformation, and hold or hand-off. Inspect the encoded motion, not only a flattering still. If it looks generic, flat, or disconnected from the words, fix the concept, composition, or motion—not just the effects stack. Choose a different mechanism if the first one does not work.
 
-### 6. Timeline
+Then extend the established visual language across the whole track. Edit by phrases, meaning, and energy rather than forcing a scene onto every lyric or a cut onto every beat. Repeated sections need progression, not a duplicate with a new color. An ending may resolve, cut, dissolve, or loop; a title card is not required.
 
-List the scenes in `src/Video.tsx` (`<Scene name from to>`), one per verse line, a reusable multi-block component for choruses (`variant` prop), dedicated scenes for hooks, drops, bridge, breakdown, intro and outro. Put cuts on a beat just before each scene's first sung word (`references/stack.md` §6 has the snippet). Stub unbuilt scenes with `<Placeholder>` so the whole video plays from the start (`npm run dev`).
+Load [kinetic typography](references/kinetic-typography.md) when text is part of the direction and [visual effects](references/visual-effects.md) when a specific effect serves it. Generate or acquire media only when needed, with appropriate rights and authorization. Prefer a strong achievable idea to a weak imitation of unavailable production tools.
 
-### 7. Architecture
+Delegate only independent scene families after the direction and shared timing/data contracts exist. Give each worker its own files and output directory. Keep global components and the final cut under one owner. Without workers, follow the same sequence yourself.
 
-Every video is four layers, bottom to top:
+## 4. Keep the render trustworthy
 
-1. **Reactive canvas** — beat-thumping backdrop, rotating vinyl, halftone, generative gradients, 3D worlds (Three.js in the starter).
-2. **Kinetic focal** — spring-driven typography: slams, staggers, ad-lib badges (`references/kinetic-typography.md`).
-3. **UI & lower-thirds** — MTV chyron, VU meters, cassette reels, progress HUD, timecodes.
-4. **Post-processing** — CRT scanlines, grain, vignette, chromatic aberration, glitch bars (`references/visual-effects.md`).
+- Derive animation from the frame and explicit data. No wall-clock time, unseeded randomness, playback-driven state, timers, CSS animation/transition, or free-running R3F loops. A paused GSAP timeline must seek to absolute scene time on every rendered frame.
+- Keep global song time and local scene time separate. Audio analysis must use the source audio position, not an offset sequence's local frame. If an edit trims or shifts audio, update analysis and lyric timing consistently.
+- Round cue boundaries consistently to integer frames and use half-open intervals. Do not repeatedly round a fractional beat period. Clamp fades; short cues must not create duplicate interpolation points or invisible last words.
+- Play the source audio once. Keep its full intended duration, including instrumental openings, gaps, and tails. Any excerpt must be an intentional edit with matching picture and sound boundaries.
+- Await fonts and assets. Use reproducible bundled or properly loaded fonts, not an accidental system fallback. Handle long words, multiline lyrics, empty lyrics, and the actual delivery aspect.
+- Avoid large-area rapid flashes and contrast inversions by default. Opacity or a low frame count alone does not establish photosensitivity safety. Use spatial motion and localized accents instead of strobing to manufacture energy.
+- Match rendering complexity to measured performance. No assumed GPU requirement, forced platform-specific renderer, or invented render ETA.
 
-Core Remotion rules:
+## 5. Judge the work, not the promise
 
-- **Everything is a function of `useCurrentFrame()`.** No CSS `transition`, no `setInterval`, no CSS keyframes, no `Math.random`/`Date` — determinism rules in `references/stack.md` §7.
-- **`spring()` for impact** — e.g. `{ mass: 0.6, damping: 11, stiffness: 160 }` for slams.
-- **`interpolate()` clamped** for fades and holds.
-- **Rhythmic pulse:** `beatProgress = (frame % framesPerBeat) / framesPerBeat`; `kickThump = Math.exp(-beatProgress * 4.5)` — instant punch, exponential decay.
+Inspect the actual output. A code read, a compile, or a still from a settled animation cannot prove a video works in motion.
 
-### 8. Build the scenes
+Creative gates:
 
-`references/stack.md` has the API; `references/production.md` has the build split.
+- Could another unrelated track replace this one without changing the edit? If yes, strengthen the song-specific idea and phrasing.
+- Does the opening establish an intentional image immediately? Where the song changes energy, does the picture respond meaningfully? Where it sustains one state, can the image sustain attention without inventing a climax?
+- Is there a memorable event beyond text appearing? In lyric-led work, does the environment visibly respond to the authored phrase/word event and carry its consequence forward? If changing the text leaves an unrelated background loop untouched, the proof fails.
+- Does an explicitly energetic brief actually feel fast and alive at normal speed? Are there depth, coherent particle/material motion, deliberate lighting, and useful variation rather than a static plate with text pasted over it? Gold dust or another requested material must look intentional, not like uniform random specks.
+- Does a recurring image develop or pay off?
+- Are type, imagery, and transitions legible and purposeful? Does removing an ornament make the shot stronger? If so, remove it.
+- Are there any accidental HUD elements, fake metadata, scaffold scenes, generic background loops, or repeated sections with no development? Replace them.
 
-- **Plates first** (only if image generation is on): generate all photo plates before scene work — image model and Remotion's WebGL share the GPU and slow each other to a crawl (production.md §1).
-- **With subagents:** 4–6 parallel workers by section (production.md §2–3). Each gets DIRECTION.md, stack.md, the matching example files, the files it owns, and the verify loop.
-- **Without subagents:** build in order of impact: first 15 seconds, chorus, drops, then the rest (production.md §4).
+Technical gates:
 
-### 9. Review like a director
+- Run the project typecheck and a real Remotion render with audio. Inspect opening, any lyric entrances/exits, both sides of cuts, defining events, sustained passages, and the last frame; use consecutive frames and playable clips, not only isolated stills.
+- Probe the resulting video for duration, dimensions, frame rate, and audio/video streams; decode it end to end with the available supported tools. Confirm that the intended tail is present and no source is doubled.
+- Review with sound if playback/listening is available. If not, say so; metadata checks are not a claim that sync sounds right. Compare repeated renders of a representative frame when determinism is in doubt.
 
-Stills and contact sheets of every scene, both sides of every cut, and a run of consecutive frames around a beat. `references/production.md` §5 has the checklist. Fix, re-check what changed, keep `npx tsc -p .` clean.
+Fix observed failures and recheck the affected output. Do not call an unreviewed video "10/10," "consumer-ready," or "fully verified." If the environment prevents a render, deliver the project and exact blocker rather than pretending an MP4 exists.
 
-### 10. Render, export, hand off
+## Deliver
 
-Time a 4-second sample for an honest ETA, render the master in the background, then encode per platform with the commands in `references/platforms.md` (always make a ≤ 2:20 cut for X). Verify each file (duration, size, decodes end to end), deliver it, say what you checked and what you didn't. Delete your stills and samples.
+Render a master and only the requested format variants or excerpts. See [exports](references/platforms.md); platform limits are not a reason to impose an unsolicited hardcoded cut on every song.
 
-## Pitfalls from the reference build
+Hand over the video and editable Remotion project with reproducible preview/render commands. Briefly state the direction, actual checks, and any remaining limitations. Keep creative notes and metadata out of the picture unless intentionally requested. Remove only your disposable review artifacts, never the user's media or the finished outputs.
 
-- **Windows long paths:** in very deep folders Remotion's Chrome/ffmpeg fail with `spawn … ENOENT` even though the files exist. Use a short project path, or the config fix in `references/stack.md` §9.
-- **GPU contention:** never generate images while rendering.
-- **Flicker = non-determinism:** no `Math.random`, `Date`, timers, CSS animations, or R3F `useFrame`; everything derives from time.
-- **Parallel workers** each write stills to their own folder; nobody runs `rm out/*`.
-- **Heavy CSS blur** on big layers every frame kills render speed.
-- **Archetype discipline:** one archetype owns the type and palette. A second may contribute one element (glitch bars inside a CRT frame) — never blend all five.
+Historical scene examples live in `examples/`; read [their scope](examples/README.md) before borrowing them. Their song, HUD, timers, lyric IDs, colors, aspect, and shot counts are not requirements for the next film.

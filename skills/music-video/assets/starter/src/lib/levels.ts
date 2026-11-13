@@ -1,6 +1,7 @@
 import { useAudioData, visualizeAudio } from "@remotion/media-utils";
-import { staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { staticFile, useVideoConfig } from "remotion";
 import { AUDIO } from "../config";
+import { useTime } from "./clock";
 
 const BINS = 64;
 
@@ -19,8 +20,9 @@ const level = (spectrum: number[], { from, to, floor, range }: Band) => {
 
 export const useLevels = () => {
   const audioData = useAudioData(staticFile(AUDIO));
-  const frame = useCurrentFrame();
+  const time = useTime();
   const { fps } = useVideoConfig();
+  const frame = Math.round(time * fps);
   if (!audioData) return { low: 0, mid: 0, high: 0 };
   const spectrum = visualizeAudio({ fps, frame, audioData, numberOfSamples: BINS });
   return { low: level(spectrum, BANDS.low), mid: level(spectrum, BANDS.mid), high: level(spectrum, BANDS.high) };

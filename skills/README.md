@@ -1,6 +1,6 @@
 # Skill pack
 
-Eleven primary skills. Eight on-demand Sexyness playbooks. One owner per job.
+Eleven primary skills. Nine on-demand Sexyness playbooks. One owner per job.
 Use the smallest route that produces the requested result; do not stack general
 planning, audit, and polish loops on every task.
 
@@ -16,7 +16,7 @@ planning, audit, and polish loops on every task.
 | [music-video](music-video/SKILL.md) | Beat-synced music videos for a song: a story and color script, lyrics as motion graphics inside cinematic scenes, Remotion + Three.js + GSAP, platform exports for X, TikTok, Reels and Shorts; probes the machine and offers optional upgrades (beat analysis, Whisper word timing, imagegen-cc plates) | Plain subtitle videos, editing existing footage, or lyrics the user didn't provide |
 | [planner-omega](planner-omega/SKILL.md) | Executable plans, brainstorm convergence, prompt specifications | Endless clarification or implementation without permission |
 | [retrofit](retrofit/SKILL.md) | A defined old-to-new migration with compatibility and data preservation | General cleanup or purely visual polish |
-| [sexyness](sexyness/SKILL.md) | Scoped code, design, interaction, copy, architecture, and measured performance work | Broad readiness audits or a second general planning system |
+| [sexyness](sexyness/SKILL.md) | Scoped code, design, interaction, copy, architecture, measured performance, and public-website readiness | Broad readiness audits or a second general planning system |
 | [shipshape](shipshape/SKILL.md) | Broad audit/fix/recheck, scored assessment, refinement, process simplification | Silent edits in an audit or unsupported readiness claims |
 | [uncluttered-design](uncluttered-design/SKILL.md) | One job per frame for any visual: pages, app screens, dashboards, slides, posters, charts, diagrams | Stripping content the viewer needs or replacing a named style such as angelcore-design |
 
@@ -36,6 +36,7 @@ file loading available. Other hosts may apply different discovery rules.
 | [copy-sexyness](sexyness/subskills/copy-sexyness/SKILL.md) | Meaning-preserving human prose and product language |
 | [imagegen-sexyness](sexyness/subskills/imagegen-sexyness/SKILL.md) | Requested image concepts/assets through a real host tool |
 | [accessibility-sexyness](sexyness/subskills/accessibility-sexyness/SKILL.md) | Explicit accessibility audit/fix and applicable requirements |
+| [website-readiness-sexyness](sexyness/subskills/website-readiness-sexyness/SKILL.md) | Public-website launch completeness and scoped readiness checks |
 
 ## Migration map
 
@@ -54,17 +55,21 @@ the maintained owner; do not install both the old folder and its replacement.
 
 ## Installation and maintenance
 
-Copy complete skill folders, including linked references, assets, and scripts.
-Keep backups outside any skill-discovery directory. Remove retired installed
+Copy only the complete `skills/<name>` folders you want, including linked
+references, assets, and scripts, to `~/.agents/skills/<name>` where your host
+supports that location. Other hosts may use different paths. Agent instructions
+are optional and maintained separately. Python and development dependencies are
+not needed to load skills. Keep backups outside any skill-discovery directory. Remove retired installed
 folders when adopting this pack, and refresh the host's skill catalog. Editing
 this repository does **not** update global skill installations automatically.
 
 Do not copy a linked method into a second competing skill. Keep routing in the
 core and detail in references. Preserve licenses and attribution with retained
-third-party material. See the [audit record](../docs/skill-audit.md) for coverage,
+third-party material. See the [audit record](https://github.com/Master0fFate/just-my-skills/blob/main/docs/skill-audit.md) for coverage,
 decisions, evidence, and remaining limits.
 
-From the repository root:
+Testing and evaluation require the full source checkout; GitHub source downloads
+and `git archive main` omit maintenance files. From the repository root:
 
 ```sh
 python -m pip install -r requirements-dev.txt

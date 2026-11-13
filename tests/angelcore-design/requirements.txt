@@ -1,0 +1,3 @@
+-r ../../skills/angelcore-design/requirements.txt
+pytest>=8,<10
+playwright>=1.40,<2

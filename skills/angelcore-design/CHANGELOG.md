@@ -74,5 +74,5 @@ when it is the only available file. Added an explicit normal-size visual review
 loop and a no-image test to reduce reliance on a decorative hero.
 
 No claim of an exponential or measured quality increase is made. Reuse across
-multiple model runs has not been evaluated. See `evidence/test-report.md` for
-what actually ran in this build.
+multiple model runs has not been evaluated. See the [historical test report](https://github.com/Master0fFate/just-my-skills/blob/main/docs/angelcore-design/evidence/test-report.md)
+for what actually ran in this build.

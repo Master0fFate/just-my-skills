@@ -1,164 +1,153 @@
-# Stack: Remotion + Three.js + GSAP
+# Remotion build contract
 
-## Contents
+Load when creating or changing the project. Read the copied files and their callers before using a helper; the historical examples are not the API authority. The foundations provide timing and rendering infrastructure, not a finished direction.
 
-1. Set up the project
-2. Song data files
-3. Time and beats
-4. Motion helpers
-5. Components
-6. Writing a scene and the timeline
-7. Determinism rules
-8. Stills, contact sheets, renders
-9. Windows long paths
+## 1. Choose a foundation
 
----
+### Full scene-based project
 
-## 1. Set up the project
+Copy `assets/starter/` into a new project directory, preserving its package/config files. Create `public/` if needed and copy the source recording there without changing its actual format or extension. A short project path can avoid tooling/path problems.
 
 ```bash
-cp -r SKILL/assets/starter PROJECT        # Windows PowerShell: Copy-Item -Recurse SKILL\assets\starter PROJECT
-cp "<song file>" PROJECT/public/song.mp3  # create public/ first; keep the real extension if not mp3
-cd PROJECT && npm install
+cp -R SKILL/assets/starter PROJECT
+mkdir -p PROJECT/public
+cp "SOURCE_AUDIO" PROJECT/public/track.wav
+cd PROJECT
+npm install
 ```
 
-The quick visualizer path skips this: copy `SKILL/templates/` (procedure in SKILL.md §3) — one self-contained composition, no scenes.
+Replace the path tokens and destination extension appropriately; do not overwrite the user's source. Use equivalent file operations on platforms without these commands. Install only in the output project and with authorization appropriate to the environment.
 
-Pinned versions (tested together): remotion / @remotion/cli / @remotion/three / @remotion/media-utils 4.0.539, react 19.3.1, three 0.186.1, @react-three/fiber 9.8.2, gsap 3.15.0, fonts from fontsource (Archivo Variable, Instrument Serif, JetBrains Mono). If a newer Remotion is out, keep all `remotion`/`@remotion/*` on the same exact version.
+The main component is named `Video`, entry is `src/index.ts`, and composition ID is `Video`. In `src/config.ts`, set `AUDIO` to the real public-relative filename, `ASPECT` to the chosen dimensions, and `FPS` to the chosen rate. Default direction is 16:9 at 30 fps when unspecified. Inspect the actual supported aspect map before adding a new ratio.
 
-Edit the top of `src/config.ts`: `meta` (title, artist), `AUDIO` (file name in public/), `ASPECT` ("9:16" | "16:9" | "1:1" | "4:5"), `FPS` (60, or 30 without a GPU), `HUD`, `ACCENT`, `WARM`. Everything else (WIDTH, HEIGHT, SAFE band, palette) derives from those. Edit the neutral colors there if the concept wants a light base. `npm run dev` opens Remotion Studio.
+`WIDTH`, `HEIGHT`, `SAFE`, `color`, and `font` support scene code. Their initial values are conveniences, not a mandatory palette, crop rule, or font system. Metadata fields are optional helper inputs, not required intake. Keep `HUD` disabled and do not mount `Grade` by default; enable such helpers only when their visible output is justified by the brief.
 
-Layout:
+The full-route data lives in `src/data/song.json`, `curves.json`, and `words.json`. Author actual song data before replacing the development placeholder in `src/Video.tsx` with the shot timeline.
 
-```
-PROJECT/
-  DIRECTION.md, lyrics.csv
-  public/song.mp3, public/plates/*.png
-  scripts/analyze.py, scripts/words.py      (only with the upgrades)
-  src/config.ts, fonts.ts, Root.tsx, Video.tsx
-  src/lib/clock.tsx, song.ts, motion.ts, levels.ts
-  src/components/Lyric.tsx, Plate.tsx, Stage3D.tsx, Grade.tsx, Hud.tsx, Placeholder.tsx
-  src/scenes/<Scene>.tsx + helper folders per section
-  src/data/song.json, curves.json, words.json
-```
+### Quick focused project
 
-## 2. Song data files
-
-`src/data/song.json` (from `analyze.py`, or written by you):
-
-```json
-{ "fps": 30, "duration": 223.0, "bpm": 126.05,
-  "beats": [0.22, 0.708], "downbeats": [1.66, 3.541], "kicks": [],
-  "lyrics": [{ "id": 1, "section": "Hook", "text": "words as sung", "start": 8.145, "end": 10.19 }] }
-```
-
-- **With librosa** (`python scripts/analyze.py [audio] [lyrics.csv]`): fills everything plus `curves.json` (`low`, `mid`, `high`, `rms`, `onset`, `energy`, 0..1 at 30 fps) and prints an energy map in 2-second rows. `lyrics.csv` columns: `id,section,text,start,end` (times as seconds or `mm:ss.mmm`; rows without a start are skipped). Convert LRC/SRT/VTT to this CSV yourself — read the file, write the CSV.
-- **Without librosa**: write song.json yourself. Duration: `npx remotion ffprobe public/song.mp3`. Lyrics from the user's file. If the user knows the BPM and when the first downbeat hits, generate `beats` as `offset + k * 60 / bpm` and `downbeats` as every 4th beat; otherwise leave both `[]` (then `pulse()` returns 0 and you use `useLevels()` for hits). Leave `curves.json` as shipped (zeros).
-- `src/data/words.json` (from `words.py`): `{ "<line id>": [{ "w": "word", "start": 8.14, "end": 8.45 }] }`. Without it, words are spread across each line by syllables automatically.
-
-The quick path (templates) instead uses frame-based cues in `src/lyricsData.ts`: `LyricCue[]` with `startFrame = (minutes × 60 + seconds) × FPS` — schema in `templates/Composition.tsx.template`.
-
-## 3. Time and beats
-
-```ts
-import { useTime, useScene, useTimeline } from "../lib/clock";
-import { beatAt, barAt, pulse, barPulse, beats, beatsBetween, nearestBeat, cutBefore, BEAT, BPM, DURATION, curve, line, lines } from "../lib/song";
-import { useLevels } from "../lib/levels";
-```
-
-- `useTime()` → global song seconds; `useScene()` → `{ t, from, to, local, duration, progress }` inside a scene. Use global `t` for anything synced to lyrics/beats; `local`/`progress` for scene choreography.
-- `pulse(t, decay = 9)` → 1 on each beat, decaying (the universal kick bump: `scale(1 + pulse(t) * 0.05)`); `barPulse(t)` for downbeats; `beatAt(t)` / `barAt(t)` for phase and index; `nearestBeat`, `beatsBetween`, `BEAT` (seconds per beat).
-- `curve(name, t)` → analyzed levels (librosa path). `useLevels()` → `{ low, mid, high }` for the current frame from Remotion's built-in `visualizeAudio` — works with no analysis at all.
-- `line(id)` → `{ id, section, text, start, end, words: [{ w, start, end }] }`; always read word times from here or `useWords(id)` — never hardcode them.
-- `useTimeline(build, time)` → a paused GSAP timeline built once and seeked every frame; for long hand-choreographed sequences (animated elements must not also get those styles from React props).
-
-## 4. Motion helpers (`lib/motion.ts`)
-
-`ease("expo.out")` (any GSAP ease string, e.g. `"back.out(2.2)"`, `"elastic.out(1,0.4)"`, `"steps(6)"`), `tween(t, start, duration, from, to, ease)`, `progress(t, start, duration)`, `envelope(t, start, end, fadeIn, fadeOut)`, `mix`, `clamp`, `rand(seed)`, `noise(x, seed)` (smooth −1..1 for drift and shake).
-
-Timings that feel right: word entrances 0.12–0.45 s, slams 0.18–0.25 s `expo.out`, overshoot `back.out(2)`, exits 0.2–0.35 s `power2.in`.
-
-## 5. Components
-
-- `<Lyric id mode size family weight stretch tint ghost upper italic align stack lead hold exit style wordStyle />` — quick kinetic line (`pop`, `rise`, `slam`, `blur`, `type`); `stretch` = Archivo width axis 62–125; `ghost` = opacity of unsung words. For real scenes build custom layouts with `useWords(id)` → `{ t, line, words: [{ w, start, end, index, age, on, active, p }] }`.
-- `<Plate name zoom pan exposure saturation contrast tint tintAmount origin>` — graded photo from `public/plates/<name>.png`, slow push across the scene.
-- `<Stage3D camera={{ fov, position }}>` — full-frame Three.js canvas; `useTime()` works inside. One per scene; instancing for many objects; additive sprites for glow.
-- `<Grade>` (grain + vignette) and `<Hud>` (artist, title, beat dots, timecode) are mounted once in `Video.tsx`. Don't add more grain; keep important things out from under the HUD.
-- `<Placeholder title ids>` — stub for unbuilt scenes.
-- `config.ts`: `color.ink/night/paper/ash/smoke/accent/accentHi/accentDeep/warm`, `font.display/serif/mono`, `SAFE` (central 4:5 band on vertical frames: y 285–1635 at 1080×1920), `WIDTH`, `HEIGHT`, `FPS`, `VERTICAL`, `meta`.
-
-## 6. Writing a scene and the timeline
-
-```tsx
-import { AbsoluteFill } from "remotion";
-import { useWords } from "../components/Lyric";
-import { color, font, SAFE } from "../config";
-import { useScene } from "../lib/clock";
-import { tween } from "../lib/motion";
-import { pulse } from "../lib/song";
-
-export const Rooms = () => {
-  const { t, progress } = useScene();
-  const { words } = useWords(3);
-  return (
-    <AbsoluteFill style={{ background: color.ink, transform: `scale(${(1 + progress * 0.06) * (1 + pulse(t) * 0.04)})` }}>
-      <div style={{ position: "absolute", top: SAFE.top, left: SAFE.side, right: SAFE.side, display: "flex", flexWrap: "wrap", gap: "0 0.25em", fontFamily: font.display, fontWeight: 900, fontSize: 180, lineHeight: 0.9, color: color.paper, textTransform: "uppercase" }}>
-        {words.map((word) => (
-          <span key={word.index} style={{ display: "inline-block", opacity: word.on ? 1 : 0, transform: `translateY(${word.on ? tween(word.age, 0, 0.35, 60, 0, "expo.out") : 60}px)` }}>
-            {word.w}
-          </span>
-        ))}
-      </div>
-    </AbsoluteFill>
-  );
-};
-```
-
-Timeline in `src/Video.tsx`, cuts snapped with `cutBefore(t)` (last beat at least 30 ms before `t`; returns `t` itself when there are no beats):
-
-```tsx
-<Scene name="Intro" from={0} to={cutBefore(line(1).start)}><Intro /></Scene>
-<Scene name="Hook" from={cutBefore(line(1).start)} to={cutBefore(line(3).start)}><Hook /></Scene>
-<Scene name="Rooms" from={cutBefore(line(3).start)} to={cutBefore(line(4).start)}><Rooms /></Scene>
-```
-
-One file per scene, named arrow-function exports, helpers in a folder per section (`scenes/chorus/…`). A chorus is one component reused with a `variant` prop.
-
-## 7. Determinism rules
-
-Remotion renders frames out of order in parallel browser tabs; any frame must look the same whenever it's rendered, or the video flickers.
-
-- Derive everything from `useTime()` / `useScene()`.
-- No `Math.random`, `Date`, `performance.now`, timers, `requestAnimationFrame`, CSS `transition`/`animation`/`@keyframes`, or R3F `useFrame`. Use `rand(seed)` / `noise(x, seed)` or Remotion's `random(seed)`.
-- Images through Remotion's `Img`; fonts are awaited in `fonts.ts` (add new fontsource imports there and to its load list).
-- Before the final render: `grep -rnE "Math\.random|Date\.now|new Date|performance\.now|useFrame|setTimeout|setInterval|requestAnimationFrame|transition:|animation:|@keyframes" src` must print nothing.
-
-## 8. Stills, contact sheets, renders
+Copy the template files into a new project, dropping `.template` where present:
 
 ```bash
-npx remotion still Video out/stills/hook-9.4.jpg --frame=564          # frame = seconds × FPS
-npx remotion render Video out/review/chorus.mp4 --frames=2692-3120    # a scene or a few seconds
-npx remotion render Video out/master.mp4                              # full render (config sets h264, CRF 16, yuv420p, 320k audio)
+mkdir -p PROJECT/src PROJECT/public
+cp SKILL/templates/package.json.template PROJECT/package.json
+cp SKILL/templates/remotion.config.ts PROJECT/remotion.config.ts
+cp SKILL/templates/tsconfig.json.template PROJECT/tsconfig.json
+cp SKILL/templates/index.ts.template PROJECT/src/index.ts
+cp SKILL/templates/Root.tsx.template PROJECT/src/Root.tsx
+cp SKILL/templates/lyricsData.ts.template PROJECT/src/lyricsData.ts
+cp SKILL/templates/Composition.tsx.template PROJECT/src/Composition.tsx
+cp SKILL/templates/Background.tsx.template PROJECT/src/Background.tsx
+cd PROJECT
+npm install
 ```
 
-Contact sheets and frame strips need a full ffmpeg on PATH (the one bundled with Remotion, `npx remotion ffmpeg`, is stripped down to `scale`/`format` and has no `select`, `tile` or `fade`):
+Its composition ID is `MusicVideo`, entry is `src/index.ts`. `src/lyricsData.ts` exports `video` with `fps`, `width`, `height`, `audioFile`, and `previewDurationInSeconds`, plus `lyrics: LyricCue[]`. Defaults are 30 fps, 1920×1080, and empty lyrics. `audioFile: null` is a silent scaffold preview, not a finished video. Assign a real public-relative filename before delivery. Optional beat settings are only for a known tempo/offset; inspect the actual exported shape rather than inventing fields.
+
+The quick root calculates duration from the real source when assigned; the composition plays that file once. Preview duration is only for the null-audio scaffold. Do not replace source duration with the last cue.
+
+A quick `LyricCue` may include `visual: { action, atFrame, intensity }`. `action` is `gather`, `burst`, `orbit`, or `rush`; `atFrame` is an absolute integer inside that cue's half-open frame interval; `intensity` is finite from 0 to 1. Author these mappings from the phrase's meaning, not a keyword classifier. Lines without a new event continue the established world. The root rejects a real-audio lyric export if all cues are unmapped, while `lyrics: []` remains valid for a visual-only film.
+
+`Background.tsx` supplies the explicitly named space/gold-dust/disco reference treatment and shared event evaluation. Composition passes the same event state to the environment and focal type, preserving the result across gaps and the tail. See [lyrics drive the world](lyric-worlds.md) for the event map, geometry-change diagnostic, and creative acceptance gates. Adapt the material and choreography to the actual song; neither the default look nor passing cue validation makes the video finished.
+
+### Versions and commands
+
+Keep every `remotion`/`@remotion/*` dependency pinned to exactly `4.0.539`; React and React DOM stay at `19.3.1`. The full starter also pins Three.js, React Three Fiber, GSAP, fonts, and TypeScript in its manifest. Do not gratuitously upgrade or infer compatibility from a historical snippet. Read the installed version's API and CLI help when needed.
+
+`npm run dev` opens Studio; `npx tsc -p .` checks types. Run interactive preview only in a properly managed background process, not a blocking agent command. No GPU or optional Python dependency is required simply to use the foundations.
+
+## 2. Source data and duration
+
+Probe the actual recording with an available supported tool. With a system probe:
 
 ```bash
-ffmpeg -y -i out/review/chorus.mp4 -vf "select='not(mod(n\,36))',scale=270:-1,tile=6x2:padding=6:color=white" -frames:v 1 out/review/chorus-sheet.jpg
-ffmpeg -y -i out/review/chorus.mp4 -vf "select='between(n\,60\,71)',scale=200:-1,tile=12x1:padding=4:color=white" -frames:v 1 out/review/chorus-strip.jpg
+ffprobe -v error -show_entries format=duration -of json public/track.wav
 ```
 
-Without a system ffmpeg, render a handful of `still`s instead and look at them one by one. `npx remotion ffprobe <file>` works either way for durations and sizes.
+The full starter consumes `song.json` for duration and cues. Write this file authoritatively from the source, even without analysis. Its fields are:
 
-Read images with your image viewer tool. The first `render`/`still` downloads Remotion's headless Chrome (one time). Give each parallel worker its own `out/<label>/` folder. Time a 4-second sample render first to estimate the full render (frames ÷ frames-per-second; ~8–9 fps at 1080×1920 on a strong GPU).
+- `fps`: sampling rate for the precomputed analysis curves, not necessarily composition fps.
+- `duration`: measured source duration in seconds, including the entire tail.
+- `bpm`: verified/estimated positive tempo, or `0` for unknown.
+- `beats`, `downbeats`, `kicks`: source-second timestamps; empty arrays when unavailable. A synthetic tempo grid is not a detected instrument list.
+- `lyrics`: verified entries with `id`, `section`, `text`, `start`, `end`, or `[]` for a non-lyric film. Times are source seconds.
 
-## 9. Windows long paths
+Do not leave the shipped preview duration in a real project. Validate finite positive duration, cue ordering/ranges, and actual asset existence. If `analyze.py` is used, inspect and reconcile its output with the independent duration probe and trusted authored data; see `upgrades.md` for its limitations.
 
-If the project lives in a very deep folder, spawning Remotion's Chrome or ffmpeg fails with `spawn … ENOENT` although the files exist (the 260-character path limit). Best fix: move the project to a short path. If it must stay, add to `remotion.config.ts`:
+`curves.json` contains sampled analysis channels such as `low`, `mid`, `high`, `rms`, `onset`, and `energy`. The `song.fps` value describes their timebase. Composition fps may differ without changing the source-time mapping. Zero curves mean no measured variation, not a quiet recording.
 
-```ts
-Config.setBrowserExecutable("C:/Program Files/Google/Chrome/Application/chrome.exe");
-Config.setBinariesDirectory("C:/Users/<you>/AppData/Local/Temp/remotion-bin");
+`words.json` maps line IDs to `{ w, start, end }` arrays. Empty word data triggers the starter's approximate within-line spreading. Do not describe that fallback as checked alignment. No lyric file is required for a visual-only film.
+
+Remotion's [`calculateMetadata`](https://www.remotion.dev/docs/calculate-metadata) resolves composition metadata before rendering; it is not a duration fix that runs after export. The quick root uses metadata calculation for assigned audio. For the full route, ensure its root duration calculation and authoritative `song.json` agree with the source; inspect the actual root before changing it.
+
+[`getAudioDurationInSeconds`](https://www.remotion.dev/docs/get-audio-duration-in-seconds) remains supported in Remotion 4.x, though deprecated in favor of newer metadata APIs. Its use in the pinned foundation is not a missing-API error. Do not introduce a dependency upgrade solely to replace it.
+
+Use `Math.ceil(duration * fps)` for composition duration, preserving the final partial frame. Play source audio exactly once at the root of the intended audio timeline. Scene components must not each mount the whole recording.
+
+## 3. Time and available helpers
+
+Read `src/lib/clock.tsx`, `song.ts`, `levels.ts`, and the caller before relying on them.
+
+- `Clock` provides global song seconds; mount it above the shot sequences.
+- `Scene` accepts `name`, `from`, `to` in global seconds. It rounds shared boundaries into a half-open frame range.
+- `useTime()` returns global seconds. `useScene()` returns global `t` and scene `from`, `to`, `local`, `duration`, `progress`.
+- `useTimeline(build, time)` seeks a paused GSAP timeline. Pass absolute scene-local time for shot choreography; do not let it free-run or give React and GSAP competing ownership of the same property.
+- `line(id)`/`lines` expose verified lyric entries and their supplied or approximate word timing. Use only when lyrics are part of the direction.
+- `beatAt`, `barAt`, `pulse`, `barPulse`, `nearestBeat`, `beatsBetween`, `cutBefore` operate on the available grids. Empty grids remain inactive. `BEAT` and `BPM` are not evidence of actual drums; do not divide by an unknown tempo.
+- `curve(name, t)` samples precomputed curves in source seconds. `useLevels()` derives coarse audio bands for the global source position. Neither is a semantic event classifier.
+- `tween`, `progress`, `envelope`, `mix`, `clamp`, `rand`, `noise`, and `ease` in `lib/motion.ts` are optional deterministic construction tools.
+
+`useCurrentFrame()` inside a `Sequence` is local. It is appropriate for an entrance but not directly for `visualizeAudio` of the whole recording. That API returns `number[]`; see `audio-reactivity.md` for the source-frame contract, beat offsets, fractional periods, and cue quantization.
+
+## 4. Scenes and components
+
+Construct shots around the phrase/section plan, not one file per lyric. A shot can be a fixed composition, a multi-event continuous move, or a reusable visual family with explicit states. A repeated chorus component is an implementation option, not permission to replay a generic loop.
+
+Useful full-route components, when needed:
+
+- `Lyric` and `useWords(id)` for lyric layouts; inspect their actual props.
+- `Plate` for an existing `public/plates/<name>.png`; its default movement is not a camera rule.
+- `Stage3D` for a Three.js shot; favor a single canvas and instancing within a shot.
+- `Grade` and `Hud` as opt-in historical helpers, not required global layers.
+- `Placeholder` for development only; replace before delivery.
+
+Build the timeline in `src/Video.tsx` with adjacent `Scene` boundaries. Choose boundaries from the authored edit. Do not snap everything with `cutBefore()` by default. Use one rounded frame for both sides of a cut; reject zero-length spans and check for gaps/overlaps. Keep local choreography separate from global analysis.
+
+## 5. Deterministic rendering
+
+Remotion can seek or render frames out of order. Every animated value must be reproducible from the requested frame and explicit data.
+
+No wall-clock time, unseeded randomness, live playback state, free-running timers, CSS animation/transition clocks, R3F `useFrame` loops, or simulation state advanced from previously rendered frames. Use seeded randomness, sampled curves, and absolute frame/time evaluation. For physics, precompute states or use a deterministic evaluation supported by the renderer.
+
+Use Remotion media components as appropriate, load/await fonts and assets, and verify direct seeking before delivery. A source search for forbidden clocks is helpful but is not proof of determinism; compare a representative direct-seek frame across repeated renders when behavior is in doubt. Stable output can still jitter unpleasantly; inspect motion.
+
+## 6. Review and render commands
+
+Use the correct composition ID for the selected route. These examples are for the full project:
+
+```bash
+npx tsc -p .
+npx remotion compositions src/index.ts
+npx remotion still src/index.ts Video out/review/frame-120.png --frame=120
+npx remotion render src/index.ts Video out/review/proof.mp4 --frames=120-239
+npx remotion render src/index.ts Video out/master.mp4
 ```
 
-after copying `node_modules/@remotion/compositor-win32-x64-msvc` to that short folder. Delete the copy when the project is done.
+For the quick route, substitute `MusicVideo` for `Video`. CLI frame ranges use inclusive endpoints; a half-open shot `[120, 240)` is reviewed with `--frames=120-239`. Calculate ranges from the actual fps and composition length, not copied timestamps. Do not request nonexistent frames in a short preview.
+
+Inspect images with an image viewer and clips with audiovisual playback where available. Check frames around every cut, not only settled animation states. A contact sheet is optional; use system FFmpeg only when its installed filters support the operation. Separate stills are a valid alternative, not a replacement for motion review.
+
+For a system FFmpeg/probe installation:
+
+```bash
+ffprobe -v error -show_entries format=duration,size:stream=index,codec_type,codec_name,width,height,avg_frame_rate,pix_fmt,color_range -of json out/master.mp4
+ffmpeg -v error -i out/master.mp4 -f null -
+```
+
+If using Remotion's bundled tooling, inspect the installed CLI's supported commands, codecs, and filters instead of assuming system parity. A full decode checks integrity; watch the actual encoded output with sound to judge edit and sync. See `production.md` for creative and technical gates, and `platforms.md` only when making delivery variants.
+
+Measure a representative render before estimating duration. Use separate review output folders for concurrent work. Run long renders through a managed background process appropriate to the host, preserve logs, and report failures honestly. Remove only disposable review files you created.
+
+## 7. Environment failures
+
+Check the actual error before changing the stack: missing source files, unavailable browser downloads, unsupported filters, path length, memory pressure, and renderer configuration can look similar. A shorter output path may help on Windows, but `ENOENT` is not proof of a path-length failure. Consult the installed renderer's configuration and [browser setup](https://www.remotion.dev/docs/renderer/ensure-browser) before introducing platform-specific binary paths. Do not force a GPU backend or copy compositor binaries as a default setup step.

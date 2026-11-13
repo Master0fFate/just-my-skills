@@ -1,86 +1,76 @@
-# Production: plates, building, review, render
+# Production and quality gates
 
-## Contents
+Load once the direction has a thesis. Build the difficult idea first, prove it, then expand. No fixed scene count, layer stack, worker count, or render time defines quality.
 
-1. Plates
-2. Splitting the build across workers
-3. Worker brief
-4. Building solo
-5. Review checklist
-6. Render
+## 1. Establish an honest foundation
 
----
+Create the project through the route in `SKILL.md` and `stack.md`. Copy the real recording into `public/`, probe its duration, and populate the route's source data. For the full route, author authoritative `src/data/song.json` from the source even when no analysis tools are used. A silent scaffold is a preview, not a deliverable.
 
-## 1. Plates
+Map sections and phrases only as far as the evidence supports. Keep unknown BPM unknown. If lyrics are used, verify their source and distinguish line timings, estimated word timings, and checked alignment. The last lyric does not define the recording's end.
 
-Photo plates are backgrounds that the graphics sit on (a room, a ceiling, a sink, blinds). They make verses feel like a music video instead of a type reel. Use them for organic, real-world subjects; keep anything that needs exact control (window grids lighting on beats, tunnels, orbiting lights) procedural.
+Write `DIRECTION.md`, then a sparse whole-track shot plan. Placeholder scenes are internal scaffolding; never treat a timeline full of placeholders as a finished video. Shared shot boundaries must quantize to the same frame, with no gaps or accidental overlaps.
 
-- Generate **all** plates before scene work: an image model and Remotion's WebGL renders on one GPU slow each other to a crawl (2.5 min/image became 40 min in the reference build).
-- Vertical: 928×1664 (or the model's nearest 9:16). Landscape: 1664×928. `Plate` covers and pushes in, so slight upscaling disappears under grain.
-- No people, faces or hands, no readable text, no logos. Real-photo look, not CGI. Say where the empty space for type goes ("upper third mostly empty wall").
-- Style suffix to adapt: *"Cinematic 35mm film still, vertical composition, shot on Kodak Vision3, low key lighting, deep blacks, soft halation around light sources, fine film grain, shallow depth of field, quiet and minimal, no people, no text."*
-- Don't ask for "extremely dark" — models obey and you get unreadable black frames. Ask for visible midtone detail.
-- One at a time; look at each; at most two retries. Save to `public/plates/<name>.png`, copying from the tool's reported absolute path (some tools resolve relative save paths elsewhere). Note subject/empty-space positions in DIRECTION.md.
+## 2. Acquire only assets the concept needs
 
-## 2. Splitting the build across workers
+Footage, generated plates, procedural imagery, type, and 3D can each carry the film. Do not require plates or an image plugin. Use tools already available where practical, and request permission before installations, paid generation, or large model downloads.
 
-Before launching: project set up, song data written, DIRECTION.md done, every scene in `Video.tsx` with a `Placeholder` (the full video plays), plates generated.
+For each external asset, record its actual path, source, permitted use, composition, and intended shot. Check resolution, crop, focus, horizon, visible text, and identity/brand concerns. People and performance footage are valid when authorized and appropriate. Do not invent a blanket ban to avoid thinking about the shot.
 
-Split by section so each worker owns a visual family and one helper folder. A 3–4 minute song maps well to five groups:
+For a generated plate, describe the shot's subject, geometry, lens feeling, light direction, material, and required negative space. Avoid a universal “cinematic film grain” suffix. Inspect a candidate in the intended crop before producing a series. If generation and rendering compete for the same hardware, schedule them separately; measure rather than assume contention.
 
-| Group | Scenes |
-|---|---|
-| world | intro, breakdown/instrumental, outro (the motif's place, lights, counter) |
-| hooks | hook lines, drops, bridge, final drop (hook typography, tunnels, strobes) |
-| verse 1 | verse 1 lines + pre-chorus 1 (the "before" puns, the turn) |
-| chorus | one Chorus component with variants (the signature and its escalation) |
-| verse 2 | verse 2 lines + pre-chorus 2 (the "after" puns) |
+## 3. Creative proof gate
 
-Merge groups for short songs, split further for long ones. Launch all workers in one message. Expect 25–40 minutes each.
+Build one representative passage that tests the hero image and hardest transformation, including a meaningful hand-off or quiet/peak contrast. Use the actual recording. Render a short moving proof and a few key stills; a contact sheet alone cannot reveal musical phrasing.
 
-## 3. Worker brief
+Do not scale up until:
 
-Workers see only their brief, so it must stand alone:
+- The hero image has a recognizable silhouette and point of view.
+- The event reads without a caption explaining it.
+- The timing feels tied to this passage, with space for anticipation or a hold.
+- Changes in the recording have meaningful visual responses; a continuous or uniformly quiet track sustains attention through subtle development rather than an invented peak.
+- Removing decorative overlays makes the idea no weaker.
+- Swapping in an unrelated recording would damage the visual logic.
+- In lyric-led work, featured phrases have visible environmental consequences driven by the same authored events as the type. Changing only the caption over an unchanged background loop fails.
+- For an energetic brief, at least two different lyric/environment actions read clearly at normal speed. Slow wallpaper, static plates with only a pan, flat random dots, muddy detail, or effects hiding small type fail the background-quality gate in [lyrics drive the world](lyric-worlds.md).
 
-> You are building scenes for a Remotion music video. Read the direction doc in full first — it is your brief, contract and style guide: `<PROJECT>/DIRECTION.md`. Then read `<SKILL>/references/stack.md` and the foundation code (`src/lib`, `src/components`, `src/config.ts`, `src/Video.tsx`).
->
-> You own: `<files>` (each currently a placeholder with the same export name; keep the names) and a new folder `src/scenes/<group>/`. Scene times and lyric lines: `<rows>`.
->
-> What matters most: `<3–5 specific bullets: the idea, the sync moments, the color rules for this stretch, the first frame, the hand-off into the next scene>`.
->
-> Proven patterns to adapt: `<example paths from concept.md §8>`.
->
-> Verify visually with stills and contact sheets (stack.md §8) written to `out/<group>/` only. Read every image, iterate until it looks premium, keep `npx tsc -p .` clean, delete your `out/<group>/` when done. Only edit your own files.
->
-> Report in under 200 words: what each scene does, timestamps worth checking, anything you couldn't get right, shared-code changes you'd want.
+A failed gate means revise and review, not assign a fictional numerical quality score. A render that compiles but feels generic has failed the creative gate.
 
-Keep final judgment for yourself: review their work as in §5, don't trust reports.
+## 4. Expand coherently
 
-## 4. Building solo
+Build the main visual families and their changed states, then connect the track. Prioritize the defining moments and the ending rather than spending all effort on an introductory effect. Inspect neighboring shots together; an attractive scene can still damage the film's pacing.
 
-Build in order of impact so a partial result is still strong: intro + first hook (the first 15 seconds decide whether anyone watches), chorus variant 1 then the others, drops, bridge, verses, outro. After each scene: still → look → fix → next. Keep a running fix list instead of polishing one scene forever.
+If collaboration is available and authorized, split bounded visual families after the proof is accepted. Give each builder the direction, relevant source ranges, actual helper APIs, owned files, asset paths, adjacent shot hand-offs, and acceptance criteria. Keep shared config, song data, `Video.tsx`, and `Root.tsx` under one integrator. There is no mandatory agent count or predicted completion time.
 
-## 5. Review checklist
+A useful bounded brief names the shot's purpose, first image, action, camera or deliberate stillness, selected sync event, changed return, and exit. Do not brief “make it premium” or require literal puns for every line. Each builder reports reviewed frames/ranges, remaining issues, and requested shared changes. The director still reviews the integrated result.
 
-Make a contact sheet per scene, stills on both sides of every cut (0.03 s before and after), and a 12-frame strip at two high-motion moments (commands in stack.md §8). Check:
+## 5. Whole-film direction gate
 
-- **Frame 0** is striking on mute and works as a thumbnail.
-- **Color script** holds: no accent before the turn except the planned tease; warm color only where planned.
-- **Text** is big, inside the safe band, not clipped at the edges (fit long words to width), not under the HUD.
-- **Each scene's first frame** is strong; no near-empty frames right after cuts.
-- **Cuts**: no black frames or double exposures; match cuts where planned.
-- **Words** appear on their sung times (spot-check a few at start + 0.03 s).
-- **Beat**: something visibly reacts on beats in every scene.
-- **Flashes**: 1–3 frames, ≤ 4 per second; no long white holds.
-- **Variety**: neighbouring scenes use different ideas; chorus variants look clearly different.
-- **Finale**: callbacks present; the outro resolves the opening image; title card legible.
-- **Strip**: consecutive frames move smoothly (flicker means non-determinism).
-- **Code**: `npx tsc -p .` clean; the determinism grep (stack.md §7) prints nothing.
+Review in order, with the recording, not just as isolated screenshots:
 
-## 6. Render
+- Opening: a deliberate image or deliberate darkness, not accidental blank scaffolding. Make any feed thumbnail separately if needed; it need not dictate the film's first frame.
+- Pacing: shots have purpose; holds and cuts follow phrasing rather than an automatic beat/line rule.
+- Identity: material, shape, space, and motion remain authored across different scenes.
+- Development: repeated choruses change meaning or state, not just effect intensity.
+- Focal hierarchy: the image survives at delivery size; text, if present, is readable and necessary.
+- Restraint: no persistent HUD, song metadata, beat dots, VU, chyron, fake labels, or stickers unless specifically requested or justified within the concept.
+- Ending: the final passage earns its place and preserves the recording's tail; no compulsory title card.
 
-1. Sample: `npx remotion render Video out/sample.mp4 --frames=0-239`, time it, and give the user an ETA (a 3:43 song at 60 fps is 13,380 frames; ~8–9 fps on a strong GPU ≈ 25–30 min).
-2. Full render in the background: `npx remotion render Video out/master.mp4` (archive quality, often over 500 MB).
-3. Platform exports with the commands in `platforms.md`.
-4. Verify every output: `npx remotion ffprobe <file>` for duration/size, a decode pass (`npx remotion ffmpeg -v error -i <file> -f null -`), and a frame strip from the file itself (system ffmpeg; otherwise a couple of stills).
-5. Hand off: deliver the files, say what the video is (story and a few signature moments), which file goes where, what you checked and what you didn't (usually: watching it end to end with sound), and delete your stills/samples.
+If full audiovisual review is unavailable, report that limit. Do not replace listening with a claim that an energy curve proves the edit works.
+
+## 6. Technical and comfort gate
+
+Run the project typecheck. Inspect first/last frames, both sides of every cut, selected entrances, and consecutive frames around difficult motion. Verify direct seeking at nonzero global times, especially nested sequences and late-song audio reactivity.
+
+For lyric-led proofs, compare two authored actions at the same frame with identical particle seeds; the environment must change spatially. Temporarily hide the text to inspect that event, then restore it and verify the shared trigger and reading area. This checks a real coupling path rather than a promise in the direction document.
+
+Check actual source playback once, source/output duration, missing assets, unwanted clipping, font readiness, wrong crops, black gaps, accidental double audio, and unintentional texture flicker. Deterministic animation can still contain unpleasant jitter; reproducible is not the same as comfortable.
+
+Avoid full-screen flashes and rapid contrast inversions by default. Small opacity, short duration, or a chosen flashes-per-second number does not certify safety. If intense flashing is explicitly part of the brief, use appropriate specialist assessment and offer a restrained alternative; do not claim medical safety.
+
+## 7. Render and delivery gate
+
+Use the commands in `stack.md`. Render a representative sample to measure local throughput; include a difficult scene and a transition. Estimate from measured frames per second and explain that scene complexity can change the result. No GPU-specific render-speed promise.
+
+Render the complete source-duration master. Check the exported file's duration, streams, dimensions, frame rate, file size, and full decode. Watch output motion with sound, including the first/last seconds and transitions. A successful decode proves file integrity, not direction or sync quality.
+
+Make destination-specific derivatives only when requested or required by verified upload constraints; see `platforms.md`. Never silently replace the master with a short cut. Give the user file paths, a short explanation of the chosen idea, what was actually checked, and what remains unreviewed. Delete only disposable review artifacts you created; preserve source files, requested deliverables, and other workers' files.

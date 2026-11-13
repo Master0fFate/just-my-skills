@@ -4,8 +4,8 @@ description: >-
   Build or polish code, UI design, interaction, performance, architecture, or
   prose. Use for sexyness, premium design, code craft, humanizing text, animation,
   smoothness, measured optimization, rapid build-test iteration (ACCELERATE),
-  requested image concepts, or accessibility/a11y/WCAG audit and fixes.
-  Select only the needed local playbooks. Not a broad project-readiness audit,
+  requested image concepts, public-website readiness, or accessibility/a11y/WCAG
+  audit and fixes. Select only the needed local playbooks. Not a broad project-readiness audit,
   migration workflow, planning interview, video renderer, or CLI slop scanner.
 ---
 
@@ -41,6 +41,7 @@ explicit commands and file loading remain available.
 | System boundaries, ownership, state flow, contracts, layered documents/workflows | [architecture-sexyness](subskills/architecture-sexyness/SKILL.md) |
 | Labels, errors, UX writing, humanizing prose, voice-preserving edits | [copy-sexyness](subskills/copy-sexyness/SKILL.md) |
 | Explicit accessibility audit/fix or applicable accessibility requirement | [accessibility-sexyness](subskills/accessibility-sexyness/SKILL.md) |
+| Public-website launch completeness or scoped readiness check | [website-readiness-sexyness](subskills/website-readiness-sexyness/SKILL.md) |
 
 For “make it sexy,” inspect first. Start with design for a visible UI defect or
 code for an implementation defect. Add another playbook only for a distinct

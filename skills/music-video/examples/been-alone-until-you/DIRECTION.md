@@ -1,7 +1,6 @@
 # BEEN ALONE UNTIL YOU — music video direction (shared by all scene workers)
 
-Project root (PROJECT below):
-C:\Users\fate\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\a96c0cc5-81c6-4082-be69-2896bdad307f\5f3a5a54-a6a5-4a99-8418-b45726d9f02b\scratch-2026-10-28-a7b7d4\been-alone-until-you
+`PROJECT` below means the generated Remotion project directory. Paths are relative to that project.
 
 ## The goal
 

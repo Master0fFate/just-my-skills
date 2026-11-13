@@ -7,7 +7,7 @@ import time
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2] / "skills/angelcore-design"
 DEMO = ROOT / "examples/terminal/demo.py"
 spec = importlib.util.spec_from_file_location("terminal_demo", DEMO)
 t = importlib.util.module_from_spec(spec)

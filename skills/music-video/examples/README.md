@@ -1,14 +1,16 @@
-# Reference build: "Been Alone Until You" \\
+# Historical implementation example
 
-The video this skill was distilled from: 1080×1920, 60 fps, 3:43, 22 scenes, 126 BPM. Use it to see what the bar looks like in code and to borrow proven patterns.
+`been-alone-until-you/` preserves a particular build: 1080×1920, 60 fps, about 3:43, 22 scenes, and a 126 BPM direction. Those are properties of that project, not targets for new work.
 
-- `been-alone-until-you/DIRECTION.md` — the full creative direction that five parallel scene workers built from. The best example of how specific a direction doc should be.
-- `been-alone-until-you/scenes/` — every scene component plus helper folders (`world/`, `hooks/`, `chorus/`, `verse1/`, `verse2/`). `concept.md` §8 maps each archetype to its files.
+- `been-alone-until-you/DIRECTION.md` shows a detailed scene brief for that recording.
+- `been-alone-until-you/scenes/` contains scene components and helpers in `world/`, `hooks/`, `chorus/`, `verse1/`, and `verse2/`.
 
-How to use them:
+Read these as historical code, not active instructions. Their persistent HUD, artist/title metadata, beat dots, timecodes, counters, title cards, lyric-led scenes, fixed counts, color reveal, camera movement, and effects are artifacts of that direction. They do not override `SKILL.md` or current references. Do not copy their lyrics, timing, visual story, or decorative UI into a new film. No new video owes the example one scene per line or an event on every beat.
 
-- They import from `../lib/*`, `../components/*`, `../config` exactly like a project made from `assets/starter`, so a helper (e.g. `hooks/Tunnel.tsx`, `chorus/Flatline.tsx`, `world/Tower.tsx`) can be copied into a new project's `src/scenes/<folder>/` and adapted.
-- They reference that song's lyric line ids and, in a few places, its words (callbacks, the split-flap target word, counters). Replace those with the new song's ids and words — never ship another song's lyrics.
-- Colors were renamed to the starter's names (`color.accent`, `color.accentHi`, `color.accentDeep`); some scenes also import `SAFE`, `WIDTH`, `HEIGHT`, `FPS` from config, which the starter provides.
-- They were written for 9:16. For other aspects, re-check layouts that use absolute pixel positions.
-- Several scenes use photo plates (`room`, `ceiling`, `door`, `sink`, `counter`, `blinds`) that are not shipped; generate your own or remove the `Plate` layer.
+Useful implementation studies include `world/Tower.tsx` for procedural architecture, `world/TwoLights.tsx` for a recurring spatial motif, `chorus/Flatline.tsx` for an authored transformation, and `hooks/ZoomO.tsx` for a transition through letter space. Borrow a mechanism only when it supports the new concept. A literal pun, counter, or fake interface is not a compulsory scene type.
+
+The code imports shared `lib`, `components`, and `config` APIs similar to `assets/starter`, but is not a drop-in complete project. Read the current helper signatures and callers first. Replace song-specific IDs and text with verified source data only when lyrics are actually needed. Recheck timing, global/local clocks, optional helpers, deterministic seeking, and all layouts at the chosen aspect. Do not assume historical behavior remains the default.
+
+Several scenes refer to plates such as `room`, `ceiling`, `door`, `sink`, `counter`, and `blinds`; those image files are not shipped. Acquire suitable authorized assets or redesign the shot. Do not render a missing-asset scene and call it finished.
+
+The creative bar is a memorable, song-specific film, not fidelity to this example. Use `references/concept.md` and `references/creative-direction.md` to establish a fresh direction, then `references/production.md` to prove it and review the actual output.

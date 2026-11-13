@@ -1,89 +1,90 @@
-# DIRECTION.md template
+# Direction document
 
-Copy everything below the line into `PROJECT/DIRECTION.md` and fill every `<…>`. This is the only context scene builders get besides the engine reference, so be concrete: name colors, sizes, moments, words. A filled example: `examples/been-alone-until-you/DIRECTION.md`.
+Use the outline below for `PROJECT/DIRECTION.md`. Replace placeholders with decisions, omit irrelevant fields, and keep it useful to a builder. This is a creative contract, not a metadata form. A working project name is enough; title and artist need not appear in either the brief or the picture.
 
----
+# <Working project name>
 
-# <TITLE> — <ARTIST> — music video direction
+## Source and intent
 
-Project root: `<absolute PROJECT path>`
-Stack reference: `<absolute SKILL path>/references/stack.md` (read it before writing code)
-Examples: `<absolute SKILL path>/examples/been-alone-until-you/scenes/` (proven patterns; adapt, don't copy line ids or words)
+Project: `<absolute project path>`
+Source audio: `<actual file and verified duration>`
+Frame: `<width × height, fps, destination if known>`
+Evidence: `<what was heard, supplied, or measured; what remains uncertain>`
 
-## The goal
+Thesis: `<one specific visual proposition and how it changes over the recording>`
 
-A <aspect, e.g. vertical 1080x1920>, <fps> fps music video for "<TITLE>" by <ARTIST> (<BPM> BPM, <genre/feel>, <duration>) built to be shared on <platforms>. It is NOT a lyric video: the lyrics are motion graphics living inside each scene; the words ARE the objects. Every scene must be entertaining on mute and hit the beat. One clear, clever idea per scene and one satisfying sync moment.
+The viewer should feel `<intended experience>`. This direction belongs to the recording because `<specific sonic, contextual, or lyrical evidence>`. Lyrics are `<absent, selective, or central; source and timing confidence if used>`.
 
-The story: <one sentence: before → turn → after>.
+## Visual identity
 
-## Aesthetic
+Hero image: `<subject, silhouette, composition, light, and negative space>`.
 
-Archetype: `<one of the five in creative-direction.md>` — palette `<hexes>`, type `<faces>`, signatures in use `<list>`. The archetype owns the type and palette; at most one borrowed element from another archetype: `<which, or none>`.
+Shape: `<recognizable geometry>`.
+Material: `<surface and physical behavior>`.
+Space: `<scale, depth, horizon, camera relationship>`.
+Motion: `<weight, restraint, allowed transformations>`.
+Color and value: `<palette relationships and their development; no mandatory reveal>`.
+Typography, if used: `<role, faces, hierarchy, legibility, timing policy>`.
 
-## Color script (strict)
+References are vocabulary, not a reproduction target. Optional inherited archetype: `<only if useful; invent another freely>`.
 
-- `color.ink <hex>` background, `color.night`, `color.paper` type, `color.ash` secondary, `color.smoke` ghost/lines.
-- `color.accent <hex>` = <what it means in the story>. `color.accentHi` glow cores, `color.accentDeep` dark tint.
-- `color.warm <hex>` = <meaning>, appears only from <scene/time> on (or "not used").
-- <0 → turn time>: <base only>. The one exception: <the tease, e.g. the word "YOU" in the hook is accent-colored>.
-- From <turn scene/time> the accent enters and stays.
-- Glow is allowed for the accent (layered text-shadow, additive sprites, radial gradients). No other hues, no neon-everything, no emoji, no rounded "app card" slop.
+Do not include: `<project-specific visual clichés or tempting distractions>`.
+Graphics/credits: `<requested items or none; a diegetic object needs a dramatic purpose>`. No default player UI, title/artist overlay, timecode, beat marks, meters, labels, stickers, or counters.
 
-## Typography
+## Form and development
 
-- `font.display` (Archivo Variable, weight 100–900, width 62–125): <how it's used — e.g. uppercase hooks, wdth 62 + 900 stacked, width pumping on the bass>.
-- `font.serif` (Instrument Serif, italic): <tender/ironic words, which ones>.
-- `font.mono` (JetBrains Mono): data details only, 22–34 px, tracked 0.12–0.2em, uppercase.
-- Lyric words are big: <size range for this aspect>; hook words up to <size>. Max two type styles per moment.
+Motif: `<initial state, changed states, consequence, payoff>`.
+Quiet treatment: `<framing, density, movement, duration>`.
+Peak treatment: `<meaningful contrast, not just more effects>`.
+Repeated sections: `<what changes in each return and why>`.
+Ending: `<resolution, changed return, refusal, or deliberate unresolved hold>`.
 
-## Frame
+## Shot plan
 
-- <WIDTH>x<HEIGHT>. Key text inside the safe band (`SAFE` in config: <values>). Backgrounds fill the full frame.
-- Global HUD (already rendered — don't duplicate): <positions>. Global grain + vignette already on top — don't add grain.
+Use section/phrase ranges supported by the source. A shot may span multiple lyric lines. Record a few selected sync events rather than prescribing activity on every beat.
 
-## Motif
+For each shot or reusable visual family:
 
-<the recurring motif, its states across the song, and its payoff> 
-Data details: <counters/labels and where they appear>.
+- Range: `<global source seconds; shared cut boundary with neighboring shot>`.
+- Purpose: `<what the viewer learns or feels>`.
+- First image: `<subject placement, depth, light>`.
+- Action: `<one legible event and what stays still>`.
+- Camera: `<fixed or a motivated move; start and end composition>`.
+- Timing: `<verified event, phrase-paced move, or deliberate hold>`.
+- Exit: `<cut/match/reveal/dissolve and the next shot's relationship>`.
+- Repetition: `<changed state for later appearances, if relevant>`.
+- Assets/owner: `<files or bounded ownership where collaboration is available>`.
 
-## Tech contract
+## Lyric/environment events
 
-Read `stack.md`. Everything is a pure function of time; no Math.random/Date/timers/CSS animations/useFrame. Read word times only via `useWords(id)` / `line(id).words`. One `Stage3D` per scene max. Avoid big CSS blur on large layers.
+For lyric-led work, author the map yourself from verified words and the brief. For each featured phrase, record `<source phrase → intended meaning → environment action → type action → trigger/source-frame and timing confidence → lasting result>`. Unfeatured lines may hold or develop the established world. A shared event drives type and environment; do not invent keyword-matching rules or merely place a caption over a stock image.
 
-## Motion rules
+For an energetic space/gold-dust/disco brief, specify depth layers, the gold formation, speed changes, local reflection accents, and the protected reading area. Name two genuinely different actions to prove in motion. Read `lyric-worlds.md` before implementing.
 
-- Every word appears exactly at its sung `start` with a 0.12–0.45 s entrance; unsung words hidden or ghosted (≤ 0.15).
-- Something moves on every beat (`pulse(t)` bumps, cuts, ticks, flashes). Hats via `curve("high", t)` for small jitter.
-- Camera never fully static: slow push/drift + beat bumps; optional subtle shake in high-energy parts.
-- Exits with intent, or let the cut replace them. Each scene's first frame is already strong (hard cuts on beats).
-- Full-frame flashes 1–3 frames, ≤ 4 per second.
+## Creative proof
 
-## Timeline
+Passage: `<representative source range>`.
+Must prove: `<hero image, transformation, and hand-off or sustained attention; dynamic contrast only where the recording calls for it>`.
+Revision trigger: `<what would show the concept is generic, unreadable, unconvincing, or disconnected from the words; for an energetic brief, slow wallpaper is a failure>`.
+Lyric-led proof: `<two event ranges with lead-in, trigger, transformation, hold/hand-off; verify both background and type respond>`. Omit this only for a non-lyric or intentionally sustained brief.
 
-| Scene | from → to | lines | owner |
-|---|---|---|---|
-<one row per <Scene> in src/Video.tsx, with the resolved seconds>
+Do not expand into the full timeline until this proof works in motion with the recording, or clearly report that audiovisual review was unavailable.
 
-Energy: <section-by-section energy notes from the analyzer, with seconds>.
+## Build contract
 
-Lyric text and times: `src/data/song.json` (key "lyrics"); words: `useWords(id)`.
+Read `<SKILL>/references/stack.md` and existing project code before changing it. Main route uses `Video`, `src/index.ts`, and config `AUDIO`, `FPS`, `ASPECT`, `SAFE`, `color`. Quick route uses `MusicVideo` and `src/lyricsData.ts`; do not mix contracts. Keep pinned dependency versions aligned.
 
-## Scene concepts
+Use global source time for audio, lyrics, and analysis; scene-local time for choreography. All animation must resolve deterministically when seeking directly to any frame. Use shared rounded, half-open shot boundaries. Preserve the verified full audio tail and mount the source recording once. Word spreading is approximate unless aligned and checked.
 
-<One paragraph per scene: the visual idea, how the words become the object, the sync moment, colors, camera, first frame, exit/hand-off. For multi-block scenes (chorus), list blocks and how variants differ.>
+Safe area: `<destination-informed margins and what may crop>`.
+Assets: `<actual available files, provenance/permissions, acquisition needs>`.
+Performance constraints: `<measured bottlenecks or budget, not assumed hardware promises>`.
 
-## Plates
+Do not use full-screen flashes or rapid contrast inversions by default. Any deliberate high-risk effect needs separate review; opacity or a frequency shortcut does not establish safety.
 
-<list of public/plates/*.png with content and where the empty space is — or "procedural only">
+## Acceptance and handoff
 
-## Verify (mandatory for every scene)
+Creative gates: distinctive hero image, readable transformation, coherent identity, section contrast, evolved returns, earned ending, no swap-any-song loop or ornamental UI.
+Technical gates: typecheck, correct duration/source playback, deterministic seeking, no missing assets or frames, reviewed transitions, output decode and audiovisual checks.
 
-- Stills and contact sheets per stack.md §8, written to `out/<your-label>/` only: word entrances (start + 0.03, +0.1, +0.3), beat hits, the exit, and the last frame. Read every image.
-- Iterate until it looks like a premium motion-design piece: fix weak composition, empty frames, unreadable or clipped text, text outside the safe band, misaligned overlays.
-- `npx tsc -p .` clean. Delete your `out/<your-label>/` folder when done; never delete other folders in `out/`.
-
-## Code rules
-
-- Named arrow-function exports matching existing code, TypeScript, no default exports, no unused imports, no dead code. <add the user's own style rules here, e.g. "no code comments">.
-- Only edit the files you own (your scene files plus new files in your own `src/scenes/<folder>/`). Don't edit `src/lib`, `src/components`, `src/config.ts`, `src/Video.tsx`, `src/Root.tsx`, `src/fonts.ts`, `package.json` — describe needed shared changes in your report instead.
-- Don't install packages.
+Report checked ranges, output paths, and remaining uncertainty. Do not call an unreviewed render exceptional because the command succeeded. Remove only temporary files created for this project. When work is shared, list owned files and integration points explicitly; no worker edits another owner's files or installs packages without authorization.

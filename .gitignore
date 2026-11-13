@@ -4,6 +4,10 @@
 .codeviewer-mcp.sqlite*
 .latentcontext/
 .playwright-mcp/
+/.fate/
+/.cache/
+/dist/
+/skills/music-video/assets/starter/out/
 
 # Local databases
 *.sqlite

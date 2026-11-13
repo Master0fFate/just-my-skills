@@ -399,8 +399,9 @@ Then:
 7. Run the available checks. State what ran and what did not.
 
 If rendering is unavailable, deliver the implementation and mark visual review
-as not run. Do not invent screenshots, test results, or a score. Bundled
-`evidence/` files record an earlier run, not the current change.
+as not run. Do not invent screenshots, test results, or a score. The repository's
+[historical evidence](https://github.com/Master0fFate/just-my-skills/tree/main/docs/angelcore-design/evidence)
+records an earlier run, not the current change.
 
 ## 13. Release gate
 

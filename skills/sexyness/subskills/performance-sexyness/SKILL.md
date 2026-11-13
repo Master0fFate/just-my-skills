@@ -42,6 +42,14 @@ investigation, not unrelated rewrites. If structural duplication causes the cost
 merge equivalent implementations and update callers. Use code or architecture
 playbooks only when those changes need their specific checks.
 
+## CPU hot paths
+
+For a measured native/C++ bottleneck, use [CPU hot paths](references/cpu-hot-paths.md).
+Consider bounded local storage, independent short-circuit predicate ordering,
+branch predictability, compile-time versus runtime dispatch, and bounded warmup
+only where the workload and correctness contract support them. Measure each
+change; none guarantees a speedup.
+
 ## Keep structural work scoped
 
 For a purely structural simplification campaign, use code-sexyness and, when

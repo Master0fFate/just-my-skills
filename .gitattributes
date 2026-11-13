@@ -1,0 +1,9 @@
+/docs export-ignore
+/docs/** export-ignore
+/scripts export-ignore
+/scripts/** export-ignore
+/tests export-ignore
+/tests/** export-ignore
+/requirements-dev.txt export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore

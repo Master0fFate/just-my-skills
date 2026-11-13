@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2] / "skills/angelcore-design"
 spec = importlib.util.spec_from_file_location("renderer", ROOT / "tools/ascii_dither.py")
 r = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(r)

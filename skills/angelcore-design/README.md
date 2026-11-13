@@ -26,7 +26,7 @@ More task-specific starters are in `references/prompt-recipes.md`.
 
 `SKILL.md` is also usable alone. It contains the core rules, tokens, image method,
 and release gate. The full folder is the preferred version because it includes
-the reference, helper code, state contracts, and repeatable tests.
+the reference, helper code, and state contracts.
 
 ## What is included
 
@@ -54,8 +54,8 @@ the reference, helper code, state contracts, and repeatable tests.
 | `examples/web/` | Workspace, ordinary website, component, and release-page examples. |
 | `examples/angelify/angelify.html` | A finished single-file showcase: product page and working TUI mock for a sample AI TUI called Angelify. Repository example only; the skill never loads it. |
 | `examples/terminal/demo.py` | Plain CLI snapshots and a real small curses TUI. |
-| `tests/` | Renderer, token, terminal, and targeted browser checks. |
-| `evidence/` | Actual test output, screenshots, and reference measurements. |
+
+Repository-only [development checks](https://github.com/Master0fFate/just-my-skills/tree/main/tests/angelcore-design) and [historical evidence](https://github.com/Master0fFate/just-my-skills/tree/main/docs/angelcore-design/evidence) are not part of the installable skill.
 
 The CSS uses `.ac` as its scope. Add that class to a containing element or the
 page body. Use the existing product's layout and framework. Do not copy the
@@ -107,7 +107,7 @@ fallback for unsupported or non-ASCII labels; it does not change the original
 input string. Plain output never emits terminal control sequences.
 
 On hosts without `curses`, use the plain snapshots. Windows, macOS, and different
-terminal emulators were not tested in this build. See the evidence report.
+terminal emulators were not tested in this build. See the [historical test report](https://github.com/Master0fFate/just-my-skills/blob/main/docs/angelcore-design/evidence/test-report.md).
 
 ## Convert an image
 
@@ -128,29 +128,32 @@ browser screenshot. The default ASCII coverage values are estimates.
 
 ## Run the checks
 
+For the installed skill, run `python tools/audit.py` from the skill folder.
+For development checks, run these commands from the full repository root:
+
 ```sh
-python -m pip install -r requirements-dev.txt
-python -m pytest -q tests
-python tools/audit.py --output evidence/package-audit.json
+python -m pip install -r tests/angelcore-design/requirements.txt
+python -m pytest -q tests/angelcore-design
+python skills/angelcore-design/tools/audit.py --output .cache/angelcore-design/package-audit.json
 python -m playwright install chromium
-python tests/browser_check.py
-# For a browser environment that cannot navigate to local HTTP:
-python tests/browser_check.py --offline
+python tests/angelcore-design/browser_check.py
 ```
 
-The browser script uses system Chromium when available, otherwise the installed
-Playwright browser. HTTP mode starts a loopback-only server; offline mode starts
-no server and inlines the same trusted local HTML, CSS, JavaScript, and images.
-Offline mode does not test HTTP asset loading. Chromium sandboxing is enabled
-by default. Use `--no-sandbox` only when an approved isolated local-test environment
-requires it, never to browse untrusted sites. Use `--output <temporary-directory>`
-to keep historical evidence separate; the default output can overwrite old captures.
+When local HTTP navigation is unavailable, run
+`python tests/angelcore-design/browser_check.py --offline` instead. The browser
+script uses system Chromium when available, otherwise the installed Playwright
+browser. HTTP mode starts a loopback-only server; offline mode starts no server
+and inlines the same trusted local HTML, CSS, JavaScript, and images. Offline
+mode does not test HTTP asset loading. Chromium sandboxing is enabled by default.
+Use `--no-sandbox` only in an approved isolated local-test environment, never to
+browse untrusted sites. Output defaults to `.cache/angelcore-design` at the
+repository root; `--output <directory>` overrides it.
 
 The checks are deliberately separate: local code tests, browser behavior and
 layout checks, and visual inspection. None alone proves user preference or full
-accessibility conformance. The historical results and limits are in
-`evidence/test-report.md`; they do not verify a new revision. Record fresh results
-for changed code rather than reusing earlier pass counts.
+accessibility conformance. The [historical test report](https://github.com/Master0fFate/just-my-skills/blob/main/docs/angelcore-design/evidence/test-report.md)
+does not verify a new revision. Record fresh results rather than reusing earlier
+pass counts.
 
 ## Rights and reuse
 
