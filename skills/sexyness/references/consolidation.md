@@ -1,21 +1,20 @@
-# Capability map
+# Legacy name map
 
-Use the maintained owner. Retired names are migration notes, not extra skills to
-load. Each playbook keeps a distinct deliverable and verification surface.
+Consult this map only when an old prompt or skill name needs translation. For
+full current routing, use [Sexyness](../SKILL.md); this map is not a catalog of
+current capabilities. Former names are historical labels, not registered
+command aliases or extra skills to load or install. They grant no additional
+authority.
 
-| Former skill | Maintained destination | Preserved capability |
-| --- | --- | --- |
-| accelerate | code-sexyness | Small end-to-end increments, uncertain-dependency checks, rapid build/test/learn, honest handoff |
-| animate-sexyness | smoothness-sexyness | Purposeful motion, timing ranges, FLIP/shared elements, interruptible transitions, runtime cleanup |
-| abstraction-layers | architecture-sexyness | Intent-to-detail layers, ownership and boundary contracts |
-| constraint-driven-optimization | performance-sexyness | Resource bounds, equivalent workloads, bounded state, adversarial checks |
-| fibonacci-design | design-sexyness | Optional ratio-based styling, scoped tokens, layout containment |
-| karpathy-guidelines | code-sexyness | Surgical changes, simple implementations, verification and scope control |
-| humanizer | copy-sexyness | Meaning preservation, voice matching, contextual editing; MIT notice retained |
+| Former name | Current playbook and interpretation |
+| --- | --- |
+| accelerate | [code-sexyness](../subskills/code-sexyness/SKILL.md): ACCELERATE uses complete, narrow increments and evidence; urgency does not expand authority. |
+| animate-sexyness | [smoothness-sexyness](../subskills/smoothness-sexyness/SKILL.md): interaction continuity and interruptible motion; animation is not mandatory. |
+| abstraction-layers | [architecture-sexyness](../subskills/architecture-sexyness/SKILL.md): ownership, layers, and boundary contracts for a concrete structural cause, not speculative abstractions. |
+| constraint-driven-optimization | [performance-sexyness](../subskills/performance-sexyness/SKILL.md): remove unnecessary work, shrink the input processed, and measure representative workloads; no mandatory repository rewrite or line-count target. |
+| fibonacci-design | [design-sexyness](../subskills/design-sexyness/SKILL.md): current interface design and tokens, not a prescribed Fibonacci or ratio system. |
+| karpathy-guidelines | [code-sexyness](../subskills/code-sexyness/SKILL.md): scoped, direct implementation and verification; not permission for unrelated cleanup. |
+| humanizer | [copy-sexyness](../subskills/copy-sexyness/SKILL.md): edit for clarity and voice while preserving meaning and factual claims. The [humanizer MIT notice](../subskills/copy-sexyness/LICENSE-humanizer) is retained. |
 
-The bundle has no external frontend toolkit dependency. Browser inspection uses
-the project's available tools. Native implementation uses current primary
-platform guidance rather than a second competing design manual.
-
-The root routes; domain playbooks execute; quality-loop supplies concise evidence
-and stop rules. Do not add a separate general refinement skill to the same pass.
+Current playbooks own their methods. Combine them only for distinct in-scope
+criteria or a diagnosed cause, as directed by the root.
