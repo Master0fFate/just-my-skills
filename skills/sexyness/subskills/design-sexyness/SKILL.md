@@ -212,7 +212,7 @@ Hue = the color. Saturation = pure ↔ gray. Lightness = black ↔ white. Tint =
 - **Sizing**: height **40–48px** default (36 compact, 56 for mobile CTAs; never under 40 on touch). Horizontal padding ~**24–32px** or 1.5–2× the font size. Mobile forms: full-width primary. Text **14–16px**, Medium/SemiBold. Use icons only where they clarify the action; icon-only controls need accessible names.
 - **Tap target ≥ 44×44px** including invisible padding, even if the visual is smaller (icon buttons, text links).
 - **Radius consistent** across every button in the product. Match it to inputs.
-- **Every state**: default, hover (lighten/darken ~6–8% or lift shadow), focus-visible (2px ring, offset 2px, in primary color), active/pressed (darker, shadow removed, optional 1px translate), disabled (reduced opacity 40–50% or gray fill, no shadow, `cursor: not-allowed`), loading (spinner replaces label; keep width stable).
+- **Every state**: default, hover (lighten/darken ~6–8% or lift shadow), focus-visible (2px ring, offset 2px, in primary color), active/pressed (darker, shadow removed; see §11 for press motion), disabled (reduced opacity 40–50% or gray fill, no shadow, `cursor: not-allowed`), loading (spinner replaces label; keep width stable).
 - **Pairs**: primary on the right, secondary on the left (reach for right-handed thumbs; reading order ends on the action). Don't show "Back" on step one.
 - **Labels are verbs that say what happens**: "Create account", "Save changes", "Add to cart" — not "Submit", "OK", "Yes". For consequential/irreversible actions (charges, deletions), say it in the label: "Complete purchase — $49", "Delete project". Add helper text below if the consequence isn't obvious.
 - Destructive actions: red *outline or text* style by default; filled red only inside a confirmation.
@@ -332,11 +332,23 @@ Personality is the thread that connects every asset choice. Decide it first; che
 
 - Purpose #1: **feedback**. The user did a thing; the UI acknowledges it (toggle slides, heart fills, button presses, item slides out). Purpose #2: **continuity** (where did that panel come from / go?). Purpose #3: delight — only after 1 and 2.
 - **Fast.** Micro feedback 100–200ms; component transitions 200–300ms; page/modal transitions 300–400ms; **never over ~500ms** for anything the user is waiting on. Animation that delays the task is a bug, however pretty.
-- **Easing**: `ease-out` for things entering/appearing (fast start, settle), `ease-in` for things leaving, `ease-in-out` for things moving between positions, **linear only for continuous** (spinners, progress). Springs for playful personalities; keep them damped.
-- Animate **transform and opacity**; avoid animating layout (width/height/top) — jank.
-- Hover/press feedback on everything clickable (color shift, lift, scale 0.98 on press). Skeleton screens over spinners for content loads > 300ms; optimistic UI for likes/toggles.
-- Respect `prefers-reduced-motion`: swap movement for fades or nothing.
-- The showcase-animation trap: 3D hero sequences and long choreographed transitions are hard to implement, slow on real devices, and get uninstalled. Keep it micro.
+- **Easing**: `ease-out` for things entering/appearing (fast start, settle), `ease-in` for things leaving, `ease-in-out` for things moving between positions, **linear only for continuous** (spinners, progress). For gesture releases, match the user's velocity rather than the clock.
+- Keep loading feedback separate from motion: use skeletons for content loads over 300ms and optimistic feedback for reversible actions such as likes or toggles.
+
+When building or reviewing interactive web UI, identify which of these rules fit the components on screen. Use the same behavior for equivalent controls; don't add an effect unless it explains an action or state change.
+
+1. **Entrances:** When scale helps show where a panel appeared, start at `scale(0.97)` and settle at `scale(1)`. Don't grow it from zero.
+2. **Buttons:** Scale to `0.97` while pressed; return to `1` on release or cancellation. Keep a visible pressed fill or border even without motion.
+3. **Password errors:** Show a persistent error message associated with the field. A short, gentle shake on rejection draws attention to the message; neither shaking nor turning the field red explains the error by itself.
+4. **Steppers:** Slide the next step in from the forward side and the previous step from the opposite side, following the reading direction. A fade alone doesn't distinguish Next from Back. Keep the current step labeled.
+5. **Accordions:** A basic height transition can't interpolate between `0` and `auto`. Where `@supports (interpolate-size: allow-keywords)` passes, opt the panel into intrinsic-size interpolation. Otherwise open and close immediately; keep expanded state and keyboard access correct either way.
+6. **Position:** Move elements with a `transform` such as `translateX()`, not by animating `top` or `left`. Reserve layout animation for changes that actually need to move surrounding content, such as expanding a panel.
+7. **Theme switches:** Disable transitions on affected elements before changing theme values. Restore transitions after the browser has applied the new styles, so unrelated controls don't animate through intermediate colors.
+8. **Tooltip groups:** Delay the first tooltip, then show neighboring tooltips immediately while the user explores the group. Reset the delay after they leave and pause. Support keyboard focus as well as hover.
+9. **Flicks:** Track the finger during the drag. On release, start a damped spring with the release velocity rather than replaying a fixed-duration slide. Let a new drag interrupt it.
+10. **Carousel edges:** Past the first or last item, move the track progressively less than the finger. On release or cancellation, settle back to the nearest valid edge. Keep previous/next controls usable without dragging.
+
+With `prefers-reduced-motion: reduce`, skip shakes, scaling, slides and spring travel; show the resulting state directly. Keep errors, focus and current position understandable without motion. Check keyboard and touch input, not just pointer hover.
 
 ---
 
@@ -455,6 +467,7 @@ Tailwind users: put the same values in `theme.extend` and use semantic names (`b
 
 **Motion & a11y**
 - [ ] Feedback on every interaction; durations ≤ 300ms typical, nothing > 500ms blocking
+- [ ] For §11, try the applicable actions: press/release, reject a password, go forward/back, open/close, switch themes, move between tooltips, flick, and drag past both edges. Repeat with reduced motion. Report which rules were applied or skipped and why; distinguish observed behavior from untested guidance.
 - [ ] Reduced-motion respected; keyboard-operable; semantic elements; alt text
 - [ ] Layout holds at 320px and 1920px; no layout shift from images/fonts
 

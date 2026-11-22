@@ -42,7 +42,9 @@ img, svg, video { display: block; max-width: 100%; height: auto; }
   transition: background var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out),
               transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
-.btn:active { transform: translateY(1px); }
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active { transform: scale(0.97); }
+}
 .btn:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; box-shadow: none; transform: none; }
 .btn .icon { width: 18px; height: 18px; }
 .btn--sm { --h: 36px; padding-inline: var(--sp-4); font-size: 13px; }
@@ -234,7 +236,8 @@ Labels for all tabs or for none. 3–5 items.
 .modal__body { color: var(--color-text-muted); }
 .modal__actions { display: flex; justify-content: flex-end; gap: var(--sp-3); padding-top: var(--sp-2); }
 @keyframes fade { from { opacity: 0; } }
-@keyframes rise { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .backdrop, .modal { animation: none; } }
 @media (max-width: 480px) { .backdrop { place-items: end center; padding: 0; } .modal { border-radius: var(--radius-lg) var(--radius-lg) 0 0; } }
 ```
 `role="dialog" aria-modal="true" aria-labelledby`, focus trap, Esc closes, return focus to trigger. Name the object in the title; buttons name the action.
