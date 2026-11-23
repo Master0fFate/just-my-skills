@@ -1,6 +1,6 @@
 # Plan contract templates
 
-Load only when a complex or durable plan needs more structure. Select fields that change execution. These are output templates, not required ceremonies.
+Use these contracts alongside the master plan skeleton. Adapt fields to the project and preserve the structural relationships needed for execution.
 
 ## Compact control artifact
 

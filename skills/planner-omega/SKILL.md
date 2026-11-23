@@ -13,10 +13,10 @@ Produce a useful plan or handoff, not a planning ceremony. This skill owns the *
 
 ## Route by intent
 
-- **Plan:** a multi-step goal needs sequencing, choices, or risk control. Use the lightest useful outline.
+- **Plan:** a multi-step goal needs a structured master plan: project anatomy, deliverables, work breakdown, dependencies, and gated execution. Adapt depth and artifacts to the project without omitting material structure.
 - **Brainstorm:** the user wants a brain dump captured or converged. Load [brainstorm-convergence.md](references/brainstorm-convergence.md) only for this mode.
 - **Prompt specification:** the requested deliverable is a precise prompt or reusable task handoff. Load [prompt-specification.md](references/prompt-specification.md) only for this mode.
-- For durable, complex plans, load [plan-contract.md](references/plan-contract.md) for templates. Do not load every reference by default.
+- For plans, load [plan-contract.md](references/plan-contract.md) and [structural method](references/01_STRUCTURAL_METHOD.md). Use the [master plan skeleton](assets/MASTER_PLAN_SKELETON.md) as an adaptable starting point, not a mandatory section list. Consult [execution](references/03_EXECUTION_SYSTEM.md), [domain patterns](references/04_DOMAIN_PATTERNS.md), [Markdown style](references/02_VISUAL_MARKDOWN.md), and [verification and maintenance](references/05_VERIFY_AND_MAINTAIN.md) as needed. Examples cover [software](examples/SOFTWARE_EXCERPT.md) and [non-software](examples/NON_SOFTWARE_EXCERPT.md).
 
 Skip this skill for factual answers, simple rewrites, and small edits. “Build,” “implement,” or “research” alone is not a trigger. If the user requests immediate execution, state the shortest useful plan and do the work. Do not stop for plan approval unless authorization or a material unresolved risk requires it.
 
@@ -37,6 +37,14 @@ Use actual tools and inspected sources. For current, version-specific, costly, r
 
 Scan only relevant concerns: users, architecture, data, security/privacy, accessibility, operations, cost, regulation, maintenance, and handoff. Include a concern only if it changes a decision, task, dependency, risk, or check. Stop research when another source is unlikely to change the route.
 
+## Structure the master plan
+
+Build a navigable project anatomy showing components, workstreams, or processes and their boundaries. Map actual and proposed deliverables and their locations separately from work packages. Decompose outcomes into a work breakdown and actionable checkboxes, map dependencies and genuinely parallel work, and organize execution into phases with deliverables and objective exit gates. Combine structures when appropriate, but retain distinctions that matter. Label proposed artifacts; never present imagined files as existing.
+
+For each consequential component or work package, identify its purpose, inputs, outputs, boundaries, dependencies, owner when known, and proof of completion. Surface the smallest meaningful demonstration early. Include risks, decisions, current state, and an actionable first work session. Do not invent dates, owners, results, or completion. Adapt architecture to the domain rather than forcing software structures onto every project.
+
+For updates, inspect the existing plan and project state; preserve stable IDs, links, decisions, and evidence-backed progress. Change only affected structures and dependencies, recording the reason and next action. For audits, distinguish claimed state from inspected evidence and identify mismatches.
+
 ## Preserve ideas before selection
 
 During ongoing dictation, capture without critique unless requested. When the user asks to converge, proceed without an extra permission ritual. Keep stable idea IDs and trace merged, parked, or rejected ideas back to their unique contribution. Separate facts, claims, assumptions, values, and options. Compare novelty and feasibility separately. Test unusual but uncertain ideas instead of silently deleting them. Record a counter-case, a decision reason, and reopen conditions for consequential choices.
@@ -49,8 +57,8 @@ When evidence changes an assumption, dependency, constraint, or risk, update onl
 
 ## Default delivery
 
-Keep the default plan under 1000 words. Use: **goal and constraints → evidence/assumptions → recommended route → ordered tasks and gates → risks/reopen conditions → next action**. Omit empty sections. Provide detail only where it changes execution.
+Deliver a structured master plan covering outcome and constraints, evidence and assumptions, project anatomy, deliverables, work breakdown, dependencies, gated phases, risks and decisions, status, and the first work session. Adapt or combine sections to fit the project; give the plan enough detail to execute and maintain it.
 
-Keep small plans inline. Use a user-requested artifact or an existing plan file when durable state helps; report its path. Do not create automatic `.spec` files or duplicate ledgers. A prompt handoff uses ROLE, TASK, INPUT, CONTEXT, OUTPUT, CONSTRAINTS, QUALITY, EXAMPLES, and EDGE CASES, with absent inputs stated clearly.
+Use an existing plan file when available. For a new durable plan, create `MASTER_PLAN.md` or follow the project's existing documentation conventions; for an inline-only request, deliver it inline. Report the actual path and do not duplicate ledgers. When Python is available, run `python <skill-directory>/scripts/validate_plan.py path/to/MASTER_PLAN.md`; the validator checks form, not factual correctness or feasibility. A prompt handoff uses ROLE, TASK, INPUT, CONTEXT, OUTPUT, CONSTRAINTS, QUALITY, EXAMPLES, and EDGE CASES, with absent inputs stated clearly.
 
 Before delivery, check intent, dependency order, resource conflicts, evidence gaps, and actual acceptance state. Remove filler. End with an actionable next step, not another planning session.
