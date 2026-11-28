@@ -330,9 +330,11 @@ Personality is the thread that connects every asset choice. Decide it first; che
 
 ## 11. Motion and microinteractions
 
-- Purpose #1: **feedback**. The user did a thing; the UI acknowledges it (toggle slides, heart fills, button presses, item slides out). Purpose #2: **continuity** (where did that panel come from / go?). Purpose #3: delight — only after 1 and 2.
-- **Fast.** Micro feedback 100–200ms; component transitions 200–300ms; page/modal transitions 300–400ms; **never over ~500ms** for anything the user is waiting on. Animation that delays the task is a bug, however pretty.
-- **Easing**: `ease-out` for things entering/appearing (fast start, settle), `ease-in` for things leaving, `ease-in-out` for things moving between positions, **linear only for continuous** (spinners, progress). For gesture releases, match the user's velocity rather than the clock.
+When building or reviewing motion, read the [19 UI/UX animation principles](references/ui-ux-animation-principles.md) and apply only the ones that serve the task. For component timings, drag handling, and toast behavior, see [interaction timing and gesture rules](references.md). Use §12 for accessibility.
+
+- Purpose #1: **feedback**. The user did a thing; the UI acknowledges it (toggle slides, heart fills, button presses, item slides out). Purpose #2: **continuity** (where did that panel come from / go?). Cut motion that conveys neither feedback nor continuity.
+- **Fast.** Keep standard control and dialog transitions under 300ms. A larger page change can take longer, but must not block input. Animation that delays the task is a bug, however pretty.
+- **Easing**: `ease-out` for entrances and exits (fast start, settle), `ease-in-out` for elements already on screen moving or changing shape, **linear only for continuous** (spinners, progress). For gesture releases, match the user's velocity rather than the clock.
 - Keep loading feedback separate from motion: use skeletons for content loads over 300ms and optimistic feedback for reversible actions such as likes or toggles.
 
 When building or reviewing interactive web UI, identify which of these rules fit the components on screen. Use the same behavior for equivalent controls; don't add an effect unless it explains an action or state change.
@@ -403,9 +405,9 @@ Set these first, derive everything from them. Adjust values to the personality; 
   --shadow-primary: 0 8px 24px rgba(62,142,244,.30);
 
   /* motion */
-  --ease-out: cubic-bezier(.16,1,.3,1); --ease-in: cubic-bezier(.7,0,.84,0);
+  --ease-out: cubic-bezier(.23,1,.32,1);
   --ease-in-out: cubic-bezier(.65,0,.35,1);
-  --dur-fast: 150ms; --dur-base: 240ms; --dur-slow: 360ms;
+  --dur-fast: 150ms; --dur-base: 200ms; --dur-slow: 280ms;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0f1115; --bg-subtle: #161a20; --surface: #1b2028;
