@@ -330,6 +330,8 @@ Personality is the thread that connects every asset choice. Decide it first; che
 
 ## 11. Motion and microinteractions
 
+When building or reviewing motion, read the [19 UI/UX animation principles](references/ui-ux-animation-principles.md) and apply only the ones that serve the task. Use the component rules below for concrete behavior and §12 for accessibility.
+
 - Purpose #1: **feedback**. The user did a thing; the UI acknowledges it (toggle slides, heart fills, button presses, item slides out). Purpose #2: **continuity** (where did that panel come from / go?). Purpose #3: delight — only after 1 and 2.
 - **Fast.** Micro feedback 100–200ms; component transitions 200–300ms; page/modal transitions 300–400ms; **never over ~500ms** for anything the user is waiting on. Animation that delays the task is a bug, however pretty.
 - **Easing**: `ease-out` for things entering/appearing (fast start, settle), `ease-in` for things leaving, `ease-in-out` for things moving between positions, **linear only for continuous** (spinners, progress). For gesture releases, match the user's velocity rather than the clock.
