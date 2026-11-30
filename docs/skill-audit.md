@@ -136,4 +136,4 @@ publication was performed.
 Original collection attribution: github.com/Master0fFate. Retained Humanizer
 material keeps its MIT notice at
 [LICENSE-humanizer](../skills/sexyness/subskills/copy-sexyness/LICENSE-humanizer).
-Existing notices apply to their material; no new collection-wide license is implied.
+See the [current repository license terms](../README.md#license).
