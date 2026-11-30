@@ -16,6 +16,8 @@ If a `scripts/palette.py` sits next to this file, use it to generate tints, shad
 ## 1. Mindset
 
 - **Users don't come for the design. They come to finish a task.** The best interface gets out of the way; people notice bad design constantly and great design almost never. Design toward "invisible": attention goes to the content and the primary action, not to the chrome.
+- **Make the next action obvious at a glance.** Use layout and concise labels instead of instructions, extra screens, or repeated clicks. Keep essential content, status, errors, and material consequences visible.
+- **Make reversible changes immediate.** Apply filters, previews, and low-risk settings as people change them; show the result and offer reset or undo. Keep an explicit commit for purchases, destructive actions, sending, or changes that need a deliberate review; don't discard drafts.
 - **Ugly still loses.** Polish is a trust signal. Two screens that do the same thing are not equal if one has illegible text and a button that looks broken. Usability is the floor; polish is how people decide to trust you.
 - **Every decision is an emotional decision for the audience, not a taste decision for you.** Colors, type, roundness, imagery and tone all push the product toward a personality. Pick the personality the *target user* needs (see §10), then let every asset choice follow from it.
 - **Consistency beats cleverness.** One typeface, one icon set, one corner radius, one spacing scale, one shadow recipe. Inconsistency is the #1 tell of amateur work; sameness is what makes a product feel engineered.
@@ -102,6 +104,11 @@ The user's eye follows a predictable path. You control it with a small set of le
 - Use *gaps* to group: a 32px gap between field groups and 16px within them communicates structure without a single line or box.
 - Too much whitespace exists: when elements stop reading as related, or users must scroll for nothing. Judge by grouping, not by a percentage.
 - E-commerce trick: cut product photos out of their backgrounds ("unboxed" products) — instant whitespace and cleanliness.
+
+### Scrolling
+- For a bounded custom scroll region, measure the content's overflow on its intended scroll axis in CSS pixels. Below **3px**, prevent scrolling and scrollbars; at **3px or more**, enable native scrolling. Base this on the actual layout, not an item count. Respect the platform's scrollbar visibility settings.
+- Reserve enough trailing space that sub-3px overflow cannot clip content, controls, or focus indicators. If that cannot be guaranteed, fix the layout or preserve access instead of applying the threshold. Don't hide unrelated horizontal overflow or change native control behavior.
+- Recalculate when the content or scrollport changes size. Keep keyboard, touch, and wheel access when scrolling is enabled. For a vertical web implementation and its layout constraints, see [the scroll threshold recipe](references/css-recipes.md#scroll-threshold).
 
 ---
 
@@ -228,10 +235,10 @@ Goal = completion rate. Every rule serves that.
 - **Semantic groups** with extra vertical gap or a subheading: identity / contact / address / payment.
 - **Inline, real-time validation** on blur (not on every keystroke for most fields); success and error states both; errors in plain language with a fix ("Password needs 8+ characters"). Never reload and wipe the form.
 - **Explain sensitive fields** with a hint or an (i) tooltip: why you need a phone number, what happens with the address.
-- **Long forms (5+ fields) → steps** with a progress indicator. Same length, lower perceived effort.
+- **Long forms**: group related fields and keep them easy to scan. Use steps only when they simplify the task, not merely because a form has five fields; preserve progress and show where the user is.
 - **Social / passkey / magic-link sign-in** where feasible — the shortest form is no form.
 - **States for every control**: default, hover, focus (ring + border in primary), filled, error, success, disabled, read-only.
-- Controls by data type: **radio** for 2–5 mutually exclusive options (visible, no extra click); **select/dropdown** for 6+ (add type-to-filter for 15+ and show a scrollbar); **checkbox** for multi-select inside a form that gets submitted; **switch** for instant-effect settings that need no submit; **slider** for imprecise ranges, always paired with numeric inputs; **segmented control** for 2–4 view modes.
+- Controls by data type: **radio** for 2–5 mutually exclusive options (visible, no extra click); **select/dropdown** for 6+ (add type-to-filter for more than 15; use the scroll threshold for custom lists); **checkbox** for multi-select (apply filters immediately; submit together only when a deliberate commit is needed); **switch** for instant-effect settings; **slider** for imprecise ranges, always paired with numeric inputs; **segmented control** for 2–4 view modes.
 - Checkbox/radio visual size 20–24px with 44px tap area; the label is clickable too.
 
 ### Cards
@@ -288,7 +295,7 @@ Goal = completion rate. Every rule serves that.
 ### Overlays: modals, toasts, popovers
 - **Modal** for decisions that block progress; max-width 480–560px, 24–32px padding, title → body → actions (primary right). Dim 40–60%. Close on Esc and outside click unless destructive-in-progress.
 - **Toast** for non-blocking confirmation, 3–5s, bottom-center/top-right, with an undo when possible.
-- **Popover/dropdown** anchored to its trigger, 8px offset, soft shadow, scrollbar when > 6–8 items, keyboard navigable.
+- **Popover/dropdown** anchored to its trigger, 8px offset, soft shadow, room for roughly 6–8 items, keyboard navigable. Use the scroll threshold for actual overflow rather than forcing a scrollbar based on item count.
 - Confirmation dialogs: name the object ("Delete 'Q3 budget.xlsx'?"), buttons say the action ("Delete file" / "Keep file"), never "Yes/No" or "OK/Cancel" where Cancel could mean either thing.
 
 ---
@@ -296,6 +303,7 @@ Goal = completion rate. Every rule serves that.
 ## 9. Microcopy
 
 You own the words on buttons, labels, empty states, errors and dialogs. They are UI.
+- Put the essential information first and remove redundant instructions. Keep the labels, feedback, and consequences people need to act safely.
 - **Buttons: specific verb + object.** "Next step" > "Next"; "Add to favorites" > "Favorite". Not over-descriptive: "Go to the next step of the process" is noise.
 - **No double negatives.** "Cancel subscription?" with a "Cancel" button is a trap. Use "Keep subscription" / "Cancel subscription".
 - **Errors say what happened and what to do**: "No internet connection. Check your Wi-Fi and try again." — not "Error 0x3F" or "Something went wrong".
@@ -333,7 +341,7 @@ Personality is the thread that connects every asset choice. Decide it first; che
 When building or reviewing motion, read the [19 UI/UX animation principles](references/ui-ux-animation-principles.md) and apply only the ones that serve the task. For component timings, drag handling, and toast behavior, see [interaction timing and gesture rules](references.md). Use §12 for accessibility.
 
 - Purpose #1: **feedback**. The user did a thing; the UI acknowledges it (toggle slides, heart fills, button presses, item slides out). Purpose #2: **continuity** (where did that panel come from / go?). Cut motion that conveys neither feedback nor continuity.
-- **Fast.** Keep standard control and dialog transitions under 300ms. A larger page change can take longer, but must not block input. Animation that delays the task is a bug, however pretty.
+- **Fast.** Acknowledge input immediately and use brief, polished motion to connect the action to its result. Keep standard control and dialog transitions under 300ms. A larger page change can take longer, but must not block input. Animation that delays the task is a bug, however pretty.
 - **Easing**: `ease-out` for entrances and exits (fast start, settle), `ease-in-out` for elements already on screen moving or changing shape, **linear only for continuous** (spinners, progress). For gesture releases, match the user's velocity rather than the clock.
 - Keep loading feedback separate from motion: use skeletons for content loads over 300ms and optimistic feedback for reversible actions such as likes or toggles.
 
@@ -432,6 +440,7 @@ Tailwind users: put the same values in `theme.extend` and use semantic names (`b
 
 **Hierarchy**
 - [ ] Blur test: page purpose, primary action, and grouping are visible at a squint
+- [ ] Reversible changes respond immediately without an unnecessary Apply step; necessary consequences stay clear
 - [ ] Exactly one primary action per view; attention-grabbers ≤ 2
 - [ ] Most important content is top/left; actions bottom/right
 
@@ -440,6 +449,7 @@ Tailwind users: put the same values in `theme.extend` and use semantic names (`b
 - [ ] Space between groups > space within groups
 - [ ] Nothing (except full-bleed media/nav) touches screen edges; mobile margins 20–24px
 - [ ] Reading content ≤ 65–75ch; forms not stretched
+- [ ] Thresholded scroll regions don't scroll below 3px, scroll at 3px and above, and keep content and focus visible
 
 **Type**
 - [ ] One typeface (two max, contrasting); ≤ 8 sizes from a named scale

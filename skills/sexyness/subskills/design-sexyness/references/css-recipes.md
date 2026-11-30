@@ -1,8 +1,8 @@
-# Component recipes (CSS)
+# Component recipes
 
 Production-grade starting points that follow SKILL.md. They assume the token names from §13 (`--color-*`, `--sp-*`, `--radius-*`, `--shadow-*`, `--dur-*`, `--ease-*`). Copy, then adjust radius/weight/motion to the personality — don't change the structure.
 
-Contents: base · button · input · select · checkbox/radio/switch · card · tab bar · top nav · sidebar · modal · toast · table · skeleton · empty state · utilities
+Contents: base · button · input · select · scroll threshold · checkbox/radio/switch · card · tab bar · top nav · sidebar · modal · toast · table · skeleton · empty state · utilities
 
 ---
 
@@ -133,7 +133,62 @@ Markup: label always present (`<label class="field__label" for="email">Email add
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235b6573' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 6l4 4 4-4'/></svg>");
   background-repeat: no-repeat; background-position: right 14px center; }
 ```
-Use a native `<select>` for ≤ 15 options. Beyond that, a combobox with type-to-filter, a visible scrollbar on the list, keyboard navigation, and max-height ~320px.
+Use a native `<select>` for ≤ 15 options. Beyond that, a combobox with type-to-filter, keyboard navigation, and max-height ~320px. For a custom list, use the actual overflow and the threshold below instead of forcing a scrollbar by item count.
+
+## Scroll threshold
+
+For a bounded vertical region, suppress scrolling below 3 CSS pixels of overflow and enable native scrolling at 3px or more. The browser and operating system control when an enabled scrollbar is visible. Leave `overflow-y: auto` as the fallback if JavaScript, `ResizeObserver`, or `overflow-y: clip` is unavailable.
+
+```html
+<div class="scroll-threshold" role="region" aria-label="Activity" tabindex="0">
+  <div class="scroll-threshold__content">
+    <p>Activity appears here.</p>
+  </div>
+</div>
+```
+
+```css
+.scroll-threshold {
+  max-height: 20rem;
+  padding: 0;
+  border: 0;
+  overflow-x: visible;
+  overflow-y: auto;
+}
+.scroll-threshold[data-scrollable="false"] { overflow-y: clip; }
+.scroll-threshold__content {
+  display: flow-root;
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+```
+
+```js
+function watchScrollThreshold(port, content) {
+  if (!("ResizeObserver" in window) || !CSS.supports("overflow-y", "clip")) return () => {};
+
+  function update() {
+    const overflow = content.getBoundingClientRect().bottom + port.scrollTop - port.getBoundingClientRect().bottom;
+    const scrollable = overflow >= 3 ? "true" : "false";
+    if (port.dataset.scrollable !== scrollable) port.dataset.scrollable = scrollable;
+  }
+
+  const observer = new ResizeObserver(update);
+  observer.observe(port, { box: "border-box" });
+  observer.observe(content, { box: "border-box" });
+  update();
+
+  return () => {
+    observer.disconnect();
+    delete port.dataset.scrollable;
+  };
+}
+
+const port = document.querySelector(".scroll-threshold");
+const stopWatching = watchScrollThreshold(port, port.firstElementChild);
+```
+
+Start watching after the region is mounted and call `stopWatching()` when it is removed. The example measures fractional CSS pixels, including while scrolled, and responds to changes in the region or content size. Keep the scrollport borderless and unpadded; the single normal-flow wrapper must enclose all content, with no descendants extending past it. Don't transform or apply CSS `zoom` to it or its ancestors. Horizontal overflow remains visible when vertical scrolling is off; reflow it or give wide content its own horizontal scroller inside the wrapper. The trailing padding must cover both the sub-3px overflow and the farthest reach of any focus outline or other essential visual ink. The 8px above accommodates a 4px focus treatment; increase it if necessary. If those constraints cannot be met, adapt the measurement and layout or keep native scrolling so no content becomes unreachable. Check changes in content, available size, focus, and scrollbar width on the target platforms.
 
 ## Checkbox, radio, switch
 
