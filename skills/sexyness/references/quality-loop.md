@@ -8,8 +8,9 @@ steps, tracker files, or a second plan merely to use this reference.
 
 For each material acceptance criterion and protected invariant, choose a
 concrete evidence method before making changes. Establish a baseline when
-claiming an improvement over the original. Use the selected playbooks for
-specific methods and status vocabulary, not a new reporting schema.
+claiming an improvement over the original. Use the selected playbooks for specific methods and status vocabulary. The
+optional [UI review record](../assets/ui-review-report.md) collects findings,
+conditions, and rechecks when a UI task needs a durable handoff.
 
 When playbooks are combined, keep one acceptance set. Order work by dependency
 and note which later changes could invalidate earlier evidence. A passing check

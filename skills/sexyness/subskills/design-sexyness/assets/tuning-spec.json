@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "purpose": "Optional example for bounded visual comparison; adapt to the actual product and decision.",
+  "status": "example_not_product_defaults",
+  "scope": {
+    "component": "<real component>",
+    "route": "<real page route and state>",
+    "token_source": "<project token file>",
+    "environment": "development_or_test_build_or_protected_internal_tool"
+  },
+  "parameters": [
+    {
+      "id": "content_width",
+      "label": "Content width",
+      "type": "number",
+      "unit": "rem",
+      "min": 32,
+      "max": 80,
+      "step": 1,
+      "baseline": 64,
+      "binding": "<project token>",
+      "reason": "Compare line length and page balance."
+    },
+    {
+      "id": "section_space",
+      "label": "Section space",
+      "type": "number",
+      "unit": "rem",
+      "min": 1,
+      "max": 6,
+      "step": 0.25,
+      "baseline": 3,
+      "binding": "<project token>",
+      "reason": "Compare information grouping."
+    },
+    {
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "type": "number",
+      "unit": "px",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "baseline": 8,
+      "binding": "<project token>",
+      "reason": "Compare shape within the chosen brand."
+    }
+  ],
+  "controls": [
+    "Visible labels, units and current values",
+    "Keyboard operation and visible focus",
+    "Original baseline and reset, including related preview state",
+    "Named presets and export when useful"
+  ],
+  "safeguards": [
+    "Use the real component and layout; compare under the same viewport, content, theme and state.",
+    "Reject malformed, non-finite, unknown or incompatible imports; validate types and units and clamp numeric values before rendering.",
+    "Allow only specified bindings; never evaluate imported code or render arbitrary CSS.",
+    "Gate controls using a development or test build or genuinely protected internal access; a query parameter alone is not a gate.",
+    "Save selected values in real product tokens or configuration and remove temporary overrides.",
+    "Verify a clean production reload without editor state, query parameters or exposed development controls."
+  ],
+  "domain_routes": {
+    "interaction_timing_and_motion": "../../smoothness-sexyness/SKILL.md",
+    "runtime_measurement": "../../performance-sexyness/SKILL.md"
+  },
+  "acceptance": {
+    "decision": "<which variant supports the task and why>",
+    "comparison_evidence": "<screenshots or observations under matched conditions>",
+    "selected_values": {},
+    "verification": "<build and checks performed, plus untested limits>"
+  }
+}

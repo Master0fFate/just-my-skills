@@ -45,8 +45,21 @@ live integration.
 Run required project checks and focused tests for changed behavior. For a bug,
 check the same reproduction before and after when possible. Include relevant
 failure or boundary cases; do not add tests that merely repeat the implementation.
-Exercise changed UI controls in a real browser when available. Compare speed
-claims under equivalent workloads.
+Exercise changed UI controls in a real browser when available. When realistic
+extremes or missing data might break the surface, use [UI data stress](references/ui-data-stress.md)
+to exercise accepted values separately from rejection and recovery. Compare
+speed claims under equivalent workloads.
+
+A claim is **vacuously true** when it asserts that all elements of an empty set
+satisfy a condition, or when an implication's premise is false. For example,
+`rows.every(isValid)` passes for an empty list without calling `isValid`.
+Exercise the intended path with inputs that actually reach it. Require nonempty
+input only when the contract requires it.
+
+Own local concurrency implementation and its checks here. Exercise the relevant
+competing operations or cancellation paths; use
+[architecture-sexyness](../architecture-sexyness/SKILL.md) for shared guarantees
+across module boundaries.
 
 After a failed check, inspect the evidence and test a specific cause. Do not
 repeat an unchanged failure without new evidence. Change the method or report

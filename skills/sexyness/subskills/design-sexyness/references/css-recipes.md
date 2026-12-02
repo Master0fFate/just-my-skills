@@ -1,6 +1,6 @@
 # Component recipes
 
-Production-grade starting points that follow SKILL.md. They assume the token names from §13 (`--color-*`, `--sp-*`, `--radius-*`, `--shadow-*`, `--dur-*`, `--ease-*`). Copy, then adjust radius/weight/motion to the personality — don't change the structure.
+Starting points governed by [SKILL.md](../SKILL.md) and its anti-template policy. The [visual craft token starter](visual-craft.md#implementation-tokens) uses short color names such as `--bg` and `--primary`, while these recipes use `--color-bg` and `--color-primary`; map the color names consistently before use. Adapt radius, weight, motion, and structure to the task, while preserving accessibility.
 
 Contents: base · button · input · select · scroll threshold · checkbox/radio/switch · card · tab bar · top nav · sidebar · modal · toast · table · skeleton · empty state · utilities
 

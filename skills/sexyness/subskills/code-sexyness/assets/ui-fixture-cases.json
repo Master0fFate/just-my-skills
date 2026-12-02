@@ -1,0 +1,537 @@
+{
+  "catalog_version": 1,
+  "title": "Original synthetic cases for data stress tests",
+  "provenance": "All fixture examples in this file are original. S03 informed the general test method; no source dataset is reproduced.",
+  "source_method": "https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/break-ui/SKILL.md",
+  "usage": {
+    "field_names": "Semantic roles only. Adapt them to the existing application schema, types, units, and relationships.",
+    "validity": "Every case depends on the application's schema. A candidate is not proof that the value is accepted.",
+    "suite_selection": "Use accepted-data layout cases only after checking the contract. Test rejected values in the separate validation suite.",
+    "boundaries": "Derive exact limits, page size, and values beyond limits from the verified contract. Do not guess missing limits.",
+    "network": "Media identifiers are metadata, not URLs. Map them to local synthetic media or intercepted responses; block real network requests.",
+    "state_controls": "State names, media identifiers, mock responses, delays, and dimensions are test metadata. Do not insert them into product records.",
+    "environment": "Enable fixtures only in a gated development or test environment. A query parameter alone is not a gate.",
+    "data_safety": "Do not change live records or call real purchase, messaging, or account operations.",
+    "evidence": "Record case IDs and observed results. Label unrendered conclusions as inferred."
+  },
+  "cases": [
+    {
+      "id": "text.short_label",
+      "values": {
+        "label": "Q"
+      },
+      "schema_check": "Use only if a one-character label is accepted.",
+      "check_goals": [
+        "Keep the control usable when its text is short.",
+        "Check spacing and accessible names."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "text.long_title",
+      "values": {
+        "title": "Regional service delivery review for the distributed equipment support group"
+      },
+      "schema_check": "Check the field's actual length and content rules.",
+      "check_goals": [
+        "Keep the title readable at the real container width.",
+        "Keep adjacent actions available."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "text.unbroken_identifier",
+      "values": {
+        "identifier": "EXPORT-OPS-WEST-20261202-ATTACHMENTS-RECONCILIATION-REVIEW-000073"
+      },
+      "schema_check": "Map to a field that accepts this identifier shape and length.",
+      "check_goals": [
+        "Prevent horizontal overflow.",
+        "Preserve a way to read and copy the full identifier."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "text.similar_file_names",
+      "values": {
+        "file_names": [
+          "Equipment inspection results - regional archive - revision 08.pdf",
+          "Equipment inspection results - regional archive - revision 09.pdf"
+        ]
+      },
+      "schema_check": "Use the application's accepted file-name rules.",
+      "check_goals": [
+        "Keep the differing revision visible or accessible.",
+        "Do not make distinct items appear identical."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "text.long_email",
+      "values": {
+        "email": "regional.reports+weekly.digest@operations-west.example.test"
+      },
+      "schema_check": "Check email length and syntax rules; map only to an email field.",
+      "check_goals": [
+        "Keep neighboring controls inside the row.",
+        "Provide access to the full address without a hover-only dependency."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "text.multiline",
+      "values": {
+        "description": "Inspection is complete.\nTwo attachments require review before the record can be closed."
+      },
+      "schema_check": "Use only if line breaks are allowed in this field.",
+      "check_goals": [
+        "Keep line breaks intentional.",
+        "Avoid clipped content and unintended row overlap."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "text.literal_symbols",
+      "values": {
+        "label": "Research & review <draft> **pending**"
+      },
+      "schema_check": "Use a plain-text field that accepts these characters.",
+      "check_goals": [
+        "Display the intended literal text.",
+        "Do not treat plain text as markup or executable content."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "optional.omitted",
+      "values": {
+        "record": {
+          "id": "fixture-record-01",
+          "label": "Example record"
+        }
+      },
+      "schema_check": "Identify actual optional fields to omit; do not omit required fields.",
+      "check_goals": [
+        "Keep useful spacing when optional metadata is absent.",
+        "Show an appropriate fallback only where needed."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "optional.null",
+      "values": {
+        "subtitle": null,
+        "image_url": null
+      },
+      "schema_check": "Use null only where the API contract accepts it.",
+      "check_goals": [
+        "Do not display null as text.",
+        "Keep fallbacks consistent with populated records."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "optional.empty_string",
+      "values": {
+        "subtitle": "",
+        "note": ""
+      },
+      "schema_check": "Check whether empty strings are allowed or normalized to missing values.",
+      "check_goals": [
+        "Avoid empty separators and unexplained blank rows.",
+        "Preserve the expected accessible name."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "collection.zero",
+      "values": {
+        "items": [],
+        "total": 0
+      },
+      "schema_check": "Map to a collection that can be empty.",
+      "check_goals": [
+        "Show a useful empty state.",
+        "Keep the next valid action available."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "collection.one",
+      "values": {
+        "items": [
+          {
+            "id": "fixture-01",
+            "label": "Sample item"
+          }
+        ],
+        "total": 1
+      },
+      "schema_check": "Map item shape and identifiers to the application.",
+      "check_goals": [
+        "Use the appropriate singular label.",
+        "Keep navigation and grid spacing coherent."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "collection.several",
+      "values": {
+        "items": [
+          {
+            "id": "fixture-01",
+            "label": "Sample item 01"
+          },
+          {
+            "id": "fixture-02",
+            "label": "Sample item 02"
+          },
+          {
+            "id": "fixture-03",
+            "label": "Sample item 03"
+          },
+          {
+            "id": "fixture-04",
+            "label": "Sample item 04"
+          },
+          {
+            "id": "fixture-05",
+            "label": "Sample item 05"
+          },
+          {
+            "id": "fixture-06",
+            "label": "Sample item 06"
+          },
+          {
+            "id": "fixture-07",
+            "label": "Sample item 07"
+          },
+          {
+            "id": "fixture-08",
+            "label": "Sample item 08"
+          },
+          {
+            "id": "fixture-09",
+            "label": "Sample item 09"
+          },
+          {
+            "id": "fixture-10",
+            "label": "Sample item 10"
+          },
+          {
+            "id": "fixture-11",
+            "label": "Sample item 11"
+          },
+          {
+            "id": "fixture-12",
+            "label": "Sample item 12"
+          }
+        ],
+        "total": 12
+      },
+      "schema_check": "Replace with the actual page boundary and a justified larger count when relevant.",
+      "check_goals": [
+        "Keep all actions reachable.",
+        "Check wrapping, scroll access, and collection totals."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "number.zero",
+      "values": {
+        "count": 0,
+        "ratio": 0
+      },
+      "schema_check": "Use the application's count and ratio types and accepted range.",
+      "check_goals": [
+        "Display zero correctly.",
+        "Avoid undefined calculations and misleading empty progress."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "number.digit_transition",
+      "values": {
+        "before": 999,
+        "after": 1000
+      },
+      "schema_check": "Use only where both values are accepted.",
+      "check_goals": [
+        "Check width changes when a digit is added.",
+        "Keep neighboring labels and actions stable."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "money.locale_formats",
+      "values": {
+        "samples": [
+          {
+            "amount": "9876543.21",
+            "currency": "EUR",
+            "locale": "pl-PL"
+          },
+          {
+            "amount": "543210",
+            "currency": "JPY",
+            "locale": "ja-JP"
+          },
+          {
+            "amount": "-1234.56",
+            "currency": "PLN",
+            "locale": "pl-PL"
+          }
+        ],
+        "amount_unit": "major"
+      },
+      "schema_check": "Map decimal strings to the application's numeric representation; use only supported currencies, locales, and negative amounts.",
+      "check_goals": [
+        "Keep signs, decimals, units, and full amounts readable.",
+        "Use the product's currency precision and formatting rules."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "language.expanded_label",
+      "values": {
+        "label": "Ustawienia powiadomień dla zespołów projektowych",
+        "language": "pl"
+      },
+      "schema_check": "Use only for a supported locale or as a clearly labeled exploratory test.",
+      "check_goals": [
+        "Allow longer localized labels.",
+        "Keep actions usable at narrow widths."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "language.grapheme_sequences",
+      "values": {
+        "label": "🧑🏾‍🔧 Service crew — Café"
+      },
+      "schema_check": "Check accepted Unicode content and normalization behavior.",
+      "check_goals": [
+        "Do not split visible character sequences.",
+        "Check fallback icons, line height, and text clipping."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "language.cjk",
+      "values": {
+        "label": "設計確認と更新予定",
+        "language": "ja"
+      },
+      "schema_check": "Use only for a supported locale or an exploratory test.",
+      "check_goals": [
+        "Check text wrapping without spaces.",
+        "Keep glyphs readable and unclipped."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "language.mixed_direction",
+      "values": {
+        "label": "طلب 314 / ORD-072 / جاهز",
+        "direction": "auto"
+      },
+      "schema_check": "Check whether user content may contain right-to-left text; map direction metadata to the existing rendering system.",
+      "check_goals": [
+        "Keep identifier order understandable.",
+        "Check punctuation and nearby control placement."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "image.failed_request",
+      "values": {
+        "mock_response_status": 404,
+        "media_fixture_id": "missing-portrait.png"
+      },
+      "schema_check": "Map the media identifier to an accepted media field through a local mock; simulate failure without network access.",
+      "check_goals": [
+        "Show the intended image fallback.",
+        "Keep the image area and accessible text stable."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "image.delayed_response",
+      "values": {
+        "mock_delay_ms": 1800,
+        "media_fixture_id": "sample-portrait.png"
+      },
+      "schema_check": "Map the media identifier to an accepted media field; use a controlled delay in the local mock.",
+      "check_goals": [
+        "Keep dimensions stable before the image loads.",
+        "Preserve access to surrounding content."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "image.unusual_proportions",
+      "values": {
+        "intrinsic_width": 360,
+        "intrinsic_height": 2160,
+        "alt_text": "Synthetic inspection poster",
+        "media_fixture_id": "tall-poster.png"
+      },
+      "schema_check": "Use a local synthetic image with the stated proportions and accepted media type.",
+      "check_goals": [
+        "Avoid distortion and unintended container growth.",
+        "Keep important image content accessible."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "state.loading",
+      "values": {
+        "test_state": "loading",
+        "mock_response_pending": true
+      },
+      "schema_check": "Map state controls to the test adapter; do not add them to application records.",
+      "check_goals": [
+        "Make the pending operation clear.",
+        "Keep keyboard focus and layout stable."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "state.no_results",
+      "values": {
+        "test_state": "ready",
+        "query": "sample-not-found",
+        "items": [],
+        "total": 0
+      },
+      "schema_check": "Use the application's search response shape.",
+      "check_goals": [
+        "Explain that the query has no matches.",
+        "Allow the user to clear or change the search."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "state.recoverable_error",
+      "values": {
+        "test_state": "error",
+        "mock_response_status": 503,
+        "display_message": "The report is temporarily unavailable."
+      },
+      "schema_check": "Use the application's existing error model; supply the failure through a local mock.",
+      "check_goals": [
+        "Show useful recovery information.",
+        "Preserve entered data and a reachable retry action where supported."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "state.partial_results",
+      "values": {
+        "items": [
+          {
+            "id": "fixture-01",
+            "label": "Available sample",
+            "subtitle": "Review is complete."
+          },
+          {
+            "id": "fixture-02",
+            "label": "Second sample",
+            "subtitle": null
+          }
+        ],
+        "unavailable_sections": [
+          "attachments"
+        ]
+      },
+      "schema_check": "Use only optional null fields and a partial-result state the application supports.",
+      "check_goals": [
+        "Keep available information usable.",
+        "Explain missing sections without treating the whole screen as complete."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "state.permission_denied",
+      "values": {
+        "test_state": "permission_denied",
+        "mock_response_status": 403,
+        "display_message": "This action is not available for this account."
+      },
+      "schema_check": "Use isolated test roles and the existing permission model; do not weaken authorization.",
+      "check_goals": [
+        "Keep protected actions unavailable.",
+        "Provide clear context and a valid next step."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "date.day_boundary",
+      "values": {
+        "timestamp": "2026-12-31T23:40:00-03:00",
+        "display_time_zone": "Europe/Warsaw"
+      },
+      "schema_check": "Map to an accepted timestamp field and supported time-zone settings.",
+      "check_goals": [
+        "Check the displayed date after time-zone conversion.",
+        "Keep date and time meaning clear."
+      ],
+      "validity": "depends_on_schema",
+      "candidate_suite": "accepted_data_layout"
+    },
+    {
+      "id": "validation.required_empty",
+      "values": {
+        "title": ""
+      },
+      "schema_check": "Use only when the verified contract rejects an empty required title.",
+      "candidate_suite": "validation",
+      "check_goals": [
+        "Reject the value with a useful field error.",
+        "Retain other valid input and allow correction."
+      ],
+      "validity": "depends_on_schema"
+    },
+    {
+      "id": "validation.wrong_number_type",
+      "values": {
+        "count": "several"
+      },
+      "schema_check": "Use only when the verified contract requires a numeric value.",
+      "candidate_suite": "validation",
+      "check_goals": [
+        "Reject invalid input safely.",
+        "Avoid displaying an invalid calculation or corrupting stored data."
+      ],
+      "validity": "depends_on_schema"
+    }
+  ]
+}

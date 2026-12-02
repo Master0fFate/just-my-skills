@@ -24,6 +24,12 @@ Fewer lines, files, or branches do not by themselves prove better performance.
    measurements. State uncertainty if only code inspection is possible.
 4. For substantial work, read [the optimization contract](references/optimization-contract.md).
 
+For perceived latency and interaction feedback, coordinate with
+[smoothness-sexyness](../smoothness-sexyness/SKILL.md). This playbook still owns
+actual, comparable measurements: distinguish acknowledgment, time to usable
+content, and completion when relevant; faster feedback alone does not establish
+that the underlying work completed sooner.
+
 ## Optimize in order
 
 - Delete unnecessary work and duplicate operations first.

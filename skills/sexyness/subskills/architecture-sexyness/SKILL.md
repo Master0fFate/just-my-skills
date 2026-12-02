@@ -31,6 +31,30 @@ Use this playbook for structural changes with a concrete cause. Review-only requ
 4. Update tests and call sites affected by the boundary change.
 5. Verify the system still behaves through its public surface.
 
+## Boundary contracts
+
+Apply these concepts only where the boundary's contract warrants them; record
+assumptions and use proportionate evidence such as representative tests, traces,
+or contract examples rather than requiring blanket formal proof.
+
+- **Graceful degradation:** name the failure or lost capability and specify a
+  usable, honest fallback where possible; if a core guarantee cannot be kept,
+  say the capability is unavailable rather than promise it. Coordinate the
+  user-visible fallback with [design-sexyness](../design-sexyness/SKILL.md).
+- **Liveness:** desired progress eventually occurs under stated assumptions;
+  failure or cancellation can instead be specified terminal outcomes. This is
+  not a safety guarantee that something bad never happens.
+- **Deadlock freedom:** participants cannot remain permanently mutually blocked.
+  It does not guarantee individual progress or freedom from starvation.
+- **Linearizability:** a concurrent history is equivalent to a legal sequential
+  history respecting real-time order of nonoverlapping operations; each operation
+  appears atomic between invocation and response. Require it only when the
+  contract warrants it, not from eventual consistency or client UI behavior.
+
+For local implementation and test quality, use
+[code-sexyness](../code-sexyness/SKILL.md); shared promises across boundaries
+belong here.
+
 ## QA Gate
 
 - The new structure reduces real complexity or blast radius.

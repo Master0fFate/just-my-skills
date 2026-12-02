@@ -44,10 +44,10 @@ playbook instructions.
 | Observable need | Current entrypoint |
 | --- | --- |
 | Implement, debug, refactor, review code, or run ACCELERATE increments | [code-sexyness](subskills/code-sexyness/SKILL.md) |
-| Build, style, or critique UI, including frontend markup: layout, hierarchy, typography, identity, tokens, components, and states | [design-sexyness](subskills/design-sexyness/SKILL.md) |
-| Improve input feedback, async continuity, races, interruption, recovery, or purposeful motion | [smoothness-sexyness](subskills/smoothness-sexyness/SKILL.md) |
+| Set product design direction, build or review a UI flow, or polish its hierarchy, layout, navigation, typography, identity, and visible states | [design-sexyness](subskills/design-sexyness/SKILL.md) |
+| Improve perceived latency, input feedback, async continuity, races, interruption, recovery, or purposeful motion | [smoothness-sexyness](subskills/smoothness-sexyness/SKILL.md) |
 | Diagnose a runtime or resource bottleneck: establish a workload and baseline, remove work, and shrink the input processed | [performance-sexyness](subskills/performance-sexyness/SKILL.md) |
-| Correct ownership, dependency direction, state flow, or contracts across modules or layered documents/workflows; local code cleanup stays with code | [architecture-sexyness](subskills/architecture-sexyness/SKILL.md) |
+| Correct ownership, dependency direction, state flow, or shared contracts, including failure, progress, and consistency guarantees | [architecture-sexyness](subskills/architecture-sexyness/SKILL.md) |
 | Edit UI copy or prose while preserving facts, numbers, uncertainty, and voice | [copy-sexyness](subskills/copy-sexyness/SKILL.md) |
 | Generate a requested concept or bitmap asset using an available image tool; imagery is optional for ordinary design | [imagegen-sexyness](subskills/imagegen-sexyness/SKILL.md) |
 | Address explicit accessibility, a11y, WCAG, keyboard, or another applicable accessibility requirement; not an automatic full audit | [accessibility-sexyness](subskills/accessibility-sexyness/SKILL.md) |
@@ -69,16 +69,20 @@ not invent its instructions, output, or success.
 
 Add another playbook only for a distinct in-scope acceptance criterion or a
 diagnosed cause requiring its method. Domain playbooks can implement their own
-work: editing UI styles alone does not automatically add code. A broader
-redesign with nontrivial behavior work can need design followed by code. Order
-work by dependency, agree on one acceptance set, and avoid duplicate intake or
-full audits. Preserve baseline accessibility regardless of the route. A newly
-found out-of-scope concern is a finding, not permission to expand the task.
+work: editing UI styles alone does not automatically add code. For a redesign, start
+with design; its handoffs route behavior, measured latency, and shared contracts
+only when the task needs them. Order work by dependency, agree on one acceptance
+set, and avoid duplicate intake or full audits. Preserve baseline accessibility
+regardless of the route. A newly found out-of-scope concern is a finding, not
+permission to expand the task.
 
 Examples:
 
 - A cramped premium dashboard with a typography problem starts with design;
   don't require images, motion, code review, or a full audit.
+- An explicit Design With Intent pass starts with design. Choose the relevant
+  methods for direction, complete flows, first-use review, realistic fixtures,
+  or visual tuning; do not make all of them prerequisites for a small fix.
 - Old search results overwriting newer ones calls for smoothness and async
   correctness, not decorative animation.
 - A measured slow endpoint calls for performance on that workload, not a
