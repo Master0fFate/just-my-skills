@@ -12,7 +12,7 @@ A personalized skill and agent collection for daily agent workflows. [regular up
 
 ## Install
 
-Download the [skill pack](https://github.com/Master0fFate/just-my-skills/archive/refs/heads/main.zip). The archive contains `skills/`, `agents/`, and this README; ordinary clones contain the full source tree.
+Download the [skill pack](https://github.com/Master0fFate/just-my-skills/archive/refs/heads/main.zip). The archive contains `skills/`, `agents/`, this README, and the license. A clone contains the full source tree.
 
 To build the same archive from a clone:
 
@@ -21,3 +21,10 @@ git archive --format=zip --output=../just-my-skills.zip main
 ```
 
 Copy only the complete `skills/<name>` folders you want into `~/.agents/skills/<name>` where your host supports that location. Keep each skill's references, assets, and other support files together. Other hosts use different paths; follow their discovery instructions. Agent instructions are optional and maintained separately in `agents/`. Python and development test dependencies are not needed to load skills.
+
+## License
+
+The [MIT license](LICENSE) covers the original software and documentation by Master0fFate in this repository. Keep the license and copyright notice with copies or substantial portions of that material.
+
+- The Copy Sexyness playbook includes material adapted from Humanizer by Siqi Chen. Keep its [original MIT notice](skills/sexyness/subskills/copy-sexyness/LICENSE-humanizer) with that material.
+- The [Fate UI reference screenshot](skills/angelcore-design/references/target-ui.png) is for visual reference and is outside the scope of the MIT license. See the [Angelcore source notes](skills/angelcore-design/references/sources.md).
