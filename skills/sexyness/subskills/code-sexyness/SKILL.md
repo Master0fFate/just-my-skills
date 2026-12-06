@@ -2,9 +2,10 @@
 name: code-sexyness
 description: >-
   Implement, debug, refactor, or review code with small verified changes, precise
-  names, clear types, direct control flow, and useful tests. Also owns ACCELERATE
-  and rapid build-test-iterate requests. Use performance-sexyness for measured
-  runtime bottlenecks and architecture-sexyness for cross-module contracts.
+  names, clear types, direct control flow, and useful tests. Owns behavior-preserving
+  deletion, ACCELERATE, and rapid build-test-iterate requests. Use
+  performance-sexyness for measured runtime bottlenecks and architecture-sexyness
+  for cross-module contracts.
 disable-model-invocation: true
 ---
 
@@ -38,6 +39,37 @@ On substantial simplification passes, aim for 2–4× fewer branches and lines o
 implementation code where the baseline has that much waste. Compare the same
 scope before and after, including code moved into helpers. Don't trade clarity,
 validation, failure handling, tests, or public behavior for a smaller count.
+
+## Behavior-preserving deletion mode
+
+Use this for explicit code cleanup, such as “delete everything that isn't
+pulling its weight without changing behavior.” Look for dead code, unused
+dependencies, retired feature flags, and duplicate helpers within the agreed
+scope. A review-only request identifies candidates without removing them.
+
+1. Record the baseline revision, affected behavior and public contracts, and
+   the checks and counts you will repeat. Include failures, defaults, supported
+   configurations, and outputs, not just the happy path.
+2. Prove each candidate is unnecessary. Trace callers from actual entrypoints,
+   including exports, scripts, build tooling, plugin and host discovery, dynamic
+   imports, string-based lookup, and config or environment switches. Check
+   manifests, docs, reusable templates, examples, and external consumers where
+   applicable. No search hits is not proof of no use. For dependencies, check
+   tooling, side effects, peers, and clean resolution where possible. Retire a
+   flag only when rollout evidence and supported configurations establish the
+   surviving path and rule out remaining opt-outs, rollback uses, and consumers.
+   For duplicates, compare outputs, errors, side effects, and caller contracts.
+   Keep candidates with unresolved usage, compatibility, or ownership.
+3. Delete in small, reversible batches. Preserve published entrypoints,
+   compatibility, reusable examples and assets, and existing tests. Update
+   manifests and lockfiles together when applicable. Do not remove untracked or
+   user data, or do unrelated rewrites to reach a deletion target.
+4. Rerun the same relevant checks with comparable inputs and settings, then
+   compare outputs, exit status, and important failure paths. Report exact
+   before/after counts in the same scope (e.g. implementation lines, direct
+   dependencies, flags, or helpers), separately from playbook or docs changes.
+   Name what stayed and why, any unknowns, and what did not run. Smaller counts
+   do not establish a runtime gain.
 
 ## Build
 

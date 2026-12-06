@@ -27,7 +27,7 @@ file loading available. Other hosts may apply different discovery rules.
 
 | Playbook | Owns |
 | --- | --- |
-| [code-sexyness](sexyness/subskills/code-sexyness/SKILL.md) | Implementation, debugging, local refactoring, rapid verified iteration |
+| [code-sexyness](sexyness/subskills/code-sexyness/SKILL.md) | Implementation, debugging, local refactoring, behavior-preserving deletion, rapid verified iteration |
 | [design-sexyness](sexyness/subskills/design-sexyness/SKILL.md) | Visual layout, hierarchy, typography, responsive design, tokens |
 | [smoothness-sexyness](sexyness/subskills/smoothness-sexyness/SKILL.md) | Animation, interruption, async correctness, state continuity |
 | [performance-sexyness](sexyness/subskills/performance-sexyness/SKILL.md) | Measured runtime and resource optimization |

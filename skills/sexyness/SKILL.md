@@ -3,11 +3,11 @@ name: sexyness
 description: >-
   Build, polish, or review code, interfaces, interactions, architecture, and
   prose. Use for sexyness, "make it sexy/premium", UI craft, humanizing text,
-  animation, smoother interactions, measured optimization, ACCELERATE, requested
-  image concepts or assets, explicit accessibility/a11y/WCAG work, and scoped
-  public-website readiness. Load only the relevant local playbooks. Not a broad
-  project audit, migration workflow, planning interview, video renderer, or CLI
-  slop scan.
+  animation, smoother interactions, measured optimization, ACCELERATE,
+  behavior-preserving code cleanup, requested image concepts or assets, explicit
+  accessibility/a11y/WCAG work, and scoped public-website readiness. Load only
+  the relevant local playbooks. Not a broad project audit, migration workflow,
+  planning interview, video renderer, or CLI slop scan.
 ---
 
 # Sexyness
@@ -43,7 +43,7 @@ playbook instructions.
 
 | Observable need | Current entrypoint |
 | --- | --- |
-| Implement, debug, refactor, review code, or run ACCELERATE increments | [code-sexyness](subskills/code-sexyness/SKILL.md) |
+| Implement, debug, refactor, review code, run a behavior-preserving deletion pass, or run ACCELERATE increments | [code-sexyness](subskills/code-sexyness/SKILL.md) |
 | Set product design direction, build or review a UI flow, or polish its hierarchy, layout, navigation, typography, identity, and visible states | [design-sexyness](subskills/design-sexyness/SKILL.md) |
 | Improve perceived latency, input feedback, async continuity, races, interruption, recovery, or purposeful motion | [smoothness-sexyness](subskills/smoothness-sexyness/SKILL.md) |
 | Diagnose a runtime or resource bottleneck: establish a workload and baseline, remove work, and shrink the input processed | [performance-sexyness](subskills/performance-sexyness/SKILL.md) |
@@ -89,8 +89,9 @@ Examples:
   repository rewrite or a line-count target.
 - A requested WCAG audit uses accessibility and remains read-only; findings do
   not authorize fixes.
-- Broad project readiness belongs to shipshape; old-to-new migration belongs to
-  retrofit. Neither is a public-site readiness shortcut.
+- Scoped code deletion without behavior changes starts with code. Broad project
+  readiness and explicit five-principles simplification belong to shipshape.
+  Old-to-new migration belongs to retrofit.
 
 ## Shared quality floor
 
