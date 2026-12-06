@@ -26,19 +26,43 @@ an uncertain critical dependency before building around it. Check installed
 versions or primary documentation for uncertain APIs. A mock does not prove a
 live integration.
 
+## Simplify before adding code
+
+Question every big-picture abstraction in scope. What real variation does it
+handle, or what invariant does it enforce? Delete, inline, or merge layers that
+only forward calls without adding a meaningful boundary. Collapse equivalent
+paths and remove branches that verified contracts make impossible. Prefer the
+most direct implementation that works.
+
+On substantial simplification passes, aim for 2–4× fewer branches and lines of
+implementation code where the baseline has that much waste. Compare the same
+scope before and after, including code moved into helpers. Don't trade clarity,
+validation, failure handling, tests, or public behavior for a smaller count.
+
 ## Build
 
 - Use the existing stack, package manager, conventions, and test tools.
-- Prefer direct control flow, precise names, cohesive functions, strong types,
-  parsed boundaries, explicit errors, and narrow interfaces.
+- Prefer precise names, cohesive functions, narrow interfaces, and explicit
+  errors.
+- Use strict types. Validate external data at the boundary and keep internal
+  types narrow. Don't bypass the checker with `any`, unchecked casts, or
+  blanket suppressions.
+- Model mutually exclusive states with discriminated unions (or the language's
+  equivalent), not overlapping flags and optional fields. Handle variants
+  exhaustively.
 - Use suitable algorithms and data structures. Do not claim speed from style.
 - Implement the smallest complete path, including relevant failure behavior.
   Continue through the requested scope; do not silently substitute a prototype.
-- Avoid speculative abstractions, one-use frameworks, broad casts, swallowed
-  errors, and defensive branches for states the contract makes impossible.
 - Remove imports and helpers made obsolete by the change. Broader dead-code
   removal requires a cleanup scope. Keep public behavior stable unless a
   breaking change is authorized.
+- Look up applicable AI-code lint rules for nontrivial changes. Start with the
+  project's configuration and rule docs. Use the [aislop rules reference](https://docs.scanaislop.com/reference/rules-reference)
+  for common generated-code problems. For TypeScript, see
+  [no-unnecessary-condition](https://typescript-eslint.io/rules/no-unnecessary-condition/)
+  and [switch-exhaustiveness-check](https://typescript-eslint.io/rules/switch-exhaustiveness-check/).
+  Run configured checks for the changed scope. Don't install tooling or change
+  lint policy without authorization.
 
 ## Verify and repeat
 
