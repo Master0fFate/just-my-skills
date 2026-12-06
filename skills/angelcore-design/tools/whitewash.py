@@ -11,7 +11,7 @@ from typing import Sequence
 import numpy as np
 from PIL import Image, ImageFilter, UnidentifiedImageError
 
-from ascii_dither import MAX_PIXELS, binary_pixels, load_source, output_size, parse_crop, same_file
+from ascii_dither import binary_pixels, load_source, output_size, parse_crop, same_file
 
 TINTS = {
     "neutral": ((0, 0, 0), (255, 255, 255)),
@@ -179,8 +179,8 @@ def whitewash(gray: np.ndarray, rng: np.random.Generator, args: argparse.Namespa
     value = sparkles(value, rng, args.sparkles, args.sparkle_size)
     if args.dither == "full":
         value = grain(value, rng, args.grain)
-        value = scanlines(value, args.scan_period, args.scan_depth)
-        return dither(value * args.peak, args.dither, args.matrix), value * args.peak
+        tone = scanlines(value, args.scan_period, args.scan_depth) * args.peak
+        return dither(tone, args.dither, args.matrix), tone
     tone = value * args.peak
     value = dither(value, args.dither, args.matrix)
     value = grain(value, rng, args.grain)
@@ -268,8 +268,6 @@ def main(argv: Sequence[str] | None = None) -> int:
                 raise ValueError("A color residue cannot survive full binary dither.")
             source = load_source(args.source, args.crop)
             size = output_size(source.size, args.width, args.height)
-            if size[0] * size[1] > MAX_PIXELS:
-                raise ValueError("Output is too large.")
             gray = np.asarray(source.resize(size, Image.Resampling.LANCZOS), dtype=np.float64)
             value, tone = whitewash(gray, rng, args)
             image = tint(value, args.tint)

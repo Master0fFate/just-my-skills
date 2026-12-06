@@ -123,7 +123,7 @@ def fill_step(r, start=500):
             return k, "#ffffff"
     if contrast(r[start], "#ffffff") < 3.0 and contrast(r[start], "#14191f") >= 4.5:
         return start, "#14191f"
-    for k in order:
+    for k in order[2:]:
         if contrast(r[k], "#ffffff") >= 4.5:
             return k, "#ffffff"
     return start, "#14191f"
@@ -168,11 +168,11 @@ def build(primary, secondary=None, neutral=False):
         "info": semantic(212, ph, 80, 48),
     }
 
-    ramps = {"primary": ramp(primary, "primary"), "gray": gray}
+    ramps = {"primary": ramp(primary), "gray": gray}
     if secondary:
-        ramps["secondary"] = ramp(secondary, "secondary")
+        ramps["secondary"] = ramp(secondary)
     for k, v in sem.items():
-        ramps[k] = ramp(v, k)
+        ramps[k] = ramp(v)
 
     P, G = ramps["primary"], ramps["gray"]
     pk, pon = fill_step(P, P["seed"])   # the shade used for filled buttons (text on it must pass AA)

@@ -85,9 +85,13 @@ def threshold_grid(shape: tuple[int, int], size: int) -> np.ndarray:
     return matrix[np.arange(rows)[:, None] % size, np.arange(cols)[None, :] % size]
 
 
-def binary_pixels(tone: np.ndarray, matrix: int = 4) -> np.ndarray:
+def _validate_tone(tone: np.ndarray) -> None:
     if tone.ndim != 2 or not np.isfinite(tone).all() or ((tone < 0) | (tone > 1)).any():
         raise ValueError("Tone must be a finite two-dimensional map in [0, 1].")
+
+
+def binary_pixels(tone: np.ndarray, matrix: int = 4) -> np.ndarray:
+    _validate_tone(tone)
     return (tone > threshold_grid(tone.shape, matrix)).astype(np.uint8) * 255
 
 
@@ -97,8 +101,7 @@ def ascii_text(tone: np.ndarray, ramp: str = DEFAULT_RAMP,
         raise ValueError("Ramp must start with space and contain at least two unique characters.")
     if any(not 32 <= ord(char) <= 126 for char in ramp):
         raise ValueError("Art ramp must contain printable ASCII only.")
-    if tone.ndim != 2 or not np.isfinite(tone).all() or ((tone < 0) | (tone > 1)).any():
-        raise ValueError("Tone must be a finite two-dimensional map in [0, 1].")
+    _validate_tone(tone)
     if coverage is None:
         coverage = DEFAULT_COVERAGE if ramp == DEFAULT_RAMP else np.linspace(0, 1, len(ramp))
     levels = np.asarray(coverage, dtype=np.float64)

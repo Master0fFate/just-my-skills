@@ -27,7 +27,6 @@ body.ac { margin: 0; }
 .work-art { position: absolute; inline-size: 768px; block-size: 768px; inset: 0; margin: auto; max-inline-size: none; }
 .work-state { padding: 16px 20px; }
 .work-empty { margin: auto; max-inline-size: 28rem; padding: 24px; text-align: center; }
-.work-empty p + p { margin-block-start: 8px; }
 .local-log { padding: 24px; display: grid; align-content: start; gap: 16px; }
 .log-entry { padding-block-end: 16px; border-block-end: 1px solid var(--ac-rule); overflow-wrap: anywhere; }
 .log-entry p { white-space: pre-wrap; margin-block-start: 8px; }
@@ -47,10 +46,8 @@ body.ac { margin: 0; }
 .page-top nav { display: flex; flex-wrap: wrap; gap: 8px; }
 .page-intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; padding-block: 64px 48px; border-block-end: 1px solid var(--ac-rule); }
 .ac .page-title { max-inline-size: 24ch; font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.25; font-weight: 400; letter-spacing: -0.025em; }
-.page-intro .ac-kicker { margin-block-end: 16px; }
 .reading { font-size: 1rem; line-height: 1.7; }
 .intro-side { align-self: end; }
-.intro-side p + p { margin-block-start: 20px; }
 .page-section { padding-block: 32px; border-block-end: 1px solid var(--ac-rule); }
 .section-top { margin-block-end: 24px; }
 .filter-row { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 16px; margin-block-end: 24px; }
