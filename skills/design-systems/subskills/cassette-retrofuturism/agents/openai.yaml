@@ -1,0 +1,15 @@
+interface:
+  display_name: Cassette Retrofuturism
+  short_description: Build apps with red CRT glow and cassette retro graphics
+  default_prompt: Use $cassette-retrofuturism to build or restyle this application
+    with visible red phosphor glow, CRT scanlines, horizontal light bleed, angular
+    display type, and illuminated control panels.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: false

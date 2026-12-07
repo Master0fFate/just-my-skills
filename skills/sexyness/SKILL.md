@@ -155,8 +155,8 @@ Never fabricate supporting facts, users, testimonials, measurements, checks,
 conformance, generated images, or visual inspection.
 
 For adjacent work, use planner-omega for a plan deliverable, shipshape for broad
-project readiness, retrofit for migration, angelcore-design for its specifically
-requested style, and an actually installed media or CLI specialist for those
+project readiness, retrofit for migration, design-systems for its bundled named
+styles, and an actually installed media or CLI specialist for those
 explicit jobs. Do not load neighbors automatically. Consult
 [consolidation](references/consolidation.md) only for former names and migration
 mapping; the current entrypoints above are the routing authority.

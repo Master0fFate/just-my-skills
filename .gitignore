@@ -15,6 +15,7 @@
 *.sqlite3
 *.db
 skills/angelcore-design/references/look/
+skills/design-systems/subskills/angelcore-design/references/look/
 
 # Installed dependencies and Python caches
 node_modules/

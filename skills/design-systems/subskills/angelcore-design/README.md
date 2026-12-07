@@ -9,10 +9,10 @@ interfaces, and explicitly requested non-UI work.
 
 ## Start here
 
-Use this folder in place of the old `angelcore-design` folder in the location
-where your agent loads local skills. Keep `SKILL.md` at the folder root and keep
-the relative paths intact. Do not load both versions under the same skill name.
-The exact installation path depends on your agent; this bundle does not assume one.
+Install the complete `design-systems` folder in the location where your agent
+loads local skills. Its wrapper routes to this nested skill; keep this folder's
+relative paths intact. Remove an older standalone `angelcore-design` install to
+avoid duplicate discovery. The exact installation path depends on your agent.
 
 Give the agent a real task and the content it must use. For example:
 
@@ -134,7 +134,7 @@ For development checks, run these commands from the full repository root:
 ```sh
 python -m pip install -r tests/angelcore-design/requirements.txt
 python -m pytest -q tests/angelcore-design
-python skills/angelcore-design/tools/audit.py --output .cache/angelcore-design/package-audit.json
+python skills/design-systems/subskills/angelcore-design/tools/audit.py --output .cache/angelcore-design/package-audit.json
 python -m playwright install chromium
 python tests/angelcore-design/browser_check.py
 ```

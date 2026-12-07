@@ -5,7 +5,7 @@ import shutil
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[2] / "skills/angelcore-design"
+ROOT = Path(__file__).resolve().parents[2] / "skills/design-systems/subskills/angelcore-design"
 spec = importlib.util.spec_from_file_location("audit", ROOT / "tools/audit.py")
 a = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(a)

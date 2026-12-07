@@ -1,5 +1,6 @@
 ---
 name: angelcore-design
+disable-model-invocation: true
 description: >-
   Build the user's angelcore look, Angel Core 2026 or dark angelcore: a
   hard-edged near-black interface with whitewashed light. Extreme chiaroscuro

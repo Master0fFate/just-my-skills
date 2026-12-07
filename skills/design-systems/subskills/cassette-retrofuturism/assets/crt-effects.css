@@ -1,0 +1,277 @@
+/* Cassette CRT treatment. Load after tokens.css and the component styles.
+
+   Default: the effects are ON. Use strong treatment on a display/hero region:
+   <section data-crf="dark" class="crf-screen crf-illuminated"
+            data-crf-effects="strong">
+     <h1 class="crf-phosphor crf-bleed">Your product</h1>
+     <span class="crf-signal-bars" aria-hidden="true"></span>
+     <p>Keep this reading text free of effect classes.</p>
+   </section>
+
+   Use data-crf-effects="medium" for selected panels, "low" for dense screens,
+   or "off" for an explicit effects setting. A .crf-crt-off wrapper also works.
+   Put the optional .crf-scan-sweep on an empty aria-hidden child, not on content.
+   It makes one non-blocking pass. It never flickers or repeats.
+
+   Color inputs (all have fallbacks): --crf-accent, --crf-phosphor,
+   --crf-phosphor-rgb (space-separated RGB channels), --crf-phosphor-core,
+   --crf-screen-bg. When changing the hue, update the RGB channels too.
+   Apply display text effects to short titles or identity text only.
+   No content is rasterized, transformed, clipped, or blurred by these rules.
+*/
+
+[data-crf] {
+  --crf-effects-gain: 1;
+  --crf-texture-gain: 1;
+  --crf-bleed-gain: 0;
+  --crf-scan-pitch: 4px;
+}
+
+:where([data-crf], [data-crf] *)[data-crf-effects="strong"] {
+  --crf-effects-gain: 1;
+  --crf-texture-gain: 1;
+}
+
+:where([data-crf], [data-crf] *)[data-crf-effects="medium"] {
+  --crf-effects-gain: 0.62;
+  --crf-texture-gain: 0.7;
+}
+
+:where([data-crf], [data-crf] *)[data-crf-effects="low"] {
+  --crf-effects-gain: 0.28;
+  --crf-texture-gain: 0.42;
+}
+
+/* A screen field has visible horizontal texture and a dark edge falloff.
+   Its pseudo-element sits behind content inside an isolated stacking context.
+   Do not add overflow:hidden to the content container to contain an effect. */
+:where([data-crf], [data-crf] *).crf-screen {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--crf-screen-bg, var(--crf-inset, #100504));
+  background-image: radial-gradient(
+    ellipse at 50% 42%,
+    rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.13 * var(--crf-effects-gain))) 0%,
+    transparent 73%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.42 * var(--crf-effects-gain))),
+    inset 0 0 38px rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.13 * var(--crf-effects-gain))),
+    inset 0 0 110px rgb(0 0 0 / calc(0.58 * var(--crf-effects-gain)));
+}
+
+:where([data-crf], [data-crf] *).crf-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--crf-texture-gain);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(var(--crf-phosphor-rgb, 255 73 63) / 0.075) 0 1px,
+      rgb(0 0 0 / 0.46) 1px 2px,
+      transparent 2px var(--crf-scan-pitch)
+    ),
+    repeating-linear-gradient(
+      to right,
+      rgb(var(--crf-phosphor-rgb, 255 73 63) / 0.025) 0 1px,
+      transparent 1px 3px
+    ),
+    radial-gradient(ellipse at center, transparent 40%, rgb(0 0 0 / 0.58) 100%);
+}
+
+/* Keep the actual glyph sharp. Four light layers supply the bright core,
+   near bloom, halo, and wide falloff. Bleed adds a faint horizontal tail. */
+:where([data-crf], [data-crf] *):is(.crf-phosphor, .crf-bleed) {
+  color: var(--crf-phosphor, var(--crf-accent, #ff493f));
+  text-shadow:
+    0 0 calc(1px * var(--crf-effects-gain)) var(--crf-phosphor-core, #ffc4ac),
+    0 0 calc(7px * var(--crf-effects-gain)) rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.86 * var(--crf-effects-gain))),
+    0 0 calc(22px * var(--crf-effects-gain)) rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.6 * var(--crf-effects-gain))),
+    0 0 calc(58px * var(--crf-effects-gain)) rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.34 * var(--crf-effects-gain))),
+    calc(9px * var(--crf-bleed-gain)) 0 5px rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.32 * var(--crf-bleed-gain) * var(--crf-effects-gain))),
+    calc(24px * var(--crf-bleed-gain)) 0 16px rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.22 * var(--crf-bleed-gain) * var(--crf-effects-gain)));
+}
+
+:where([data-crf], [data-crf] *).crf-bleed {
+  --crf-bleed-gain: 1;
+}
+
+/* Illuminate selected technical frames. Keep ordinary field and focus borders
+   in the component theme. Do not apply this class to every card or control. */
+:where([data-crf], [data-crf] *).crf-illuminated {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.72 * var(--crf-effects-gain)));
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.12 * var(--crf-effects-gain))),
+    inset 0 0 24px rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.12 * var(--crf-effects-gain))),
+    0 0 calc(10px * var(--crf-effects-gain)) rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.17 * var(--crf-effects-gain))),
+    0 0 calc(36px * var(--crf-effects-gain)) rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.12 * var(--crf-effects-gain)));
+}
+
+:where([data-crf], [data-crf] *).crf-illuminated::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline: 7%;
+  block-size: 1px;
+  pointer-events: none;
+  opacity: var(--crf-effects-gain);
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--crf-phosphor, var(--crf-accent, #ff493f)) 20%,
+    var(--crf-phosphor-core, #ffc4ac) 50%,
+    var(--crf-phosphor, var(--crf-accent, #ff493f)) 80%,
+    transparent
+  );
+  box-shadow: 0 0 9px rgb(var(--crf-phosphor-rgb, 255 73 63) / 0.72);
+}
+
+/* A framed screen keeps its dark inset depth as well as the lit outer edge. */
+:where([data-crf], [data-crf] *).crf-screen.crf-illuminated {
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.42 * var(--crf-effects-gain))),
+    inset 0 0 38px rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.13 * var(--crf-effects-gain))),
+    inset 0 0 110px rgb(0 0 0 / calc(0.58 * var(--crf-effects-gain))),
+    0 0 calc(10px * var(--crf-effects-gain)) rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.17 * var(--crf-effects-gain))),
+    0 0 calc(36px * var(--crf-effects-gain)) rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.12 * var(--crf-effects-gain)));
+}
+
+/* The sharp bars occupy the left part of the box. A softened tail stays inside
+   that same box, so the motif cannot create horizontal page overflow. */
+:where([data-crf], [data-crf] *).crf-signal-bars {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  inline-size: 5.25rem;
+  block-size: 2rem;
+  color: var(--crf-phosphor, var(--crf-accent, #ff493f));
+  background-image: repeating-linear-gradient(to bottom, currentColor 0 3px, transparent 3px 6px);
+  background-size: 64% 100%;
+  background-repeat: no-repeat;
+  filter:
+    drop-shadow(0 0 4px rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.7 * var(--crf-effects-gain))))
+    drop-shadow(0 0 15px rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.4 * var(--crf-effects-gain))));
+}
+
+:where([data-crf], [data-crf] *).crf-signal-bars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, currentColor 0 3px, transparent 3px 6px);
+  opacity: calc(0.48 * var(--crf-effects-gain));
+  filter: blur(2px);
+  mask-image: linear-gradient(to right, #000 25%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 25%, transparent 100%);
+}
+
+/* Optional one-pass highlight. Use an EMPTY decorative child inside a screen.
+   This layer is behind content and owns its clipping. No task waits for it. */
+:where([data-crf], [data-crf] *).crf-scan-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+:where([data-crf], [data-crf] *).crf-scan-sweep::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: -20%;
+  block-size: 18%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.17 * var(--crf-effects-gain))),
+    transparent
+  );
+  animation: crf-signal-pass 4200ms ease-in-out 1 both;
+}
+
+@keyframes crf-signal-pass {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 0.7; }
+  100% { transform: translateY(750%); opacity: 0; }
+}
+
+/* An explicit off setting wins over any strong child. Preserve the underlying
+   palette, content, and usable boundaries while removing all emitted light. */
+:where([data-crf], [data-crf] *):is([data-crf-effects="off"], .crf-crt-off),
+:where([data-crf], [data-crf] *):is([data-crf-effects="off"], .crf-crt-off) * {
+  --crf-effects-gain: 0 !important;
+  --crf-texture-gain: 0 !important;
+}
+
+:where([data-crf], [data-crf] *):is([data-crf-effects="off"], .crf-crt-off):is(.crf-phosphor, .crf-bleed),
+:where([data-crf], [data-crf] *):is([data-crf-effects="off"], .crf-crt-off) :is(.crf-phosphor, .crf-bleed) {
+  text-shadow: none !important;
+}
+
+:where([data-crf], [data-crf] *):is([data-crf-effects="off"], .crf-crt-off).crf-illuminated,
+:where([data-crf], [data-crf] *):is([data-crf-effects="off"], .crf-crt-off) .crf-illuminated {
+  border-color: var(--crf-control-border, #777c83);
+}
+
+:where([data-crf], [data-crf] *):is([data-crf-effects="off"], .crf-crt-off).crf-signal-bars,
+:where([data-crf], [data-crf] *):is([data-crf-effects="off"], .crf-crt-off) .crf-signal-bars {
+  filter: none;
+}
+
+:where([data-crf], [data-crf] *):is([data-crf-effects="off"], .crf-crt-off).crf-scan-sweep::before,
+:where([data-crf], [data-crf] *):is([data-crf-effects="off"], .crf-crt-off) .crf-scan-sweep::before {
+  animation: none;
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-crf], [data-crf] *).crf-scan-sweep::before {
+    animation: none;
+    display: none;
+  }
+  /* Keep the static scanlines, light falloff, and glow visible. */
+}
+
+@media (forced-colors: active), print {
+  :where([data-crf], [data-crf] *):is(.crf-screen, .crf-illuminated) {
+    background-image: none;
+    box-shadow: none;
+    border-color: currentColor;
+  }
+  :where([data-crf], [data-crf] *).crf-screen.crf-illuminated {
+    box-shadow: none;
+  }
+  :where([data-crf], [data-crf] *):is(.crf-phosphor, .crf-bleed) {
+    color: inherit;
+    text-shadow: none;
+  }
+  :where([data-crf], [data-crf] *).crf-screen::before,
+  :where([data-crf], [data-crf] *).crf-illuminated::after,
+  :where([data-crf], [data-crf] *).crf-signal-bars,
+  :where([data-crf], [data-crf] *).crf-scan-sweep {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :where([data-crf], [data-crf] *):is(.crf-screen, .crf-illuminated) {
+    background-color: Canvas;
+    color: CanvasText;
+  }
+}
+
+@media print {
+  :where([data-crf], [data-crf] *):is(.crf-screen, .crf-illuminated) {
+    background-color: transparent;
+  }
+}

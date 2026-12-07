@@ -21,7 +21,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-ROOT = REPO_ROOT / "skills/angelcore-design"
+ROOT = REPO_ROOT / "skills/design-systems/subskills/angelcore-design"
 SIZES = [(2048, 835), (1440, 900), (768, 1024), (390, 844), (320, 800)]
 CAGE_CHECK_JS = r"""els => els.filter(e => {
     const s = getComputedStyle(e);

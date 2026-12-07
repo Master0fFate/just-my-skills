@@ -5,7 +5,7 @@ A personalized skill and agent collection for daily agent workflows. [regular up
 ## Layout
 
 - `skills/` contains reusable LLM skills. Each skill lives in its own folder with a `SKILL.md`.
-- [Skill catalog](skills/README.md): ten primary skills, nine on-demand playbooks, and migration routes.
+- [Skill catalog](skills/README.md): ten primary skills, on-demand playbooks and design systems, and migration routes.
 - [Audit record](https://github.com/Master0fFate/just-my-skills/blob/main/docs/skill-audit.md): every original skill, consolidation decisions, checks, and limits.
 - `agents/` contains reusable agent operating contracts. Each agent lives in its own folder with an `AGENTS.md`; see the [agent catalog](agents/README.md).
 - A full source checkout also includes `docs/`, `scripts/`, and `tests/` for maintenance and evaluation.
@@ -27,4 +27,5 @@ Copy only the complete `skills/<name>` folders you want into `~/.agents/skills/<
 The [MIT license](LICENSE) covers the original software and documentation by Master0fFate in this repository. Keep the license and copyright notice with copies or substantial portions of that material.
 
 - The Copy Sexyness playbook includes material adapted from Humanizer by Siqi Chen. Keep its [original MIT notice](skills/sexyness/subskills/copy-sexyness/LICENSE-humanizer) with that material.
-- The [Fate UI reference screenshot](skills/angelcore-design/references/target-ui.png) is for visual reference and is outside the scope of the MIT license. See the [Angelcore source notes](skills/angelcore-design/references/sources.md).
+- The [Fate UI reference screenshot](skills/design-systems/subskills/angelcore-design/references/target-ui.png) is for visual reference and is outside the scope of the MIT license. See the [Angelcore source notes](skills/design-systems/subskills/angelcore-design/references/sources.md).
+- The [Cassette Retrofuturism visual anchor](skills/design-systems/subskills/cassette-retrofuturism/references/visual-anchor.png) is a frame from a Bethesda logo animation, included for personal reference, not product artwork, and is outside this repository's MIT license. Distribution permission is not established; confirm rights before redistributing it. See its [source notes](skills/design-systems/subskills/cassette-retrofuturism/references/sources.md).

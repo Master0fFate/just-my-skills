@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="554" viewBox="0 0 620 554" role="img" aria-labelledby="title description">
+  <title id="title">What’s happening</title>
+  <desc id="description">Four trends in order: Loch is trending in Austria, Ancap is trending, and Narrative and Hose are trending in Austria. Show more appears below the list.</desc>
+  <defs>
+    <linearGradient id="surface" gradientUnits="userSpaceOnUse" x1="42.25" y1="9.75" x2="575.75" y2="543.25">
+      <stop offset="0" stop-color="#101010"/>
+      <stop offset=".3" stop-color="#101010"/>
+      <stop offset=".8" stop-color="#000000"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <g id="ellipsis" fill="#f2f2f2">
+      <circle cx="-7" r="1.7"/><circle r="1.7"/><circle cx="7" r="1.7"/>
+    </g>
+    <style>
+      text { font-family: system-ui, sans-serif; }
+      .heading { font-size: 26px; font-weight: 600; letter-spacing: -.2px; fill: #f2f2f2; }
+      .metadata { font-size: 20px; fill: #999999; }
+      .topic { font-size: 22px; font-weight: 600; fill: #f2f2f2; }
+      .more { font-size: 22px; fill: #1d9bf0; }
+    </style>
+  </defs>
+  <rect width="620" height="554" fill="#000000"/>
+  <rect x="27" y="25" width="564" height="503" rx="24" fill="url(#surface)"/>
+  <rect x="27.5" y="25.5" width="563" height="502" rx="23.5" fill="none" stroke="#ffffff" stroke-opacity=".07"/>
+  <text x="57" y="74" class="heading">What’s happening</text>
+  <g transform="translate(57 126)">
+    <text class="metadata">Trending in Austria</text>
+    <text y="31" class="topic">Loch</text>
+    <use href="#ellipsis" x="491" y="-7"/>
+  </g>
+  <g transform="translate(57 219)">
+    <text class="metadata">Trending</text>
+    <text y="31" class="topic">Ancap</text>
+    <use href="#ellipsis" x="491" y="-7"/>
+  </g>
+  <g transform="translate(57 312)">
+    <text class="metadata">Trending in Austria</text>
+    <text y="31" class="topic">Narrative</text>
+    <use href="#ellipsis" x="491" y="-7"/>
+  </g>
+  <g transform="translate(57 405)">
+    <text class="metadata">Trending in Austria</text>
+    <text y="31" class="topic">Hose</text>
+    <use href="#ellipsis" x="491" y="-7"/>
+  </g>
+  <text x="57" y="495" class="more">Show more</text>
+</svg>

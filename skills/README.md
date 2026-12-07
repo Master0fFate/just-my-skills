@@ -1,6 +1,7 @@
 # Skill pack
 
-Ten primary skills. Nine on-demand Sexyness playbooks. One owner per job.
+Ten primary skills, nine on-demand Sexyness playbooks, and three design systems.
+One owner per job.
 Use the smallest route that produces the requested result; do not stack general
 planning, audit, and polish loops on every task.
 
@@ -8,7 +9,7 @@ planning, audit, and polish loops on every task.
 
 | Skill | Use it for | Not its job |
 | --- | --- | --- |
-| [angelcore-design](angelcore-design/SKILL.md) | Angel Core 2026: hard-edged monochrome UI with chiaroscuro whitewashed light, strict duotone, ornaments, serif voice, dither, and terminal rules | Pastel angelcore, generic dark UI, or a mandatory mascot/layout |
+| [design-systems](design-systems/SKILL.md) | Choose and apply Cassette Retrofuturism, Premium Design, or AngelCore Design | Imposing a named style on unrelated work |
 | [calibrate-how-we-work](calibrate-how-we-work/SKILL.md) | Explicit interview and approved durable collaboration profile | Ordinary task questions or unsolicited profiling |
 | [deep-work](deep-work/SKILL.md) | Explicitly requested high-effort work: three candidate attempts, three challenge reviews, repair, and a fresh acceptance check | A default for ordinary requests or a stand-in for real verification |
 | [explain](explain/SKILL.md) | Beginner explanations and useful visual HTML artifacts | Forced insults, mandatory files, or media-generation substitutes |
@@ -18,6 +19,20 @@ planning, audit, and polish loops on every task.
 | [sexyness](sexyness/SKILL.md) | Scoped code, design, interaction, copy, architecture, measured performance, and public-website readiness | Broad readiness audits or a second general planning system |
 | [shipshape](shipshape/SKILL.md) | Broad audit/fix/recheck, scored assessment, refinement, process simplification | Silent edits in an audit or unsupported readiness claims |
 | [uncluttered-design](uncluttered-design/SKILL.md) | One job per frame for any visual: pages, app screens, dashboards, slides, posters, charts, diagrams | Stripping content the viewer needs or replacing a named style such as angelcore-design |
+
+## Design systems
+
+The wrapper presents the options and a project-specific recommendation when no
+style has been chosen. An explicit choice goes straight to its nested skill.
+Pi's `disable-model-invocation` flag hides the nested entries from automatic
+prompt entries; other hosts may discover them differently. Install the complete
+`design-systems` folder so each style keeps its own references and assets.
+
+| Design system | Character |
+| --- | --- |
+| [cassette-retrofuturism](design-systems/subskills/cassette-retrofuturism/SKILL.md) | Red phosphor, scan lines, and 1980s electronic graphics |
+| [premium-design](design-systems/subskills/premium-design/SKILL.md) | Restrained dark gradient cards and fluid native motion |
+| [angelcore-design](design-systems/subskills/angelcore-design/SKILL.md) | Hard-edged monochrome UI and whitewashed light |
 
 ## Sexyness playbooks
 
@@ -44,6 +59,7 @@ the maintained owner; do not install both the old folder and its replacement.
 
 | Retired name | Maintained owner | What moved |
 | --- | --- | --- |
+| angelcore-design (standalone) | design-systems → angelcore-design | Full style and supporting assets; remove an older standalone install to avoid duplicate discovery |
 | accelerate | sexyness → code-sexyness | Short build/test/learn increments and honest handoff |
 | animate-sexyness | smoothness-sexyness | Purposeful, interruptible motion and tuning rules |
 | brainstorm-funnel | planner-omega | Capture, unique idea traceability, evidence, challenge, convergence |
@@ -58,7 +74,11 @@ Copy only the complete `skills/<name>` folders you want, including linked
 references, assets, and scripts, to `~/.agents/skills/<name>` where your host
 supports that location. Other hosts may use different paths. Agent instructions
 are optional and maintained separately. Python and development dependencies are
-not needed to load skills. Keep backups outside any skill-discovery directory. Remove retired installed
+not needed to load skills. If migrating an existing checkout, local AngelCore
+cover references under the old `skills/angelcore-design/references/look/` path
+are ignored and are not moved by Git. If needed, copy them privately into the
+new nested skill's `references/look/` directory; do not publish them. Keep
+backups outside any skill-discovery directory. Remove retired installed
 folders when adopting this pack, and refresh the host's skill catalog. Editing
 this repository does **not** update global skill installations automatically.
 

@@ -1,0 +1,127 @@
+/* Generated from tokens.json by scripts/theme.py. Import before cassette-ui.css. */
+
+[data-crf] {
+  color-scheme: dark;
+  --crf-font-display: "Rajdhani", "Bahnschrift Condensed", "DIN Condensed", "Arial Narrow", "Liberation Sans Narrow", "DejaVu Sans Condensed", sans-serif;
+  --crf-font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --crf-font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --crf-space-1: 0.25rem;
+  --crf-space-2: 0.5rem;
+  --crf-space-3: 0.75rem;
+  --crf-space-4: 1rem;
+  --crf-space-6: 1.5rem;
+  --crf-space-8: 2rem;
+  --crf-space-12: 3rem;
+  --crf-space-16: 4rem;
+  --crf-radius: 2px;
+  --crf-radius-panel: 3px;
+  --crf-line-width: 1px;
+  --crf-control-min: 2.75rem;
+  --crf-body-size: 1rem;
+  --crf-meta-size: 0.8125rem;
+  --crf-body-leading: 1.55;
+  --crf-display-leading: 1.08;
+  --crf-tracking-label: 0.08em;
+  --crf-motion-fast: 120ms;
+  --crf-motion-normal: 180ms;
+  --crf-motion-intro: 480ms;
+  --crf-ease: cubic-bezier(0.2, 0, 0, 1);
+  --crf-measure: 68ch;
+  --crf-bg: #08090B;
+  --crf-panel: #111317;
+  --crf-raised: #1A1D22;
+  --crf-inset: #070809;
+  --crf-text: #F2ECE1;
+  --crf-muted: #B5B1A8;
+  --crf-line: #34383F;
+  --crf-control-border: #777C83;
+  --crf-accent: #FF493F;
+  --crf-accent-hover: #FF6A5D;
+  --crf-on-accent: #160706;
+  --crf-focus: #FFD17B;
+  --crf-selection: #271A18;
+  --crf-success: #9AD7B0;
+  --crf-warning: #F6C96C;
+  --crf-danger: #FF9B93;
+  --crf-info: #A8CFE2;
+  --crf-chart-1: #FF493F;
+  --crf-chart-2: #F3C77A;
+  --crf-chart-3: #8CC3D5;
+  --crf-chart-4: #B7D18C;
+  --crf-chart-5: #B69BD6;
+  --crf-glow: 0 0 3px rgb(255 73 63 / 0.9), 0 0 14px rgb(255 73 63 / 0.58), 0 0 40px rgb(255 39 29 / 0.3);
+  --crf-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  --crf-phosphor: #FF493F;
+  --crf-phosphor-rgb: 255 73 63;
+  --crf-phosphor-core: #FF9B86;
+  --crf-screen-bg: #0D0506;
+  --crf-glow-panel: inset 0 0 20px rgb(255 73 63 / 0.08), 0 0 4px rgb(255 73 63 / 0.3), 0 0 30px rgb(255 73 63 / 0.13);
+}
+
+[data-crf="light"] {
+  color-scheme: light;
+  --crf-bg: #EEE8DD;
+  --crf-panel: #FAF7F1;
+  --crf-raised: #E3DCCD;
+  --crf-inset: #E7DFD1;
+  --crf-text: #22211D;
+  --crf-muted: #615C54;
+  --crf-line: #CDC4B5;
+  --crf-control-border: #80786D;
+  --crf-accent: #B52620;
+  --crf-accent-hover: #962019;
+  --crf-on-accent: #FFF8EE;
+  --crf-focus: #713D00;
+  --crf-selection: #E4DBCA;
+  --crf-success: #205F43;
+  --crf-warning: #735200;
+  --crf-danger: #9D1C17;
+  --crf-info: #235671;
+  --crf-chart-1: #B52620;
+  --crf-chart-2: #805500;
+  --crf-chart-3: #24617A;
+  --crf-chart-4: #4B6427;
+  --crf-chart-5: #71507D;
+  --crf-glow: none;
+  --crf-shadow: 0 4px 16px rgb(34 33 29 / 0.08);
+  --crf-phosphor: #B52620;
+  --crf-phosphor-rgb: 181 38 32;
+  --crf-phosphor-core: #8F211C;
+  --crf-screen-bg: #FAF7F1;
+  --crf-glow-panel: none;
+}
+
+@media print {
+[data-crf] {
+  color-scheme: light;
+  --crf-bg: #EEE8DD;
+  --crf-panel: #FAF7F1;
+  --crf-raised: #E3DCCD;
+  --crf-inset: #E7DFD1;
+  --crf-text: #22211D;
+  --crf-muted: #615C54;
+  --crf-line: #CDC4B5;
+  --crf-control-border: #80786D;
+  --crf-accent: #B52620;
+  --crf-accent-hover: #962019;
+  --crf-on-accent: #FFF8EE;
+  --crf-focus: #713D00;
+  --crf-selection: #E4DBCA;
+  --crf-success: #205F43;
+  --crf-warning: #735200;
+  --crf-danger: #9D1C17;
+  --crf-info: #235671;
+  --crf-chart-1: #B52620;
+  --crf-chart-2: #805500;
+  --crf-chart-3: #24617A;
+  --crf-chart-4: #4B6427;
+  --crf-chart-5: #71507D;
+  --crf-glow: none;
+  --crf-shadow: 0 4px 16px rgb(34 33 29 / 0.08);
+  --crf-phosphor: #B52620;
+  --crf-phosphor-rgb: 181 38 32;
+  --crf-phosphor-core: #8F211C;
+  --crf-screen-bg: #FAF7F1;
+  --crf-glow-panel: none;
+}
+}
