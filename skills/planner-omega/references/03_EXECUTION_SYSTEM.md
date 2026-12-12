@@ -130,3 +130,13 @@ Where a project lasts weeks or involves multiple parties, add:
 - Change log: date, reason, affected WBS IDs, downstream impact.
 
 For solo short projects, keep governance minimal; structure should reduce work, not become the work.
+
+### Agile feedback loop
+
+Use this when feedback could change the order or value of the remaining work. It draws on the [Agile Manifesto principles](https://agilemanifesto.org/principles.html); it does not require sprints or a separate backlog.
+
+1. Plan the next usable piece in detail: name who can try it, what they should be able to do, and what you want to learn. Keep later work provisional while preserving known dependencies and required checks.
+2. After each demo, record the acceptance result separately from what the user did or said. If nobody has tried it yet, mark feedback as pending; a passing test is not user feedback.
+3. Update the existing plan: note what moves up, waits, drops, or stays put and why. Keep the affected task IDs, respect dependencies, and name the next unblocked action. Propose out-of-scope ideas rather than silently adding them.
+
+For example, a user can create a task card and move it to Done, but cannot tell who owns it. The move check passes; the ownership feedback moves the planned assignment feature ahead of card colors.
