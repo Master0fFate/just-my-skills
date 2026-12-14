@@ -17,10 +17,16 @@ Download the [skill pack](https://github.com/Master0fFate/just-my-skills/archive
 To build the same archive from a clone:
 
 ```sh
-git archive --format=zip --output=../just-my-skills.zip main
+git archive --format=zip --output=just-my-skills.zip main
 ```
 
 Copy only the complete `skills/<name>` folders you want into `~/.agents/skills/<name>` where your host supports that location. Keep each skill's references, assets, and other support files together. Other hosts use different paths; follow their discovery instructions. Agent instructions are optional and maintained separately in `agents/`. Python and development test dependencies are not needed to load skills.
+
+### Run Gauntlet Loop in Pi
+
+Install the complete [Deep Work](skills/deep-work/SKILL.md) skill folder, then run
+`/skill:deep-work gauntlet <task>`. Include a real benchmark or reference if you
+have one. Leave out `gauntlet` to run the standard Deep Work workflow.
 
 ## License
 

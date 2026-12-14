@@ -11,7 +11,7 @@ planning, audit, and polish loops on every task.
 | --- | --- | --- |
 | [design-systems](design-systems/SKILL.md) | Choose and apply Cassette Retrofuturism, Premium Design, or AngelCore Design | Imposing a named style on unrelated work |
 | [calibrate-how-we-work](calibrate-how-we-work/SKILL.md) | Explicit interview and approved durable collaboration profile | Ordinary task questions or unsolicited profiling |
-| [deep-work](deep-work/SKILL.md) | Explicitly requested high-effort work: three candidate attempts, three challenge reviews, repair, and a fresh acceptance check | A default for ordinary requests or a stand-in for real verification |
+| [deep-work](deep-work/SKILL.md) | Explicit high-effort work: three candidate attempts and three challenge reviews, or the opt-in [Gauntlet Loop](deep-work/references/gauntlet-loop.md) for benchmark-gated slices | A default for ordinary requests or a stand-in for real verification |
 | [explain](explain/SKILL.md) | Beginner explanations and useful visual HTML artifacts | Forced insults, mandatory files, or media-generation substitutes |
 | [music-video](music-video/SKILL.md) | Beat-synced music videos for a song: a story and color script, lyrics as motion graphics inside cinematic scenes, Remotion + Three.js + GSAP, platform exports for X, TikTok, Reels and Shorts; probes the machine and offers optional upgrades (beat analysis, Whisper word timing, imagegen-cc plates) | Plain subtitle videos, editing existing footage, or lyrics the user didn't provide |
 | [planner-omega](planner-omega/SKILL.md) | Executable plans, brainstorm convergence, prompt specifications | Endless clarification or implementation without permission |
@@ -19,6 +19,10 @@ planning, audit, and polish loops on every task.
 | [sexyness](sexyness/SKILL.md) | Scoped code, design, interaction, copy, architecture, measured performance, and public-website readiness | Broad readiness audits or a second general planning system |
 | [shipshape](shipshape/SKILL.md) | Broad audit/fix/recheck, scored assessment, refinement, process simplification | Silent edits in an audit or unsupported readiness claims |
 | [uncluttered-design](uncluttered-design/SKILL.md) | One job per frame for any visual: pages, app screens, dashboards, slides, posters, charts, diagrams | Stripping content the viewer needs or replacing a named style such as angelcore-design |
+
+Gauntlet Loop replaces the standard Deep Work workflow for that run. A blind
+pass requires a critic in a separate context; same-context checks can provide
+evidence but do not count as a blind pass.
 
 ## Design systems
 
