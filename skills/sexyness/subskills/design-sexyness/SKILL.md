@@ -28,8 +28,13 @@ For a new product surface or substantial redesign, use [product direction and re
 
 ## 3. Visual and interaction craft
 
-- Use size, weight, contrast, alignment, proximity, and position to make hierarchy legible. Space between groups should exceed space within them; use a consistent grid and spacing scale.
-- Choose type for the product, language coverage, and density. Use a restrained type scale, readable line length, left-aligned body text, and concise, specific labels.
+- Keep the type scale small. Reuse one style per role across sections. Before adding a font size, try changing weight or contrast.
+- Make the main headline the most prominent heading. Reserve the largest heading size for it and give peer headings the same visual rank.
+- Leave room around the main message and primary action on the first screen. Move competing buttons, awards, quotes, logo rows, and extra product shots below the fold when they crowd the hero.
+- Use a shared spacing scale. Give equivalent sections the same top spacing at each breakpoint. Leave more space between groups than within them.
+- Align headings and body copy to shared grid columns. At each breakpoint, check that peer headings start on the same edge rather than drifting section by section.
+- Keep text and controls level, including buttons. Reserve rotation for an occasional visual accent that directs attention.
+- Choose a typeface for the brand, language coverage, and reading density. Use system type only when the platform or design system calls for it, not by default. Keep body text left-aligned with readable line lengths and labels concise and specific.
 - Build a neutral palette with semantic roles and a deliberate interaction accent. Measure contrast in each theme; never rely on color alone for meaning.
 - Make affordances and state obvious. Use visible form labels, specific verb-plus-object action labels, actionable errors, and clear current navigation. Avoid placeholder-only labels and filler copy.
 - Give each view a clear primary action, and make secondary actions visually quieter without making them hard to find.
