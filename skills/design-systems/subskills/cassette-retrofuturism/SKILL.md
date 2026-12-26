@@ -6,102 +6,77 @@ description: "Build or retrofit complete applications in a cassette retrofuturis
 
 # Cassette Retrofuturism
 
-Build a useful product with the visual character of a precise electronic instrument from an imagined 1980s future. Use the red-on-black animation reference as the default. The red must look like emitted light. The screen treatment must be visible at normal viewing size. Carry the style through the whole requested application.
+Build a useful product with the visual character of a precise 1980s electronic
+instrument. Default to the red-on-black reference: red must read as emitted
+light, and the screen treatment must be visible at normal viewing size across
+the full requested scope.
 
-Treat this skill as an art direction and implementation layer. Use the project's framework and the relevant build, native, chart, document, or deployment tools. Keep existing product behavior and follow the user's requested scope. Do not create a replacement application when a visual retrofit is requested.
+Apply this skill as an art-direction and implementation layer in the project's
+existing framework and tooling. Keep existing product behavior intact; during a
+retrofit, style the app in place instead of rebuilding it.
 
 ## Start here
 
-1. Read [design-language.md](references/design-language.md). Inspect [visual-anchor.png](references/visual-anchor.png) with an image viewer when available. Use the written description if image viewing is unavailable.
-2. Read [crt-treatment.md](references/crt-treatment.md). Apply its intensity levels and effect layers. This treatment is required for the default dark style.
-3. Read [workflows.md](references/workflows.md). Select **new build**, **retrofit**, or **design-only** from the request.
-4. Read the relevant sections of [component-patterns.md](references/component-patterns.md). Cover the requested screens and states.
-5. Read [implementation.md](references/implementation.md) before applying tokens or code assets. Load tokens, component rules, then CRT effects, or map the same roles into the current stack.
-6. Use [quality-checks.md](references/quality-checks.md) to review the rendered output. Fix material defects before delivery. A code check cannot establish a visual match.
+Load only the references needed for the current task:
+1. [design-language.md](references/design-language.md) and inspect [visual-anchor.png](references/visual-anchor.png) (if image viewing is available).
+2. [crt-treatment.md](references/crt-treatment.md) — required intensity levels and layers for the default dark style.
+3. [workflows.md](references/workflows.md) — pick **new build**, **retrofit**, or **design-only**.
+4. [component-patterns.md](references/component-patterns.md) — relevant screens and states.
+5. [implementation.md](references/implementation.md) — load `tokens.css`, `cassette-ui.css`, then `crt-effects.css` (or map roles into the host stack).
+6. [quality-checks.md](references/quality-checks.md) — review the rendered result before delivery.
 
-Load the reference files for the work in hand. Do not load every file or research the style again by default. Keep decisions and actions moving when the request gives enough context.
+## Visual identity rules
 
-## Preserve the visual identity
+- **Palette:** deep black/charcoal field, warm readable text, and strong red emitted light in the main display. Default to dark red without asking; honor explicit user light mode, alternate accents, or brand constraints while keeping typography, signal bands, alignment, and structure.
+- **Type:** tall, condensed geometric display lettering with angular or segmented detail for short titles; sharp, normal-size body text and controls; readable metadata (never shrink labels to 10–11px for atmosphere).
+- **Structure:** shared alignment lines, rectangular modules, illuminated display frames, fine rules, small corner radii, horizontal signal bands, and stripe bars. Choose layout from the task (reading, planning, data, media), not a default dashboard template.
+- **CRT treatment (default on):** visible red phosphor bloom, fine static scan lines, and horizontal light bleed in the main display. Keep body copy, exact data, form values, and focus rings sharp; display titles keep a sharp core with bloom around the letters.
+- **Copy & originality:** plain product wording, real labels, accurate states. Never copy Bethesda names, letterforms, or symbols from `visual-anchor.png`.
+- **Motion & access:** static effects by default. `prefers-reduced-motion` stops movement (e.g. `.crf-scan-sweep`) while keeping static glow and scan lines. Explicit effects-off (`data-crf-effects="off"` / `.crf-crt-off`), light mode, forced colors, and print remove emitted-light effects cleanly without losing function.
+- **Avoid clichés:** no purple sunsets, perspective grids, neon cities, decorative metal screws, forced terminal shells, stock 3D chips, floating glass cards, or generic startup card grids.
 
-- Start with deep black and charcoal, warm readable text, and strong red light in the main display region.
-- Use tall, condensed geometric display lettering for short titles. Give it clear angular or segmented details. Keep body text and controls easy to read.
-- Keep useful labels readable at normal size. Use the reference type scale; do not make metadata tiny to create a technical appearance.
-- Organize content on clear alignment lines. Use rectangular modules, illuminated display frames, fine rules, and small corner radii.
-- Build the composition around horizontal signal bands, stripe bars, and aligned readouts. Use real labels and useful groups.
-- Make red phosphor bloom, static fine scan lines, and horizontal light bleed visible in the main display region. These are default style features, not optional finishing touches.
-- Keep body text, exact data, form values, and focus rings sharp. Give display titles a sharp core with light around the letters. Do not blur the whole interface.
-- Keep product wording plain. Use real labels, real states, and accurate data.
-- Derive new marks and layouts from these principles. Keep the reference image as a visual guide. Do not copy its Bethesda name, letterforms, or symbol into unrelated products.
-
-Use the dark red theme without asking for a palette choice. Honor an explicit user palette, light mode, existing brand requirement, or platform constraint. Keep the type hierarchy, signal bands, alignment, and display structure when the colors change. Use static effects by default. Reduced motion stops movement; it does not remove static glow or scan lines. An explicit effects-off choice, forced colors, or print can remove effects without changing content or function.
-
-Keep the reference specific. Do not automatically add purple sunsets, perspective grids, neon city scenes, excessive metal screws, or a full terminal interface. Do not use a stock 3D chip, floating glass cards, or a generic startup-card layout as the main expression of this style. A product image can support the page; the interface itself must carry the visual identity.
-
-## Use three intensity levels
+## Three intensity levels
 
 | Region | Required treatment |
 | --- | --- |
-| Main display or hero | Strong red phosphor bloom, a fine static raster, horizontal light bleed, condensed display type, and signal bars. Use an illuminated frame when the region represents a screen. |
-| Shell and secondary panels | Moderate light on headers, active rails, or frame edges. Carry the same static display texture and horizontal geometry where space permits. |
-| Reading, data, and controls | Sharp text, stable colors, clear boundaries, and visible focus. Keep exact content outside blur and texture overlays. The surrounding frame carries the style. |
+| Main display or hero (`strong`) | Strong red phosphor bloom, fine static scan lines, horizontal light bleed, condensed display type, signal bars, and an illuminated screen frame. |
+| Shell and secondary panels (`medium`) | Moderate light on headers, active rails, or frame edges with matching static texture and horizontal geometry where space permits. |
+| Reading, data, and controls (`low` / sharp interior) | Sharp text, stable colors, clear boundaries, and visible focus rings outside blur and texture overlays; the surrounding frame carries the style. |
 
-Use these levels in any product. A reader can have a strong masthead and a quiet article. A dense tool can have a compact luminous header and sharp tables. On a small screen, reduce the area of decoration while keeping a visible sample of the same identity.
+On small screens, trim decorative area before shrinking text while preserving a visible sample of the display identity.
 
-## Apply the style at every level
+## Execution loop
 
-| Level | Required treatment |
-| --- | --- |
-| Layout | Adapt the shell, page hierarchy, panels, and responsive structure. |
-| Type | Define display, reading, and numeric roles. Verify real text and language coverage. |
-| Color | Use stable surface, text, accent, focus, and semantic state roles. |
-| Display effects | Use visible static CRT texture, phosphor bloom, horizontal bleed, and illuminated frames at the correct intensity. |
-| Controls | Style navigation, buttons, inputs, selection, and feedback states. |
-| Content | Support tables, reading views, charts, media, and task-specific content. |
-| Motion | Use short feedback tied to real changes. Honor reduced motion. |
-| Platforms | Translate the roles into web, native, desktop, mobile, or export formats. |
+1. Inspect existing screens, stack, component library, assets, and behavior; infer routine choices and ask only when blocked.
+2. Map shared tokens from [tokens.json](assets/tokens.json), type roles, and the three intensity levels across layout, controls, content, charts, motion, and platform primitives.
+3. Build one complete representative view with real controls and a secondary state; render and verify visible CRT cues, type, alignment, and contrast before scaling out.
+4. Extend across all requested routes, portals/dialogs, overlays, and responsive states without breaking existing behavior.
+5. Verify narrow and wide viewports, keyboard navigation, overflow, state contrast, and reduced motion at normal size (not thumbnails alone). Report changes, preview steps, actual checks, and any rendering limits.
 
-Choose the structure from the task. A reading app needs quiet text space. A planning tool needs clear task order. A dashboard needs accurate comparisons. A media tool needs a faithful working canvas. Do not impose one dashboard layout on every application.
-
-## Default execution
-
-1. Inspect the requested screens, repository instructions, framework, component library, assets, and current behavior.
-2. Identify the main user task, content density, target devices, required states, and existing theme constraints. Infer routine choices. Ask only for a blocking missing requirement.
-3. Establish shared tokens, type roles, and the three effect levels. Use [tokens.json](assets/tokens.json) as the initial palette and scale. Read [crt-effects.css](assets/crt-effects.css) after the component CSS before using or adapting its classes.
-4. Implement one representative complete view. Include real controls and at least one secondary state. Render it. Check the visible CRT treatment, type, layout, and contrast before expanding.
-5. Extend the treatment to all requested routes, overlays, shared components, and responsive states. Preserve existing behavior during a retrofit.
-6. Check a narrow and a wide viewport, keyboard use, content overflow, real labels, state contrast, and reduced motion. Inspect actual screenshots when the environment supports them. Run the visual pass/fail checks at normal size, not only in a thumbnail.
-7. Report what changed, how to view it, what was checked, and any actual limits. Deliver the requested application or design output through its normal workflow.
-
-Keep work local or in the requested preview until the user has authorized wider publication. Follow the active build tool's delivery rules. This style skill does not add a separate approval step or grant access to accounts.
-
-## Reusable resources
+## Resources
 
 | Resource | Use |
 | --- | --- |
-| [design-language.md](references/design-language.md) | Art direction, typography, layout, materials, motifs, motion, and variation. |
-| [crt-treatment.md](references/crt-treatment.md) | Required CRT layers, effect intensity, composition, and safe motion. |
-| [component-patterns.md](references/component-patterns.md) | Appearance and behavior of app shells, controls, content, data, and states. |
-| [workflows.md](references/workflows.md) | New builds, existing-product retrofits, design-only work, and scope control. |
-| [implementation.md](references/implementation.md) | Token mapping, web setup, native mapping, fonts, and CSS use. |
-| [quality-checks.md](references/quality-checks.md) | Visual, functional, responsive, accessibility, and delivery review. |
-| [sources.md](references/sources.md) | Reference provenance, style context, font sources, and technical standards. |
-| [visual-anchor.png](references/visual-anchor.png) | One frame from the user's reference video. Inspect only; do not ship it as product artwork. |
-| [tokens.json](assets/tokens.json) | Canonical dark and light token values plus explicit contrast pairs. |
-| [tokens.css](assets/tokens.css) | Generated, scoped web custom properties. |
-| [cassette-ui.css](assets/cassette-ui.css) | Optional scoped component recipes. Adapt them to the application. |
-| [crt-effects.css](assets/crt-effects.css) | Scoped screen texture, phosphor glow, light bleed, illuminated frames, and signal bars. Use these effects or an equivalent native treatment for the default style. |
-| [theme.py](scripts/theme.py) | Build token CSS and check the listed solid-color contrast pairs. |
+| [design-language.md](references/design-language.md) | Art direction, typography, layout, motifs, motion, and variants. |
+| [crt-treatment.md](references/crt-treatment.md) | CRT layers, intensity levels, composition, and safe motion. |
+| [component-patterns.md](references/component-patterns.md) | Shells, controls, content, data, charts, and states. |
+| [workflows.md](references/workflows.md) | New builds, retrofits, design-only work, and scope control. |
+| [implementation.md](references/implementation.md) | Token mapping, web/native setup, fonts, and CSS classes. |
+| [quality-checks.md](references/quality-checks.md) | Visual, functional, responsive, and accessibility review. |
+| [sources.md](references/sources.md) | Provenance, rights limits, font sources, and technical standards. |
+| [visual-anchor.png](references/visual-anchor.png) | Reference frame only; never ship as product artwork. |
+| [tokens.json](assets/tokens.json) / [tokens.css](assets/tokens.css) | Canonical dark/light tokens, contrast pairs, and generated CSS. |
+| [cassette-ui.css](assets/cassette-ui.css) | Optional scoped component recipes. |
+| [crt-effects.css](assets/crt-effects.css) | Scoped scan lines, phosphor glow, horizontal bleed, illuminated frames, and signal bars. |
+| [theme.py](scripts/theme.py) | Contrast checker and `tokens.css` generator. |
 
-Run the token check from the skill folder when using or changing the bundled palette:
+Validate or regenerate project token CSS from a copied skill folder (never edit the installed skill as an app side effect):
 
 ```bash
 python3 scripts/theme.py
+python3 scripts/theme.py --write
 ```
-
-For project-specific changes, copy the assets and script into the project or map the tokens into its own system. Edit the project copy. Generate matching CSS with `python3 scripts/theme.py --write`. Do not edit the installed skill as a side effect of building an app.
 
 ## Completion standard
 
-Complete the requested user flows. Make the same visual rules visible across the requested scope. Keep task content sharp and readable. Keep controls accessible and responsive. Preserve data, routes, and state during a retrofit. For a full screen or application, a normal-size rendered view must show all required default cues: phosphor bloom, static scan lines, horizontal bleed, display lettering, signal bands, and illuminated structure. For a request limited to one component, use its proper role and intensity without adding unrelated regions. State any unverified behavior or rendering accurately.
-
-Fail the visual review if the result is a conventional dark page with a red button, a generic chip image, and plain cards. Token checks, valid CSS, and passing interaction tests do not prove style fidelity. If rendering is unavailable, deliver with that limit stated; do not call the visual match verified.
+Deliver working flows with consistent visual rules, sharp task content, accessible controls, and responsive layouts. A full-screen dark render must show all default cues at normal size: phosphor bloom, static scan lines, horizontal bleed, condensed geometric display type, signal bands, and illuminated structure. Fail review if the result is merely a plain dark page with a red button and generic cards. If rendering was unavailable, state that limit clearly and never claim visual verification.

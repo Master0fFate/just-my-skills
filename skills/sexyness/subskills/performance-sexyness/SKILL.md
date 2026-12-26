@@ -58,8 +58,8 @@ change; none guarantees a speedup.
 
 ## Keep structural work scoped
 
-For a purely structural simplification campaign, use code-sexyness and, when
-needed, architecture-sexyness. This playbook owns the runtime/resource target.
+For a purely structural simplification campaign, use [code-sexyness](../code-sexyness/SKILL.md)
+and, when needed, [architecture-sexyness](../architecture-sexyness/SKILL.md). This playbook owns the runtime/resource target.
 Within that target, remove equivalent repeated work and dead paths after checking
 consumers. Do not split files or replace conditions merely to reduce a count.
 

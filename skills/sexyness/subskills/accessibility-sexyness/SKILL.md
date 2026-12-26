@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Accessibility Sexyness
 
-Use this sub-skill for an explicit accessibility audit, fix, or applicable accessibility requirement. Do not expand a general polish request into a full audit. All UI work must still preserve existing accessibility and platform requirements; opt-in audit scope is not permission to introduce a regression. Pair with smoothness-sexyness when the requested change covers motion or interaction.
+Use this sub-skill for an explicit accessibility audit, fix, or applicable accessibility requirement. Do not expand a general polish request into a full audit. All UI work must still preserve existing accessibility and platform requirements; opt-in audit scope is not permission to introduce a regression. Pair with [smoothness-sexyness](../smoothness-sexyness/SKILL.md) when the requested change covers motion or interaction.
 
 Audit-only requests return evidence and recommendations without edits. Fix requests permit scoped changes. Name the supported platforms and target standard before judging compliance.
 

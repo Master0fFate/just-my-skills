@@ -1,7 +1,7 @@
 # Example excerpt — Shared-Document Search Tool
 
 > **Example only:** Illustrates structure, not a recommendation to build this specific software.  
-> **State:** Entire architecture is proposed; no code exists.
+> **Status:** pending — entire architecture is proposed; no code exists.
 
 ## Project anatomy
 
@@ -44,7 +44,7 @@ project/                                  [PROPOSED]
 ## Work breakdown
 
 ```text
-PROJECT WORK
+PROJECT WORK                              [PROPOSED]
 ├── WP-01 Define allowed sources and rules
 ├── WP-02 Prove one full search result
 │   ├── WP-02.01 Ingest one permitted document
@@ -58,7 +58,8 @@ PROJECT WORK
 
 **Inputs:** Sample document and permission constraints.  
 **Outputs:** Query returns source-backed result.  
-**Boundary:** This is not a full indexing system.  
+**Owner:** Unassigned (role: search engineer).  
+**Boundary:** Proves one document type only; not a full indexing system.  
 **Depends on:** WP-01 permission decision.
 
 - [ ] Place one authorized sample document in the test fixture directory.

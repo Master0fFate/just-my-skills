@@ -26,7 +26,7 @@ Evaluate the authored event once from absolute source frame, then pass that stat
 
 An event needs an anticipation or established starting state, a readable action, and a consequence. A repeated authored action must still make a geometric gesture; if the intention is no new event, leave that line unmapped rather than replaying only a text pulse. Preserve the changed state through lyric gaps and instrumental tails where appropriate. Do not snap back to an idle default whenever a caption disappears. A later event can transform the previous result.
 
-Use stable particle identities and frame-evaluable trajectories. Changing a cue must change the spatial behavior, not regenerate an unrelated random cloud. A direct seek to a later frame must reproduce the same state without playing earlier frames first. Timing/energy analysis may shape the intensity, but it does not determine lyric meaning.
+Use stable particle identities and deterministic frame-evaluable trajectories (see `stack.md` §5). Changing a cue must change the spatial behavior, not regenerate an unrelated random cloud. Timing/energy analysis may shape intensity, but it does not determine lyric meaning.
 
 The quick template's cue-level `visual` contract supplies an authored action, its source-frame trigger, and intensity. Read the actual types in `templates/lyricsData.ts.template`. Its shared state drives the background and focal type; lines without a new event continue the established world. Audio-present lyric exports reject a completely unmapped lyric track instead of silently exporting captions over an unrelated loop. That validation proves a map exists, not that the mapping is artistically good.
 
@@ -70,4 +70,4 @@ Perform two diagnostic checks:
 
 These checks cannot prove that viewers will love the result. A technical pass is not a creative pass. If the proof feels flat, incoherent, or unrelated to the lyric, revise the shot or event before building the rest. Never claim universal appeal or that another weak result is impossible.
 
-Keep the [deterministic timing contract](audio-reactivity.md), [type readability](kinetic-typography.md), and [effect comfort rules](visual-effects.md). Fast movement and localized sparkle are not permission for rapid large-area contrast inversions or an unreviewed strobe sequence.
+Keep the [deterministic timing contract](audio-reactivity.md), [type readability](kinetic-typography.md), and [effect comfort rules](visual-effects.md).

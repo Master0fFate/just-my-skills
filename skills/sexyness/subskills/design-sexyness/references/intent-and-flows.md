@@ -20,4 +20,4 @@ Keep a small reference index at the point of work: route or artifact, state sele
 
 When a meaningful direction is uncertain, compare two materially different low-cost compositions or hierarchies using the **same content and task**. Judge them against the brief, record why one was chosen, and preserve established product language unless change is requested. External references may inform principles, not copied brand assets or a dependency on their infrastructure.
 
-Another builder should be able to identify the user and task, governing rules and tradeoff, reference flow and states, and evidence required for success. For checks and reporting, use the [shared quality loop](../../../references/quality-loop.md); the [shared review report](../../../assets/ui-review-report.md) is optional.
+Another builder should be able to identify the user and task, governing rules and tradeoff, reference flow and states, and evidence required for success. For checks and reporting, use the [shared quality loop](../../../references/quality-loop.md); the [UI review report](../../../assets/ui-review-report.md) is optional.

@@ -8,7 +8,6 @@
 /.cache/
 /dist/
 /just-my-skills.zip
-/tests/adaptive-orchestrator/
 /skills/music-video/assets/starter/out/
 
 # Local databases
@@ -24,7 +23,6 @@
 *.db-shm
 *.db-wal
 *.db-journal
-skills/angelcore-design/references/look/
 skills/design-systems/subskills/angelcore-design/references/look/
 
 # Installed dependencies and Python caches

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "remotion studio",
     "still": "remotion still src/index.ts MusicVideo",
-    "render": "remotion render src/index.ts MusicVideo",
+    "render": "remotion render src/index.ts MusicVideo out/master.mp4",
     "check": "tsc -p ."
   },
   "dependencies": {
@@ -19,8 +19,5 @@
   "devDependencies": {
     "@types/react": "19.3.0",
     "typescript": "5.9.3"
-  },
-  "allowScripts": {
-    "esbuild@0.28.1": true
   }
 }

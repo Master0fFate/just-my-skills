@@ -2,13 +2,13 @@
 
 ## Direct visual reference
 
-Use `visual-anchor.png` as the closest visual target. It is an unmodified frame extracted at about 6 seconds from the Bethesda logo animation supplied by the user in this conversation.
+Use `visual-anchor.png` as the closest visual target. It is an unmodified frame extracted at about 6 seconds from a user-supplied Bethesda logo animation.
 
 Use it to inspect deep dark space, bright red emitted light, tall geometric letters, horizontal bars, horizontal light trails, and spare composition. The composition is spare; the light is clearly visible. The complete application rules, palettes, component recipes, and code in this skill are new design guidance derived from those visible features. They are not official Bethesda brand rules.
 
 The user's later design correction made visible CRT texture and glow explicit requirements. This skill therefore requires phosphor bloom, static scan lines, horizontal bleed, and illuminated display structure in the default dark view. These application rules express that requested direction; they do not claim that every CSS effect can be measured from the reference frame.
 
-Keep the frame inside the personal skill as reference material. Do not use it as an app logo, background, icon, or product asset. Build original marks and interfaces for the user's product. The skill does not require the original video or this chat to work.
+Keep the frame inside the personal skill as reference material. It is outside this repository's MIT license; distribution permission is not established, so confirm rights before redistributing it. Do not use it as an app logo, background, icon, or product asset. Build original marks and interfaces for the user's product. The skill does not require the original video to work.
 
 ## Style context
 

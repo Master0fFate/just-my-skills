@@ -48,7 +48,7 @@
 :where([data-crf], [data-crf] *).crf-screen {
   position: relative;
   isolation: isolate;
-  background-color: var(--crf-screen-bg, var(--crf-inset, #100504));
+  background-color: var(--crf-screen-bg, var(--crf-inset, #0D0506));
   background-image: radial-gradient(
     ellipse at 50% 42%,
     rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.13 * var(--crf-effects-gain))) 0%,
@@ -88,7 +88,7 @@
 :where([data-crf], [data-crf] *):is(.crf-phosphor, .crf-bleed) {
   color: var(--crf-phosphor, var(--crf-accent, #ff493f));
   text-shadow:
-    0 0 calc(1px * var(--crf-effects-gain)) var(--crf-phosphor-core, #ffc4ac),
+    0 0 calc(1px * var(--crf-effects-gain)) var(--crf-phosphor-core, #FF9B86),
     0 0 calc(7px * var(--crf-effects-gain)) rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.86 * var(--crf-effects-gain))),
     0 0 calc(22px * var(--crf-effects-gain)) rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.6 * var(--crf-effects-gain))),
     0 0 calc(58px * var(--crf-effects-gain)) rgb(var(--crf-phosphor-rgb, 255 73 63) / calc(0.34 * var(--crf-effects-gain))),
@@ -125,7 +125,7 @@
     to right,
     transparent,
     var(--crf-phosphor, var(--crf-accent, #ff493f)) 20%,
-    var(--crf-phosphor-core, #ffc4ac) 50%,
+    var(--crf-phosphor-core, #FF9B86) 50%,
     var(--crf-phosphor, var(--crf-accent, #ff493f)) 80%,
     transparent
   );
@@ -234,6 +234,45 @@
   display: none;
 }
 
+[data-crf="light"],
+[data-crf="light"] :where([data-crf-effects="strong"], [data-crf-effects="medium"], [data-crf-effects="low"]) {
+  --crf-effects-gain: 0;
+  --crf-texture-gain: 0;
+}
+
+[data-crf="light"].crf-screen,
+[data-crf="light"] :where(.crf-screen) {
+  background-image: none;
+  box-shadow: none;
+}
+
+[data-crf="light"].crf-screen::before,
+[data-crf="light"] :where(.crf-screen)::before,
+[data-crf="light"].crf-illuminated::after,
+[data-crf="light"] :where(.crf-illuminated)::after,
+[data-crf="light"].crf-signal-bars::after,
+[data-crf="light"] :where(.crf-signal-bars)::after,
+[data-crf="light"].crf-scan-sweep::before,
+[data-crf="light"] :where(.crf-scan-sweep)::before {
+  display: none;
+}
+
+[data-crf="light"]:is(.crf-phosphor, .crf-bleed),
+[data-crf="light"] :where(.crf-phosphor, .crf-bleed) {
+  text-shadow: none;
+}
+
+[data-crf="light"].crf-illuminated,
+[data-crf="light"] :where(.crf-illuminated) {
+  border-color: var(--crf-control-border, #80786D);
+  box-shadow: none;
+}
+
+[data-crf="light"].crf-signal-bars,
+[data-crf="light"] :where(.crf-signal-bars) {
+  filter: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :where([data-crf], [data-crf] *).crf-scan-sweep::before {
     animation: none;
@@ -246,13 +285,11 @@
   :where([data-crf], [data-crf] *):is(.crf-screen, .crf-illuminated) {
     background-image: none;
     box-shadow: none;
-    border-color: currentColor;
   }
   :where([data-crf], [data-crf] *).crf-screen.crf-illuminated {
     box-shadow: none;
   }
   :where([data-crf], [data-crf] *):is(.crf-phosphor, .crf-bleed) {
-    color: inherit;
     text-shadow: none;
   }
   :where([data-crf], [data-crf] *).crf-screen::before,
@@ -267,11 +304,19 @@
   :where([data-crf], [data-crf] *):is(.crf-screen, .crf-illuminated) {
     background-color: Canvas;
     color: CanvasText;
+    border-color: currentColor;
+  }
+  :where([data-crf], [data-crf] *):is(.crf-phosphor, .crf-bleed) {
+    color: inherit;
   }
 }
 
 @media print {
   :where([data-crf], [data-crf] *):is(.crf-screen, .crf-illuminated) {
     background-color: transparent;
+    border-color: var(--crf-control-border, #80786D);
+  }
+  :where([data-crf], [data-crf] *):is(.crf-phosphor, .crf-bleed) {
+    color: var(--crf-accent, #B52620);
   }
 }

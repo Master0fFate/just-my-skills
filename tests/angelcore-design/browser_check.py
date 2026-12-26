@@ -3,7 +3,7 @@
 
 This is a targeted behavior/layout test, not full WCAG conformance or a visual
 preference benchmark. Run from any directory. Screenshots and JSON are written
-to evidence by default. The temporary local HTTP server is stopped on exit.
+to .cache/angelcore-design by default. The temporary local HTTP server is stopped on exit.
 """
 from __future__ import annotations
 
@@ -65,18 +65,22 @@ def main() -> int:
             page.goto(base + file, wait_until="networkidle")
             return
         path = ROOT / "examples/web" / file
-        html = path.read_text()
+        html = path.read_text(encoding="utf-8")
         def local_asset(relative):
             asset = (path.parent / relative).resolve()
             if not asset.is_relative_to(ROOT.resolve()):
                 raise ValueError("Asset is outside the bundle.")
             return asset
+        def inline_image(match):
+            attr, rel, ext = match.group(1), match.group(2), match.group(3)
+            mime = "image/webp" if ext == "webp" else "image/png"
+            data = base64.b64encode(local_asset(rel).read_bytes()).decode()
+            return f'{attr}="data:{mime};base64,{data}"'
         html = re.sub(r'<link\b[^>]*href="([^"]+)"[^>]*>',
-                      lambda m: "<style>" + local_asset(m[1]).read_text() + "</style>", html)
+                      lambda m: "<style>" + local_asset(m[1]).read_text(encoding="utf-8") + "</style>", html)
         html = re.sub(r'<script\b[^>]*src="([^"]+)"[^>]*></script>',
-                      lambda m: "<script>" + local_asset(m[1]).read_text() + "</script>", html)
-        html = re.sub(r'src="(assets/[^"]+\.png)"',
-                      lambda m: 'src="data:image/png;base64,' + base64.b64encode(local_asset(m[1]).read_bytes()).decode() + '"', html)
+                      lambda m: "<script>" + local_asset(m[1]).read_text(encoding="utf-8") + "</script>", html)
+        html = re.sub(r'(src|data-neutral|data-cold)="(assets/[^"]+\.(png|webp))"', inline_image, html)
         page.goto("about:blank")
         page.set_content(html, wait_until="networkidle")
         page.wait_for_function("Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)")
@@ -88,14 +92,14 @@ def main() -> int:
             version = browser.version
             context = browser.new_context()
             probe = context.new_page()
-            probe.set_content('<button id="cage" style="background:#090909;border:1px solid #737373">cage</button>'
-                              '<button id="transparent" style="background:#090909;border:1px solid transparent">clear</button>'
+            probe.set_content('<button id="cage" style="background:#050505;border:1px solid #737373">cage</button>'
+                              '<button id="transparent" style="background:#050505;border:1px solid transparent">clear</button>'
                               '<button id="filled" style="background:#eeeeee;border:1px solid #eeeeee">filled</button>'
                               '<input id="underlined" style="border:0;border-bottom:1px solid #737373">')
             check("Cage detector distinguishes visible strokes from layout borders",
                   probe.locator("button,input").evaluate_all(CAGE_CHECK_JS) == ["cage"])
             probe.close()
-            for file, name in [("index.html", "workspace"), ("archive.html", "website"), ("components.html", "components")]:
+            for file, name in [("index.html", "workspace"), ("archive.html", "website"), ("components.html", "components"), ("release.html", "release")]:
                 for width, height in SIZES:
                     page = context.new_page()
                     page.set_viewport_size({"width": width, "height": height})
@@ -114,7 +118,7 @@ def main() -> int:
                     targets = page.locator("button, a.ac-action, summary, input:not([type=checkbox]), select, textarea, label.ac-checkbox").evaluate_all("els => els.filter(e => { const r=e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (r.width < 24 || r.height < 24); }).map(e => ({id:e.id,tag:e.tagName,text:e.textContent.slice(0,50)}))")
                     check(f"{name} {width}px: tested targets at least 24px", not targets, targets)
                     check(f"{name} {width}px: no script error", not errors, errors)
-                    if name != "workspace":
+                    if name not in ("workspace", "release"):
                         check(f"{name} {width}px: image-free transfer", page.locator("img, canvas").count() == 0)
                     page.close()
 
@@ -205,7 +209,15 @@ def main() -> int:
             page.locator("#add-record").click()
             check("Empty-state action changes local state", page.locator("#added-record").is_visible() and page.locator("#add-record").is_disabled())
 
-            for file, name in [("index.html", "workspace"), ("archive.html", "website"), ("components.html", "components")]:
+            page.set_viewport_size({"width": 1440, "height": 900})
+            load_page(page, "release.html")
+            page.locator("#tint-toggle").click()
+            check("Release cold tint toggle updates root", page.locator("body").get_attribute("data-ac-tint") == "cold" and page.locator("#tint-toggle").get_attribute("aria-pressed") == "true")
+            page.locator('input[name="format"][value="CD"]').check()
+            page.locator("#reserve-form button[type=submit]").click()
+            check("Release reserve form reports local scope", "CD reserved" in page.locator("#reserve-status").inner_text() and "Nothing was sold" in page.locator("#reserve-status").inner_text())
+
+            for file, name in [("index.html", "workspace"), ("archive.html", "website"), ("components.html", "components"), ("release.html", "release")]:
                 page.set_viewport_size({"width": 390, "height": 844})
                 load_page(page, file)
                 page.evaluate("document.documentElement.style.fontSize = '200%'")
@@ -219,7 +231,7 @@ def main() -> int:
             page.emulate_media(forced_colors="active")
             check("Forced-color mode retains visible controls", page.locator("#open-dialog").is_visible())
             page.screenshot(path=str(screenshots / "components-forced-colors-390.png"), full_page=True)
-            for path in ("index.html", "archive.html", "components.html", "../../SKILL.md", "../../references/components.md"):
+            for path in ("index.html", "archive.html", "components.html", "release.html", "../../SKILL.md", "../../references/components.md", "../../references/look.md"):
                 check(f"Local example link {'exists' if args.offline else 'resolves'}: {path}", (ROOT / "examples/web" / path).is_file() if args.offline else page.request.get(base + path).status == 200)
             check("Interactive flows have no script errors", not interaction_errors, interaction_errors)
             page.close(); context.close(); browser.close()
@@ -228,7 +240,7 @@ def main() -> int:
                   "load_mode": "offline: trusted local HTML/CSS/JS/images inlined" if args.offline else "local HTTP",
                   "chromium_sandbox": not args.no_sandbox,
                   "passed": all(item["passed"] for item in checks), "check_count": len(checks), "checks": checks}
-        (args.output / "browser-report.json").write_text(json.dumps(report, indent=2) + "\n")
+        (args.output / "browser-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         return 0 if report["passed"] else 1
     finally:
         if server is not None:

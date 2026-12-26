@@ -13,17 +13,13 @@ description: >-
 # Sexyness
 
 Improve the artifact with the smallest process that fits the request. This root
-selects and composes playbooks and sets a shared quality floor; the current
-selected playbook owns its method. Inspect the actual artifact and underlying
-cause before choosing a route. Reuse the brief and context already supplied;
-make safe, low-risk assumptions rather than conducting an intake interview.
-Ask when an unknown materially affects correctness, safety, cost, compatibility,
-or reversibility.
-
-Distinguish creating or modifying from critique, review, or audit. Review-only
-work stays read-only, including checks that would write files; report findings
-instead of making fixes. Keep small requests local and use a decisive check, not
-a full process for every edit.
+routes work to domain playbooks and sets a shared quality floor; the selected
+playbook owns its method. Inspect the actual artifact and root cause before
+routing. Reuse supplied context and make safe low-risk assumptions instead of
+running an intake interview; ask only when an unknown materially affects
+correctness, safety, cost, compatibility, or reversibility. Review-only requests
+stay read-only (including checks that write files) and report findings instead
+of making edits.
 
 ## TOP-THREE DESIGN RULE — CLARITY BEFORE COPY
 
@@ -54,27 +50,23 @@ playbook instructions.
 | Check scoped public-site readiness: routes and host, metadata, indexing, forms, privacy, and evidence | [website-readiness-sexyness](subskills/website-readiness-sexyness/SKILL.md) |
 
 Public-site readiness is not deployment authorization, whole-repository
-assurance, or legal certification. A smaller codebase is not evidence of faster
-runtime. A generated concept is not an implemented product.
+assurance, or legal certification; fewer lines are not runtime proof; a
+generated concept is not a shipped product.
 
 ## Load and compose
 
-Resolve links from this installed skill directory, not a presumed repository or
-another installed copy. Read the selected current entrypoint before applying it.
-Load its referenced detail only when its stated trigger applies. Do not read the
-whole catalog, assume optional tools or scripts exist, or assume every nested
-entry is hidden from automatic invocation. If a required entrypoint or tool is
-missing, report the blocker and perform only independently supported work; do
-not invent its instructions, output, or success.
+Resolve links from this installed skill directory. Read the selected entrypoint
+before applying it, and load referenced detail only when its stated trigger
+applies. Do not preload the whole catalog, assume optional tools exist, or treat
+every nested entry as hidden from automatic invocation. If a required entrypoint
+or tool is missing, report the blocker and do only independently supported work.
 
-Add another playbook only for a distinct in-scope acceptance criterion or a
-diagnosed cause requiring its method. Domain playbooks can implement their own
-work: editing UI styles alone does not automatically add code. For a redesign, start
-with design; its handoffs route behavior, measured latency, and shared contracts
-only when the task needs them. Order work by dependency, agree on one acceptance
-set, and avoid duplicate intake or full audits. Preserve baseline accessibility
-regardless of the route. A newly found out-of-scope concern is a finding, not
-permission to expand the task.
+Add a second playbook only for a distinct in-scope acceptance criterion or a
+diagnosed cause requiring its method. Domain playbooks implement their own work
+(editing UI styles alone does not add code; a redesign starts with design and
+routes motion, latency, or shared contracts only when needed). Order work by
+dependency, share one acceptance set, keep baseline accessibility intact, and
+report out-of-scope concerns as findings rather than widening scope.
 
 Examples:
 

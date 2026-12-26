@@ -34,7 +34,7 @@ The starter's `Grade` and `Hud` are optional helpers, not required global layers
 
 ## Deterministic does not mean pleasant
 
-Derive procedural changes from source/global or shot-local time as appropriate. Use seeded randomness or sampled noise; no timers, `Math.random()`, CSS animation clocks, or state advanced from previously rendered frames. A seeded noise pattern can still shimmer distractingly, alias, or obscure the focal subject. Watch consecutive frames and encoded motion, not only stills.
+Follow the deterministic rendering contract in `stack.md` §5, but note that seeded noise can still shimmer distractingly, alias, or obscure the focal subject. Watch consecutive frames and encoded motion, not only stills.
 
 For intentional texture motion, choose temporal behavior appropriate to the material: a stationary surface texture, a slowly moving medium, or a discrete authored change. Do not describe reseeding every few frames as automatically flicker-free. Budget large blurs, layered shadows, high-resolution displacement, and overlapping WebGL canvases by measuring sample renders.
 

@@ -1,4 +1,4 @@
-/* angelcore-design v6.2.0. Scoped primitives; no framework or font download. */
+/* angelcore-design v6.3.0. Scoped primitives; no framework or font download. */
 .ac {
   --ac-bg: #050505;
   --ac-surface: #0e0e0e;
@@ -162,8 +162,8 @@
   --ac-text: #ffffff; --ac-strong: #ffffff; --ac-white: #ffffff; --ac-art-ink: #ffffff;
 }
 @media (pointer: coarse) {
-  .ac :where(button, .ac-action, summary, .ac-checkbox) { min-block-size: 2.75rem; }
-  .ac :where(input:not([type="checkbox"]):not([type="radio"]), select) { min-block-size: 2.75rem; }
+  .ac :where(button, .ac-action, summary, .ac-checkbox) { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+  .ac :where(input:not([type="checkbox"]):not([type="radio"]), select) { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ac *, .ac *::before, .ac *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

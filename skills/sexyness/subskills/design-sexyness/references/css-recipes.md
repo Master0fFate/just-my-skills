@@ -2,7 +2,7 @@
 
 Starting points governed by [SKILL.md](../SKILL.md) and its anti-template policy. The [visual craft token starter](visual-craft.md#implementation-tokens) uses short color names such as `--bg` and `--primary`, while these recipes use `--color-bg` and `--color-primary`; map the color names consistently before use. Adapt radius, weight, motion, and structure to the task, while preserving accessibility.
 
-Contents: base · button · input · select · scroll threshold · checkbox/radio/switch · card · tab bar · top nav · sidebar · modal · toast · table · skeleton · empty state · utilities
+Contents: [base](#base) · [button](#button) · [input](#input-and-textarea) · [select](#select) · [scroll threshold](#scroll-threshold) · [checkbox/radio/switch](#checkbox-radio-switch) · [card](#card) · [tab bar](#mobile-tab-bar) · [top nav](#desktop-top-nav) · [sidebar](#app-sidebar) · [modal](#modal) · [toast](#toast) · [table](#data-table) · [skeleton](#skeleton-loading) · [empty state](#empty-state) · [utilities](#utilities) · [tailwind mapping](#tailwind-mapping)
 
 ---
 
@@ -47,49 +47,51 @@ img, svg, video { display: block; max-width: 100%; height: auto; }
 }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; box-shadow: none; transform: none; }
 .btn .icon { width: 18px; height: 18px; }
-.btn--sm { --h: 36px; padding-inline: var(--sp-4); font-size: 13px; }
+.btn--sm { --h: 36px; padding-inline: var(--sp-4); font-size: 13px; position: relative; }
+.btn--sm::before { content: ""; position: absolute; inset: -4px 0; }
 .btn--lg { --h: 52px; padding-inline: var(--sp-8); font-size: var(--text-base); }
 .btn--full { width: 100%; }
 
-/* primary — filled */
 .btn--primary { background: var(--color-primary); color: var(--color-on-primary); box-shadow: var(--shadow-1); }
-.btn--primary:hover { background: var(--color-primary-hover); box-shadow: var(--shadow-2); }
 .btn--primary:active { background: var(--color-primary-active); box-shadow: none; }
-.btn--primary.btn--glow { box-shadow: var(--shadow-primary); }   /* the one CTA on a landing page */
+.btn--primary.btn--glow { box-shadow: var(--shadow-primary); }
 
-/* secondary — outline / soft */
 .btn--secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border-strong); }
-.btn--secondary:hover { background: var(--color-bg-subtle); border-color: var(--color-text-disabled); }
 .btn--soft { background: var(--color-primary-subtle); color: var(--color-primary-subtle-text); }
-.btn--soft:hover { filter: brightness(.97); }
 
-/* tertiary — ghost / link */
 .btn--ghost { background: transparent; color: var(--color-text-muted); }
-.btn--ghost:hover { background: var(--color-bg-subtle); color: var(--color-text); }
-.btn--link { background: none; padding: 0; height: auto; color: var(--color-primary-ui); text-decoration: underline; text-underline-offset: 3px; }
+.btn--link { background: none; padding: 0; height: auto; color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
 
-/* destructive */
 .btn--danger { background: var(--color-surface); color: var(--color-danger-text); border-color: var(--color-danger-ui); }
-.btn--danger:hover { background: var(--color-danger-subtle); }
 .btn--danger.btn--confirm { background: var(--color-danger); color: var(--color-on-danger); border-color: transparent; }
 
-/* icon-only: visual 36–40, hit area 44 */
-.btn--icon { width: var(--h); padding: 0; position: relative; }
-.btn--icon::after { content: ""; position: absolute; inset: -4px; }  /* invisible tap padding */
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover { background: var(--color-primary-hover); box-shadow: var(--shadow-2); }
+  .btn--secondary:hover { background: var(--color-bg-subtle); border-color: var(--color-text-disabled); }
+  .btn--soft:hover { filter: brightness(.97); }
+  .btn--ghost:hover { background: var(--color-bg-subtle); color: var(--color-text); }
+  .btn--danger:hover { background: var(--color-danger-subtle); }
+}
 
-/* loading: keep width, swap label for spinner */
-.btn[data-loading="true"] { color: transparent; pointer-events: none; position: relative; }
+.btn--icon { width: var(--h); padding: 0; position: relative; }
+.btn--icon::before { content: ""; position: absolute; inset: -4px; }
+
+.btn[data-loading="true"] { pointer-events: none; position: relative; }
+.btn[data-loading="true"] > * { visibility: hidden; }
 .btn[data-loading="true"]::after {
   content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%;
-  border: 2px solid currentColor; border-color: var(--color-on-primary) transparent var(--color-on-primary) var(--color-on-primary);
+  border: 2px solid currentColor; border-right-color: transparent;
   animation: spin .7s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .btn[data-loading="true"]::after { animation: none; border-right-color: currentColor; border-style: dotted; }
+}
 ```
 
-Pairs: `<div class="actions"><button class="btn btn--secondary">Back</button><button class="btn btn--primary">Next step</button></div>` with `.actions { display:flex; gap: var(--sp-3); justify-content:flex-end; }`.
+Wrap loading-button text in a `<span>` so `.btn[data-loading="true"] > *` hides it while preserving button width and `currentColor` for the spinner. Pairs: `<div class="actions"><button class="btn btn--secondary">Back</button><button class="btn btn--primary">Next step</button></div>` with `.actions { display:flex; gap: var(--sp-3); justify-content:flex-end; }`.
 
-## Input / textarea
+## Input and textarea
 
 ```css
 .field { display: grid; gap: var(--sp-2); }
@@ -105,8 +107,10 @@ Pairs: `<div class="actions"><button class="btn btn--secondary">Back</button><bu
   transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
 }
 .input::placeholder { color: var(--color-text-disabled); }
-.input:hover { border-color: var(--color-text-disabled); }
-.input:focus { outline: none; border-color: var(--color-primary-ui); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-ui) 20%, transparent); }
+@media (hover: hover) and (pointer: fine) {
+  .input:hover { border-color: var(--color-text-disabled); }
+}
+.input:focus { outline: 2px solid transparent; outline-offset: 2px; border-color: var(--color-primary-ui); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-ui) 20%, transparent); }
 .input[aria-invalid="true"] { border-color: var(--color-danger-ui); }
 .input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger-ui) 20%, transparent); }
 .input[data-valid="true"] { border-color: var(--color-success-ui); }
@@ -129,18 +133,28 @@ Markup: label always present (`<label class="field__label" for="email">Email add
 ## Select
 
 ```css
-.select { appearance: none; padding-right: 40px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235b6573' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 6l4 4 4-4'/></svg>");
-  background-repeat: no-repeat; background-position: right 14px center; }
+.select {
+  appearance: none; padding-right: 40px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23546478' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 6l4 4 4-4'/></svg>");
+  background-repeat: no-repeat; background-position: right 14px center;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239facbc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 6l4 4 4-4'/></svg>");
+  }
+}
+:root[data-theme="dark"] .select {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239facbc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 6l4 4 4-4'/></svg>");
+}
 ```
-Use a native `<select>` for ≤ 15 options. Beyond that, a combobox with type-to-filter, keyboard navigation, and max-height ~320px. For a custom list, use the actual overflow and the threshold below instead of forcing a scrollbar by item count.
+Use a native `<select>` for ≤ 15 options (or wrap with an inline `<svg>` chevron using `currentColor` if forced-colors tracking is required). Beyond that, a combobox with type-to-filter, keyboard navigation, and max-height ~320px. For a custom list, use the actual overflow and the threshold below instead of forcing a scrollbar by item count.
 
 ## Scroll threshold
 
 For a bounded vertical region, suppress scrolling below 3 CSS pixels of overflow and enable native scrolling at 3px or more. The browser and operating system control when an enabled scrollbar is visible. Leave `overflow-y: auto` as the fallback if JavaScript, `ResizeObserver`, or `overflow-y: clip` is unavailable.
 
 ```html
-<div class="scroll-threshold" role="region" aria-label="Activity" tabindex="0">
+<div class="scroll-threshold" role="region" aria-label="Activity">
   <div class="scroll-threshold__content">
     <p>Activity appears here.</p>
   </div>
@@ -169,8 +183,11 @@ function watchScrollThreshold(port, content) {
 
   function update() {
     const overflow = content.getBoundingClientRect().bottom + port.scrollTop - port.getBoundingClientRect().bottom;
-    const scrollable = overflow >= 3 ? "true" : "false";
+    const isScrollable = overflow >= 3;
+    const scrollable = isScrollable ? "true" : "false";
     if (port.dataset.scrollable !== scrollable) port.dataset.scrollable = scrollable;
+    if (isScrollable) port.setAttribute("tabindex", "0");
+    else port.removeAttribute("tabindex");
   }
 
   const observer = new ResizeObserver(update);
@@ -181,6 +198,7 @@ function watchScrollThreshold(port, content) {
   return () => {
     observer.disconnect();
     delete port.dataset.scrollable;
+    port.removeAttribute("tabindex");
   };
 }
 
@@ -198,14 +216,17 @@ Start watching after the region is mounted and call `stopWatching()` when it is 
   display: grid; place-content: center; transition: background var(--dur-fast), border-color var(--dur-fast); }
 .check input[type="checkbox"] { border-radius: 5px; }
 .check input[type="radio"] { border-radius: 50%; }
-.check input:hover { border-color: var(--color-primary-ui); }
+@media (hover: hover) and (pointer: fine) {
+  .check input:hover { border-color: var(--color-primary-ui); }
+}
 .check input:checked { background: var(--color-primary); border-color: var(--color-primary); }
 .check input[type="checkbox"]:checked::before { content: ""; width: 10px; height: 6px; border: 2px solid var(--color-on-primary); border-top: 0; border-right: 0; rotate: -45deg; translate: 0 -1px; }
 .check input[type="radio"]:checked::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-on-primary); }
 .check input:disabled { opacity: .5; cursor: not-allowed; }
 
 .switch { position: relative; width: 44px; height: 26px; appearance: none; margin: 0; border-radius: 999px; background: var(--color-border-strong); cursor: pointer; transition: background var(--dur-base) var(--ease-out); }
-.switch::before { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-1); transition: translate var(--dur-base) var(--ease-out); }
+.switch::before { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--color-surface); box-shadow: var(--shadow-1); transition: translate var(--dur-base) var(--ease-out); }
+.switch::after { content: ""; position: absolute; inset: -9px 0; }
 .switch:checked { background: var(--color-primary); }
 .switch:checked::before { translate: 18px 0; }
 ```
@@ -218,7 +239,12 @@ Start watching after the region is mounted and call `stopWatching()` when it is 
 .card--border { box-shadow: none; border: 1px solid var(--color-border); }      /* flat/minimal personalities */
 .card--tinted { box-shadow: none; background: var(--color-bg-subtle); }
 a.card, .card[role="link"] { display: block; color: inherit; text-decoration: none; cursor: pointer; }
-.card.is-interactive:hover { transform: translateY(-2px); box-shadow: var(--shadow-3); }
+@media (hover: hover) and (pointer: fine) {
+  .card.is-interactive:hover { transform: translateY(-2px); box-shadow: var(--shadow-3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card.is-interactive:hover { transform: none; }
+}
 .card.is-interactive:active { transform: translateY(0); }
 .card__media { aspect-ratio: 4 / 3; background: var(--color-bg-subtle); display: grid; place-items: center; color: var(--color-text-disabled); }
 .card__media img { width: 100%; height: 100%; object-fit: cover; }
@@ -243,8 +269,10 @@ Secondary actions inside a clickable card: `onClick={e => e.stopPropagation()}` 
 .tabbar__item { display: grid; place-items: center; align-content: center; gap: 4px; padding-top: 6px;
   color: var(--color-text-muted); font-size: 11px; font-weight: 500; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .tabbar__item svg { width: 24px; height: 24px; transition: transform var(--dur-fast) var(--ease-out); }
-.tabbar__item:active svg { transform: scale(.92); }
-.tabbar__item[aria-current="page"] { color: var(--color-primary-ui); }
+@media (prefers-reduced-motion: no-preference) {
+  .tabbar__item:active svg { transform: scale(.92); }
+}
+.tabbar__item[aria-current="page"] { color: var(--color-primary); }
 /* swap line icon for filled icon on active via two <svg>s or icon font variant */
 ```
 Labels for all tabs or for none. 3–5 items.
@@ -259,7 +287,9 @@ Labels for all tabs or for none. 3–5 items.
 .nav__logo { margin-right: auto; }
 .nav__links { display: flex; gap: var(--sp-6); }
 .nav__link { color: var(--color-text-muted); text-decoration: none; font-weight: 500; font-size: var(--text-sm); padding: 8px 0; position: relative; }
-.nav__link:hover { color: var(--color-text); }
+@media (hover: hover) and (pointer: fine) {
+  .nav__link:hover { color: var(--color-text); }
+}
 .nav__link[aria-current="page"] { color: var(--color-text); }
 .nav__link[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px; background: var(--color-primary-ui); }
 .nav__cta { margin-left: var(--sp-2); }   /* buttons last; spacing measured to the button edge */
@@ -270,11 +300,13 @@ Labels for all tabs or for none. 3–5 items.
 ```css
 .sidebar { width: 260px; height: 100dvh; position: sticky; top: 0; display: flex; flex-direction: column;
   padding: var(--sp-4); gap: var(--sp-1); background: var(--color-bg-subtle); border-right: 1px solid var(--color-border); }
-.sidebar__section { font-size: 11px; font-weight: 600; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-text-disabled); padding: var(--sp-4) var(--sp-3) var(--sp-1); }
-.sidebar__item { display: flex; align-items: center; gap: var(--sp-3); height: 40px; padding-inline: var(--sp-3);
+.sidebar__section { font-size: 11px; font-weight: 600; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-text-muted); padding: var(--sp-4) var(--sp-3) var(--sp-1); }
+.sidebar__item { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; padding-inline: var(--sp-3);
   border-radius: var(--radius-md); color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 500; text-decoration: none; }
 .sidebar__item svg { width: 20px; height: 20px; }
-.sidebar__item:hover { background: var(--color-surface); color: var(--color-text); }
+@media (hover: hover) and (pointer: fine) {
+  .sidebar__item:hover { background: var(--color-surface); color: var(--color-text); }
+}
 .sidebar__item[aria-current="page"] { background: var(--color-primary-subtle); color: var(--color-primary-subtle-text); }
 .sidebar__bottom { margin-top: auto; }
 .sidebar.is-collapsed { width: 72px; } .sidebar.is-collapsed .sidebar__item span { display: none; }
@@ -283,16 +315,21 @@ Labels for all tabs or for none. 3–5 items.
 ## Modal
 
 ```css
-.backdrop { position: fixed; inset: 0; z-index: 50; background: color-mix(in srgb, var(--gray-950, #111) 55%, transparent);
-  display: grid; place-items: center; padding: var(--sp-5); animation: fade var(--dur-base) var(--ease-out); }
+.backdrop { position: fixed; inset: 0; z-index: 50; background: var(--color-scrim, rgba(17,20,24,.55));
+  display: grid; place-items: center; padding: var(--sp-5);
+  opacity: 0; pointer-events: none; transition: opacity var(--dur-base) var(--ease-out); }
+.backdrop[data-open="true"] { opacity: 1; pointer-events: auto; }
 .modal { width: min(100%, 520px); background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-3);
-  padding: var(--sp-6); display: grid; gap: var(--sp-4); animation: rise var(--dur-slow) var(--ease-out); }
+  padding: var(--sp-6); display: grid; gap: var(--sp-4);
+  opacity: 0; transform: translateY(12px) scale(0.97);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
+.backdrop[data-open="true"] .modal { opacity: 1; transform: translateY(0) scale(1); }
 .modal__title { font-size: var(--text-xl); font-weight: 600; }
 .modal__body { color: var(--color-text-muted); }
 .modal__actions { display: flex; justify-content: flex-end; gap: var(--sp-3); padding-top: var(--sp-2); }
-@keyframes fade { from { opacity: 0; } }
-@keyframes rise { from { opacity: 0; transform: translateY(12px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@media (prefers-reduced-motion: reduce) { .backdrop, .modal { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .backdrop, .modal { transition: none; transform: none; }
+}
 @media (max-width: 480px) { .backdrop { place-items: end center; padding: 0; } .modal { border-radius: var(--radius-lg) var(--radius-lg) 0 0; } }
 ```
 `role="dialog" aria-modal="true" aria-labelledby`, focus trap, Esc closes, return focus to trigger. Name the object in the title; buttons name the action.
@@ -302,10 +339,12 @@ Labels for all tabs or for none. 3–5 items.
 ```css
 .toast { position: fixed; bottom: calc(var(--sp-6) + env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; z-index: 60;
   display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4);
-  background: var(--gray-900, #1b2027); color: #fff; border-radius: var(--radius-md); box-shadow: var(--shadow-3);
+  background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-3);
   font-size: var(--text-sm); animation: toast-in var(--dur-base) var(--ease-out); }
-.toast .btn--link { color: #9cc6ff; }
+.toast .btn--link { color: var(--color-primary); }
 @keyframes toast-in { from { opacity: 0; translate: -50% 8px; } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
 ```
 3–5 s, pause on hover, include Undo for destructive actions.
 
@@ -317,7 +356,9 @@ Labels for all tabs or for none. 3–5 items.
   font-size: 12px; letter-spacing: .02em; padding: 10px var(--sp-4); border-bottom: 1px solid var(--color-border); }
 .table td { padding: 12px var(--sp-4); border-bottom: 1px solid var(--color-border); height: 48px; vertical-align: middle; }
 .table th.num, .table td.num { text-align: right; }
-.table tbody tr:hover { background: var(--color-bg-subtle); }
+@media (hover: hover) and (pointer: fine) {
+  .table tbody tr:hover { background: var(--color-bg-subtle); }
+}
 .table tr[aria-selected="true"] { background: var(--color-primary-subtle); }
 .badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; }
 .badge--success { background: var(--color-success-subtle); color: var(--color-success-text); }
@@ -354,16 +395,16 @@ Art → one-line headline → one sentence → one primary action.
 .stack--lg { gap: var(--sp-8); }                         /* between groups */
 .cluster { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.hero-overlay { position: relative; } 
-.hero-overlay::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,14,20,.72), rgba(10,14,20,.15) 60%, transparent); }
+.hero-overlay { position: relative; }
+.hero-overlay::after { content: ""; position: absolute; inset: 0; background: var(--color-scrim, rgba(17,20,24,.55)); }
 .hero-overlay > * { position: relative; z-index: 1; }
-.gradient-text { background: var(--primary-gradient, linear-gradient(135deg, var(--color-primary), var(--color-primary-hover))); -webkit-background-clip: text; background-clip: text; color: transparent; }
 ```
 
-## Tailwind mapping (if the project uses it)
+## Tailwind mapping
+
+If the project uses Tailwind, map semantic role tokens in `tailwind.config.js` rather than raw grays in components:
 
 ```js
-// tailwind.config.js — semantic names, never raw grays in components
 theme: { extend: {
   colors: { bg: 'var(--color-bg)', surface: 'var(--color-surface)', border: 'var(--color-border)',
             text: { DEFAULT: 'var(--color-text)', muted: 'var(--color-text-muted)' },

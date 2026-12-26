@@ -1,6 +1,6 @@
 # 02 — Visual Markdown Grammar
 
-Use clean GitHub-flavored Markdown. The appearance comes from **hierarchy, spacing, consistent patterns, and legible structure**, not special fonts, color, HTML, or emoji wallpaper.
+Use clean GitHub-flavored Markdown. Legibility comes from **hierarchy, spacing, consistent patterns, and clear structure** — not special fonts, custom HTML, or emoji wallpaper.
 
 ## Document silhouette
 
@@ -10,24 +10,25 @@ MASTER PLAN
 ├── Compact metadata quote
 ├── Divider
 ├── Quick navigation table
-├── 0. How this plan works
-│   ├── State legend
+├── 0. Using this plan
+│   ├── Status policy
 │   ├── Project at a glance tree
 │   └── Current focus
-├── 1. Outcome and boundaries
-├── 2. Architecture / project anatomy
-├── 3. Deliverables / artifact organization
+├── 1. Outcome and scope
+├── 2. Project architecture
+├── 3. Artifacts and folders
 ├── 4. Work breakdown structure
-├── 5. Dependencies / interfaces / responsibilities
-├── 6. Implementation or execution phases
-│   ├── Goals
+├── 5. Dependencies and owners
+├── 6. Execution phases
+│   ├── Status, goal, and dependencies
 │   ├── Nested checkboxes
-│   └── Gates
-├── 7. Quality, risk, decisions
-└── 8. Exact first work session
+│   └── Deliverables and exit gates
+├── 7. Quality and risks
+├── 8. Decisions and evidence
+└── 9. First work session
 ```
 
-Adapt naming, depth, and number of sections to the domain. A software project might need component interfaces; a museum exhibition might need floor plan, installation and loan agreements. Keep the **same visual grammar**.
+Adapt naming, depth, and section count to the domain while keeping the same visual grammar.
 
 ## Title and metadata
 
@@ -36,48 +37,48 @@ Adapt naming, depth, and number of sections to the domain. A software project mi
 
 > **Outcome:** One short, concrete sentence.  
 > **Type:** Research project / product / event / etc.  
-> **Status:** Proposed; implementation not verified.  
+> **Status:** pending — proposed structure, not verified implementation.  
 > **Version:** 0.1  
 > **Updated:** YYYY-MM-DD
 
 ---
 ```
 
-Metadata is a compact scan target, not marketing copy. Use only fields relevant to the work.
+Use only metadata fields relevant to the work.
 
 ## Quick navigation
 
-A small two-column table with 5–9 rows:
+A compact two-column table matching the 9-section skeleton with valid GFM anchors:
 
 ```markdown
 ## Quick navigation
 
-| Find | Jump to |
+| Topic | Jump to |
 |---|---|
-| Outcomes | [Scope](#1-outcome-and-scope) |
-| Structure | [Architecture](#2-project-architecture) · [Artifact tree](#3-artifacts-and-folders) |
-| Actions | [Work breakdown](#4-work-breakdown-structure) · [Phases](#6-execution-phases) |
-| Control | [Dependencies](#5-dependencies-and-owners) · [Risks](#7-risks-and-decisions) |
-| Start | [First session](#8-first-work-session) |
+| Direction | [Outcome and scope](#1-outcome-and-scope) |
+| Structure | [Project architecture](#2-project-architecture) · [Artifacts and folders](#3-artifacts-and-folders) |
+| Execution | [Work breakdown structure](#4-work-breakdown-structure) · [Dependencies and owners](#5-dependencies-and-owners) · [Execution phases](#6-execution-phases) |
+| Control | [Quality and risks](#7-quality-and-risks) · [Decisions and evidence](#8-decisions-and-evidence) |
+| Start | [First work session](#9-first-work-session) |
 ```
 
-Navigation targets MUST exist. GitHub anchor convention: lowercase heading text, remove punctuation, replace spaces with hyphens; duplicate headings can create suffixes. Use unique headings and validate when possible.
+Every anchor must target a real heading. GFM anchors lowercase heading text, strip inline formatting and punctuation (`[^\w\s-]`), replace each space with `-`, and append `-1`, `-2`, ... on duplicates. Prefer unique headings and check with `validate_plan.py`.
 
-## Three visual scales
+## Heading scales and scan labels
 
-**Level 1:** `#` title once.  
-**Level 2:** `## 1. Major section` numbered consistently.  
-**Level 3:** `### 1.1 Specific deliverable` or `### Phase 1 — Name`.  
-**Level 4:** `####` only when deeper structure improves navigation.
+- **Level 1 (`#`):** document title once.
+- **Level 2 (`##`):** major numbered sections.
+- **Level 3 (`###`):** deliverables, work packages (`### WP-01 — Name`), or phases (`### Phase 1 — Name`).
+- **Level 4 (`####`):** only when deeper hierarchy aids navigation.
 
-Use `**Purpose:**`, `**Output:**`, `**Done when:**`, `**Depends on:**`, `**Owner:**` as small scan anchors. Avoid paragraphs in all-bold type and avoid a divider after every three lines.
+Use consistent inline labels (`**Status:**`, `**Owner:**`, `**Output:**`, `**Depends on:**`, `**Done when:**`) as scan anchors. Avoid all-bold paragraphs and excessive `---` dividers.
 
 ## Trees
 
-Use fenced `text` blocks and real box characters:
+Use fenced `text` blocks with box characters (`├──` for siblings, `└──` for the final child):
 
 ```text
-project/
+project/                                  [PROPOSED]
 ├── docs/                          # Decisions and the master plan
 │   ├── MASTER_PLAN.md
 │   └── decisions.md
@@ -86,52 +87,34 @@ project/
     └── results/
 ```
 
-- Align short annotations; do not require exact column widths across very long names.
-- Use `├──` except for a final sibling, which uses `└──`.
-- Show directory markers `/` for paths, not abstract process nodes.
-- Mark diagrams **[PROPOSED]**, **[EXISTING]**, or **[MIXED]** when status could be confused.
-- Visual `[ ]` strings in code blocks are not live checkboxes: never count them as tasks.
-- Keep trees readable at standard screen widths; split long trees by bounded subsystem when necessary.
+- Show trailing `/` only for directories, not abstract process nodes.
+- Place `[PROPOSED]`, `[EXISTING]`, or `[MIXED]` right-aligned on the root line whenever status could be confused.
+- Text `[ ]` inside code fences are diagrams, never actionable checkboxes.
+- Split oversized trees by subsystem so lines stay readable.
 
-## Real nested checkboxes
+## Nested checkboxes
 
 ```markdown
 - [ ] **WP-02.01 — Prepare the core deliverable.**
-  - [ ] Collect the approved inputs into `project/inputs/`.
+  - [ ] Collect approved inputs into `project/inputs/`.
   - [ ] Create the first testable output.
-  - [ ] Review the output against the acceptance criteria.
+  - [ ] Review the output against acceptance criteria.
 - [ ] **WP-02.02 — Prove the workflow.**
   - [ ] Run one realistic case from start to finish.
   - [ ] Capture proof and record exceptions.
 ```
 
-Tasks have **verbs, evidence and boundaries**. Do not use 30 vague checkboxes to suggest comprehensiveness. Keep non-actionable facts as plain bullets or prose.
+Write tasks with verbs, boundaries, and checkable results. Keep non-actionable facts as prose or plain bullets.
 
-## Layout rhythm
-
-- One strong heading, a short explanation, then a tree or table as needed.
-- Prefer a tree for hierarchy, a table for comparisons/ownership, and checkboxes for actions.
-- Leave blank lines before and after code fences, headings, and tables.
-- Use `---` only between major document regions or before an appendix.
-- Use short direct language and specific nouns. Avoid filler phrases, giant blocks of text, and redundant summaries.
-- Prefer no emoji. If the project requires visual symbols, use a small consistent set.
-- Use plain Markdown, not HTML-heavy custom layouts or hardcoded colors.
-
-## Table patterns
+## Tables and layout rhythm
 
 | Use case | Columns |
 |---|---|
-| Phase index | ID / Phase / Output / Gate / State |
+| Phase index | ID / Phase / Output / Gate / Status |
 | Artifact register | Path or artifact / Owner / Purpose / Status |
 | Dependency map | Work package / Depends on / Can run in parallel / Blocker |
 | Risk register | Risk / Effect / Early signal / Mitigation |
 | Decisions | ID / Decision / Rationale / Date / Status |
 | Evidence | Task ID / Evidence source / Verification / Date |
 
-Tables are for **relationships**. If the table contains one value repeated twenty times, reconsider the format.
-
-## Failure patterns
-
-**Do not:** create a software-style folder tree for a non-digital project; mark unchecked work as completed; insert invalid anchors; confuse a tree diagram with actionable checklist; create dense unscannable nested lists; invent owner names or dates; reuse one static roadmap for every project.
-
-**Do:** make each diagram explain a real structural question, and ensure each planned output has somewhere to live and a way to be checked.
+Use trees for hierarchy, tables for relationships, and checkboxes for actions. Leave blank lines around headings, fences, and tables. Use `---` only between major regions. Skip emoji unless the project explicitly requires them, and avoid HTML-heavy custom layouts.

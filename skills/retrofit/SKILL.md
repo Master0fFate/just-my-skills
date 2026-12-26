@@ -38,7 +38,7 @@ Research the existing artifact before changing it.
 
 Research the target state before choosing an implementation.
 
-- Determine whether "new" means a specific version, current best practice, newer visual language, better architecture, replacement platform, stricter safety standard, or cleaner user experience.
+- Determine whether "new" means a specific version, current best practice, a newer design-system version or token contract, better architecture, replacement platform, or stricter safety standard. Ordinary visual redesign without a compatibility or contract migration belongs to `sexyness`.
 - For libraries, APIs, frameworks, tools, regulations, security practices, or platform behavior, fetch current primary documentation before relying on memory.
 - Read migration guides, deprecation notes, changelogs, compatibility tables, and known breaking changes when upgrading versions. If current sources are unavailable, name the target assumption and limit the change; do not claim latest-version compatibility.
 - Prefer the smallest target that meaningfully solves the user's goal. Avoid upgrading unrelated layers just because they are old.

@@ -9,7 +9,7 @@ steps, tracker files, or a second plan merely to use this reference.
 For each material acceptance criterion and protected invariant, choose a
 concrete evidence method before making changes. Establish a baseline when
 claiming an improvement over the original. Use the selected playbooks for specific methods and status vocabulary. The
-optional [UI review record](../assets/ui-review-report.md) collects findings,
+optional [UI review report](../assets/ui-review-report.md) collects findings,
 conditions, and rechecks when a UI task needs a durable handoff.
 
 When playbooks are combined, keep one acceptance set. Order work by dependency
@@ -35,6 +35,15 @@ or time budget prevents that, disclose the incomplete evidence and its impact;
 do not describe the work as successfully completed. For a read-only review,
 completion means supported findings and explicit coverage, not making the
 reviewed artifact pass. Keep its failures distinct from unfinished review work.
+
+## Rank findings by impact
+
+Order findings by user impact rather than averaging them into a score:
+
+- **Blocker:** prevents task completion, risks data loss or unintended consequential action, breaks keyboard or assistive access, or hides failure.
+- **High friction:** forces workarounds, misleads about state or consequences, fails contrast or reflow on primary content, or breaks recovery.
+- **Moderate friction:** slows scanning or secondary tasks, introduces inconsistent states, or degrades edge-case data without blocking completion.
+- **Minor:** cosmetic or wording polish that does not affect comprehension, access, or task completion.
 
 ## Example
 

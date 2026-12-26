@@ -8,11 +8,11 @@ These five inherited archetypes are starting words, not presets to select or rul
 
 ### 90s Golden Era / Boom-Bap & G-Funk
 
-Possible vocabulary: broad silhouettes, warm practical light, emphatic cutout lettering, street-scale space, print registration, physical record surfaces. A considered 4:3 composition may suit the idea, but the destination and footage decide the frame. CRT, broadcast chyrons, vinyl, and VU meters are not defaults. Use a period object only when it belongs in the scene.
+Possible vocabulary: broad silhouettes, warm practical light, emphatic cutout lettering, street-scale space, print registration, physical record surfaces. A considered 4:3 composition may suit the idea, but the destination and footage decide the frame. Use period media objects only when they belong in the scene.
 
 ### Swiss Kinetic / Brutalist Editorial
 
-Possible vocabulary: strict proportion, strong negative space, flat planes, hard crops, a limited geometric alphabet, disciplined typographic hierarchy. A clean untextured image is fully valid. Editorial clarity does not require coordinates, ticker borders, fake technical labels, or contrast inversions on snares.
+Possible vocabulary: strict proportion, strong negative space, flat planes, hard crops, a limited geometric alphabet, disciplined typographic hierarchy. A clean untextured image is fully valid without decorative telemetry or contrast inversions on snares.
 
 ### Neo-Tokyo / Cyberpunk Trap
 
@@ -20,15 +20,11 @@ Possible vocabulary: artificial light through dense architecture, reflective sur
 
 ### Y2K Fanzine / Xerox Grunge
 
-Possible vocabulary: physical collage seams, photocopied tonal compression, uneven ink, cutout silhouettes, imperfect registration. Let the material transformation tell the story. Do not use random sticker words or ad-lib badges as filler. Readability and stable focal hierarchy still matter in a deliberately rough image.
+Possible vocabulary: physical collage seams, photocopied tonal compression, uneven ink, cutout silhouettes, imperfect registration. Let the material transformation tell the story; readability and stable focal hierarchy still matter in a deliberately rough image.
 
 ### Psychedelic Liquid / Dreamwave
 
 Possible vocabulary: translucent volumes, slow refraction, uncertain horizons, flowing silhouettes, unusual scale, sustained color relationships. Fluid space can be quiet or disturbing; it need not be a drifting gradient loop. Selective focus and long holds can carry more weight than constant trails and bloom.
-
-## Energetic cosmic and disco briefs
-
-When the brief requests space, gold dust, flashier light, and faster motion, use [lyrics drive the world](lyric-worlds.md). Build a layered star field and a coherent gold formation whose gather, rupture, orbit, or depth rush is authored from the phrase. Share the event with the type, keep a readable focal region, and use localized reflection sweeps rather than a strobe. This is a concrete direction to execute, not an excuse to deliver another barely moving abstract wallpaper. Other songs can use different materials and actions.
 
 ## Give the camera a job
 

@@ -25,6 +25,7 @@ Treat `assets/tokens.json` as the source for exact bundled values. Use the `dark
 | `success`, `warning`, `danger`, `info` | Semantic state colors. Pair them with meaningful text or icons. |
 | `chart-1` to `chart-5` | Data-series colors. Also use labels, symbols, or line styles. |
 | `glow`, `shadow` | Display light and surface depth. Keep them separate from required contrast and data encoding. Use the effect asset for the complete layered CRT treatment. |
+| `phosphor`, `phosphor-rgb`, `phosphor-core`, `screen-bg` | Emitted CRT light hue, space-separated RGB channels for layered bloom alpha, bright glyph core, and display screen backdrop used by `crt-effects.css`. Keep `phosphor` and `phosphor-rgb` synchronized when changing accent hue. |
 | Shared type, spacing, radius, and motion values | Consistent product scale. Translate units to the platform. |
 
 Keep token aliases in an existing design system when possible. For example, map its canvas role to `bg` and its text role to `text`. Avoid competing theme providers or a second set of scattered hard-coded values.

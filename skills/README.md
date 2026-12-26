@@ -13,7 +13,7 @@ planning, audit, and polish loops on every task.
 | [calibrate-how-we-work](calibrate-how-we-work/SKILL.md) | Explicit interview and approved durable collaboration profile | Ordinary task questions or unsolicited profiling |
 | [deep-work](deep-work/SKILL.md) | Explicit high-effort work: three candidate attempts and three challenge reviews, or the opt-in [Gauntlet Loop](deep-work/references/gauntlet-loop.md) for benchmark-gated slices | A default for ordinary requests or a stand-in for real verification |
 | [explain](explain/SKILL.md) | Beginner explanations and useful visual HTML artifacts | Forced insults, mandatory files, or media-generation substitutes |
-| [music-video](music-video/SKILL.md) | Beat-synced music videos for a song: a story and color script, lyrics as motion graphics inside cinematic scenes, Remotion + Three.js + GSAP, platform exports for X, TikTok, Reels and Shorts; probes the machine and offers optional upgrades (beat analysis, Whisper word timing, imagegen-cc plates) | Plain subtitle videos, editing existing footage, or lyrics the user didn't provide |
+| [music-video](music-video/SKILL.md) | Original Remotion music videos from a track or brief: song-specific visual world, lyrics driving the environment, selective musical sync, and verified renders (optional audio analysis, transcription, or 3D only when useful) | Default HUD/beat-dot overlays, plain subtitle tracks, editing existing footage, or invented lyrics |
 | [planner-omega](planner-omega/SKILL.md) | Executable plans, brainstorm convergence, prompt specifications | Endless clarification or implementation without permission |
 | [retrofit](retrofit/SKILL.md) | A defined old-to-new migration with compatibility and data preservation | General cleanup or purely visual polish |
 | [sexyness](sexyness/SKILL.md) | Scoped code, design, interaction, copy, architecture, measured performance, and public-website readiness | Broad readiness audits or a second general planning system |
@@ -88,8 +88,7 @@ this repository does **not** update global skill installations automatically.
 
 Do not copy a linked method into a second competing skill. Keep routing in the
 core and detail in references. Preserve licenses and attribution with retained
-third-party material. See the [audit record](https://github.com/Master0fFate/just-my-skills/blob/main/docs/skill-audit.md) for coverage,
-decisions, evidence, and remaining limits.
+third-party material.
 
 Testing and evaluation require the full source checkout; GitHub source downloads
 and `git archive main` omit maintenance files. From the repository root:
@@ -100,8 +99,15 @@ python scripts/validate_skills.py
 python -m unittest discover -s tests -v
 ```
 
-The validator checks metadata, names, catalog coverage, local link targets, and
-JSON syntax. It does not prove model behavior, visual appeal, remote link
-availability, or every Markdown fragment anchor. Behavioral cases in `tests/`
-are evaluation specifications; run them with the intended host/model before
-making model-quality claims.
+To also run the AngelCore renderer, token, and terminal tests:
+
+```sh
+python -m pip install -r tests/angelcore-design/requirements.txt
+python -m pytest tests/angelcore-design -q -rs
+```
+
+The validator checks metadata, names, nested subskill discovery flags, catalog
+coverage, local Markdown links and heading anchors, and JSON/YAML syntax. It
+does not prove model behavior, visual appeal, or remote link availability.
+Behavioral cases in `tests/` are evaluation specifications; run them with the
+intended host/model before making model-quality claims.

@@ -12,6 +12,7 @@ authority.
 | animate-sexyness | [smoothness-sexyness](../subskills/smoothness-sexyness/SKILL.md): interaction continuity and interruptible motion; animation is not mandatory. |
 | abstraction-layers | [architecture-sexyness](../subskills/architecture-sexyness/SKILL.md): ownership, layers, and boundary contracts for a concrete structural cause, not speculative abstractions. |
 | constraint-driven-optimization | [performance-sexyness](../subskills/performance-sexyness/SKILL.md): remove unnecessary work, shrink the input processed, and measure representative workloads; no mandatory repository rewrite or line-count target. |
+| design-with-intent | [design-sexyness](../subskills/design-sexyness/SKILL.md): product direction, reference flows, first-use review, visual tuning, and UI data stress; choose only the methods that fit the request. |
 | fibonacci-design | [design-sexyness](../subskills/design-sexyness/SKILL.md): current interface design and tokens, not a prescribed Fibonacci or ratio system. |
 | karpathy-guidelines | [code-sexyness](../subskills/code-sexyness/SKILL.md): scoped, direct implementation and verification; not permission for unrelated cleanup. |
 | humanizer | [copy-sexyness](../subskills/copy-sexyness/SKILL.md): edit for clarity and voice while preserving meaning and factual claims. The [humanizer MIT notice](../subskills/copy-sexyness/LICENSE-humanizer) is retained. |

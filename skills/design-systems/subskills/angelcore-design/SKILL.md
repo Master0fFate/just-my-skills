@@ -23,144 +23,119 @@ metadata:
 
 # Angelcore Design / whitewash edition
 
-## 1. The result to build
+## 1. The look
 
-**Hard frame, soft light.** Build a useful interface as a hard-edged black
-instrument: near-black void, square corners, small mono type, exact alignment,
-thin rules, no cages. Then, only where an image has a role, place a whitewashed
+**Hard frame, soft light.** Build the interface as a hard-edged black
+instrument: `#050505` void, square corners, small mono type, exact alignment,
+thin rules, no cages. Only where an image has a role, place a whitewashed
 apparition: a subject blown to clipped white, haloed, grained, scratched, and
-dissolved into the same black. The two layers never trade properties. No bloom
-on a button. No cage on a photo.
-
-Light and dark are opposing forces, not a gentle continuum. Highlights pass
-their natural limit and still glow. Shadows go absolute and still keep grain.
-The result reads as black and white that still breathes, gothic without losing
-the celestial. This is what the user calls Angel Core 2026.
-
-Read `references/look.md` for the ten properties of the look and the numbers
-behind them. The short form:
+dissolved into the same void. The two layers never trade properties: no bloom
+on a button, no cage on a photo. Read `references/look.md` for full numbers.
 
 | Property | Rule |
 | --- | --- |
-| Void | Ground is `#050505`. Keep large empty black. Half of a hero can be empty. |
-| Whitewash | Crush the curve. Subject clips to white. Midtones nearly vanish. |
-| Halation | White bleeds into black with a soft halo, baked into the asset. |
-| Texture | Seeded grain, dust, and a few long scratches live in the dark. White stays clean. |
-| Dither | Ordered marks appear only in the transition band, not across the frame. |
-| Ornament | Thin white sparkles, cross, sigil, filigree, chain. At most five. One cropped by the edge. |
-| Voice | Serif, thin, wide-tracked titles and a tiny tracked list. Mono for everything that works. |
-| Composition | Subject at an edge, title crosses the light, every edge is lost to the void. Cold tint is opt-in. |
-| Carving | A hard key light from one side. One side of a face or form clips white, the other falls into the void. |
-| Duotone | Two inks rule: void and light. No vivid color anywhere. At most a washed trace of the source hue in the art. |
+| Void | Ground `#050505`; leave large empty black (half a hero can be empty). |
+| Whitewash | Crush the curve so subjects clip white and midtones nearly vanish. |
+| Halation | Soft halo baked into the raster asset, never on chrome. |
+| Texture | Seeded grain, dust, and sparse long scratches in the dark; white stays clean. |
+| Dither | Ordered marks in the transition band only (`--dither band`), not across the frame. |
+| Ornament | Thin white sparkle, cross, sigil, filigree, broken halo, chain, or scratch. Max 5; at least 1 edge-cropped. |
+| Voice | Thin, wide-tracked serif display title and tracked voice list; mono for all working UI. |
+| Composition | Subject at an edge, title crosses the light, edges dissolve into void. |
+| Carving | Hard key light from one side: one side clips white, the other drops into void. |
+| Duotone | Two inks (void and light); no vivid color. At most one washed hue trace in raster art. |
 
-**Style is not subject.** Keep the user's content. In functional UI, never add
-angels, wings, halos, or crosses because of the style name. In a hero, cover,
-or brand piece with no supplied subject, one motif from the look's vocabulary
-is allowed: wings, a broken halo, falling feathers, a gothic arch, thorns, or
-chains. One motif per piece, chosen for this brief. It is not a mascot for
-later projects. A supplied subject always wins.
+**Style is not subject.** Keep user content. Never add angels, wings, halos, or
+crosses to functional UI. In a hero, cover, or brand piece with no supplied
+subject, at most one motif is allowed (`wings`, `broken halo`, `falling
+feathers`, `gothic arch`, `thorns`, or `chains`); never reuse it as a mascot.
+A supplied subject always wins.
 
-**Generated figures are alt-goth.** When generated art shows a girl, she is
-alt-goth or emo: jet-black hair with a heavy side-swept fringe over one eye,
-heavy smudged black eyeliner, dark lips, piercings, and a choker or cross
-jewelry. Never a soft, clean, or generic model. Write this into every image
-prompt. A supplied subject still wins.
+**Generated figures are alt-goth.** Any generated girl is alt-goth or emo:
+jet-black hair with a heavy side-swept fringe over one eye, heavy smudged black
+eyeliner, dark lips, piercings, and a choker or cross jewelry — never a soft,
+clean, or generic model. Write this into every image prompt unless a subject is
+supplied.
 
-**Clarity before copy.** Make purpose, next action, and current state clear at
-a glance through layout, familiar controls, grouping, and feedback. Keep
-interface text short and factual. Retain visible labels, accessible names,
-units, errors, and consequences. Never replace useful labels with icons or
-remove them for atmosphere. When reading is the task, keep the content.
+**Clarity before copy.** Make purpose, next action, and state clear through
+layout, familiar controls, and feedback. Keep UI text short and factual; keep
+visible labels, accessible names, units, errors, and consequences. Never swap
+useful labels for icons or remove reading content for atmosphere.
 
-**Preserve the system, not the screenshot.** A website still works as a website.
-A terminal still works in character cells. A component still fits its host. Do
-not turn every request into a three-pane app or a cover.
+**Preserve the system, not the screenshot.** A website stays a website, a
+terminal stays character cells, a component fits its host. Do not force every
+request into a three-pane app or a cover. Use this skill only for the requested
+look; do not pair it with a competing general design manual. Review-only
+requests stay read-only. When standalone, apply this file directly and do not
+claim missing helpers ran.
 
-Use this skill for the requested look only, not generic design polish. Do not
-load a competing general design manual beside it. Review-only requests stay
-read-only. When only this file is available, apply it directly and do not claim
-that missing helper files were read or run.
-
-## 2. Choose profile, image role, and light before coding
+## 2. Profile, role, light, and tint
 
 | Profile | Use | Rule |
 | --- | --- | --- |
-| reference-monochrome | Default web, GUI, styled terminal | Near-black ground, neutral text levels, whitewash or dim dither art, strict duotone. Art may keep a washed color trace. |
-| strict-binary | User asks for literal black/white | Pixels are only 0 or 255. Two design inks. Antialiased text is not 1-bit. |
-| medium-native | Explicit print, cover, identity, or other non-UI task | Keep the light and contrast grammar. Choose type and structure for that medium. |
+| `reference-monochrome` | Default web, GUI, styled terminal | `#050505` ground, neutral text levels, whitewash or dim dither art, strict duotone (washed trace allowed in art). |
+| `strict-binary` | Literal black/white requested | Pixels 0 or 255 only; two design inks (`.ac[data-ac-palette="binary"]`). Antialiased text is not 1-bit. |
+| `medium-native` | Print, cover, identity, non-UI | Keep the light/contrast grammar; use medium-native type and layout. |
 
-Image role: `none`, `ambient`, `hero`, or `content`. Use `none` for forms,
-dense work, errors, and small components. Use `ambient` for an idle workspace.
-Use `hero` for a landing, release, cover, or entry view where the light is the
-point. Use `content` when the image itself must be inspected.
-
-Light treatment: `whitewash` for hero and ambient raster art. `dither` for
-terminal, ASCII, strict binary, and the dim two-ink marks of the Fate UI
-reference. Do not whitewash a diagram, product photo, or chart that users must
-read; use `content` with stronger, honest tones.
-
-Tint: `neutral` by default. `cold` only when requested or when the brief is a
-cover or hero where the reference calls for it. Tint applies to the whole view
-through `data-ac-tint="cold"`, never to one widget.
-
-Duotone is the rule. Every view is two inks, void and light, with the cold tint
-as the only shift of both. Color is off by default. When a source carries one
-color worth a whisper, such as eyes, keep a washed trace with `--residue HUE`.
-The trace stays at or under 12 percent saturation by default and never above
-25 percent, keeps the duotone brightness, and reads as a cold shade of gray.
-One hue per view, in raster art only. Never a vivid color, never a CSS color,
-never on text, controls, ornaments, focus, state, rules, or surfaces.
+- **Image role:** `none` (forms, dense work, errors, small components),
+  `ambient` (idle workspace only), `hero` (landing, release, cover, entry), or
+  `content` (diagrams, charts, product photos that must be read honestly —
+  never whitewashed).
+- **Light treatment:** `whitewash` for hero/ambient raster art; `dither` for
+  terminals, ASCII, strict binary, and dim two-ink Fate UI marks.
+- **Tint:** `neutral` by default; `cold` only when requested or required by a
+  hero/cover brief. Apply `data-ac-tint="cold"` only on the `.ac` root for the
+  whole view, never on a single widget.
+- **Duotone and residue:** Color is off by default. When a source hue matters
+  (e.g. eyes), `--residue HUE` preserves a washed trace at <= 12% saturation
+  (hard cap 25%, <= 5% of art pixels) at duotone brightness. One hue per view,
+  raster art only — never CSS color, text, controls, ornaments, focus, state,
+  rules, or surfaces.
 
 ## 3. Priority order
 
-1. Current user requirements, real content, and the target medium.
-2. Useful behavior, access needs, and clear state.
+1. Current user requirements, real content, and target medium.
+2. Useful behavior, accessibility, and clear state.
 3. The frame: geometry, type, spacing, boundaries, contrast.
 4. The light: crop, whitewash, edge loss, ornament placement.
-5. Optional extras: tint, ghost echo, vertical word, scanlines.
+5. Optional extras: cold tint, ghost echo, vertical word, scanlines.
 
-If a requirement conflicts with the look, make the smallest change and record
-it. Do not use access needs as a reason to drop the whole system. Do not copy
-faint labels or a tiny capture scale at the cost of use.
+On conflict, make the smallest override and record it. Never drop the whole
+system for accessibility, and never copy tiny or faint capture labels at the
+cost of legibility.
 
 ## 4. The instrument: locked frame rules
 
 | Area | Required default | Reject |
 | --- | --- | --- |
 | Corners | `border-radius: 0` on frames, inputs, buttons, tabs, menus, dialogs | Pills, soft cards, rounded chips |
-| Ground | One near-black field, very small surface steps | A stack of floating gray cards |
-| Palette | Neutral inks; status uses words or marks | Neon, hue accents, colored status dots |
-| Boundaries | One thin `--ac-rule` hairline where it explains structure | A 4-sided cage around any field, button, chip, card, or group |
-| Type | One mono family for interface text; a small controlled scale | Giant dashboard headlines, tracking on paragraphs |
-| Actions | Compact words; brackets are optional syntax | Decorative command labels with no action |
-| State | `>`, a local rule, a text label, or restrained inversion | Color-only state, glow, motion-only status |
-| Motion | Still by default; immediate feedback | Flicker, animated grain, parallax, entrance sequences |
+| Ground | One `#050505` field, tiny surface steps | Floating gray card stacks |
+| Palette | Neutral inks; words/marks carry status | Neon, hue accents, colored dots |
+| Boundaries | One 1px `--ac-rule` hairline where structural | 4-sided cages around fields, buttons, chips, cards, groups |
+| Type | One mono family for UI; controlled scale | Giant mono headlines, tracked paragraphs |
+| Actions | Compact labels; optional brackets | Decorative dead command labels |
+| State | `>`, local rule, text label, or restrained fill inversion | Color-only state, glow, motion-only status |
+| Motion | Still by default; immediate feedback | Flicker, animated grain, parallax, entrance choreography |
 | Depth | Flat chrome; no shadows, glass, or blur on controls | Glowing borders, blurred panels, soft shadows |
 
-"Hard-edged" applies to chrome geometry. Do not turn off text antialiasing.
-Native control glyphs may differ by operating system; keep their behavior.
+Keep text antialiasing on and native OS control behavior intact.
 
 ### 4.1 No cages
 
-Do not stroke every control. `--ac-control` (`#737373`) on `--ac-bg` reads as
-a white whiteboard. That is a hard failure.
+`--ac-control` (`#737373`) on `--ac-bg` reads as a white whiteboard and is a
+hard failure. Read `references/no-cages.md`.
 
-- In-page field with a visible label: no box, or one 1px `--ac-rule` hairline
-  on one side. Never a 4-sided `--ac-control` rectangle.
-- Buttons, chips, tabs, badges: no resting border. Hover uses `--ac-selected`.
-  Focus is a 2px outline with offset.
-- One structural hairline between regions. Do not also box every child.
-- A floating dialog, menu, or tooltip may have one square `--ac-rule` outline.
-- Fieldsets have no border. Legends are kickers.
-- Desktop toolkits: kill native bevels. Set Light/Midlight/Mid away from white.
-  Turn sunken frames off before the stylesheet.
+- In-page labeled fields: no box, or one 1px `--ac-rule` bottom/side hairline.
+  Never a 4-sided `--ac-control` box.
+- Buttons, chips, tabs, badges: no resting border; `--ac-selected` on hover;
+  2px focus outline with 2px offset.
+- One structural hairline between regions; do not also box children.
+- Floating dialogs, menus, or tooltips may use one square `--ac-rule` outline.
+- Fieldsets have no border; legends act as kickers.
+- Desktop toolkits: disable native 3D bevels and sunken frames; move
+  Light/Midlight/Mid away from white.
 
-Read `references/no-cages.md`. If the idle UI looks like stacked whiteboards,
-stop and remove sides before adding anything else.
-
-## 5. Tokens
-
-New implementation defaults, not extracted CSS. Use them as one system.
+## 5. Tokens and CSS modifiers
 
 ```css
 .ac {
@@ -181,65 +156,61 @@ New implementation defaults, not extracted CSS. Use them as one system.
 }
 ```
 
-`--ac-white` is the one clipped white: display titles, sparkles, the hero
-light. Interface text uses `--ac-strong`. `--ac-art-ink` is for dim dither
-marks only. `--ac-rule` is a hairline, never text. `--ac-control` is for small
-marks, never a border. Cold tint values are in `references/tokens.json` and in
-`assets/angelcore-art.css` under `[data-ac-tint="cold"]`. There are no color
-tokens. A residue lives only inside a raster asset.
-
-Spacing steps: 4, 8, 12, 16, 24, 32 px. Rules 1px. Focus 2px with offset.
-Dense UI: 13px main, 12px metadata, 16 to 20px section titles, 28 to 32px rows.
-Website reading text: 16px. Website titles: 24 to 40px mono or sentence serif.
-Display serif title: 28 to 52px, weight 300, tracking 0.32em uppercase or
-0.42em lowercase. Voice list: 13px serif, tracking 0.22em, uppercase. Micro
-line: 11px, tracking 0.3em, `--ac-muted`. Respect user text scaling.
-
-Readable text stays at least 4.5:1 against its actual surface. Control
-identification stays at least 3:1 without boxing widgets. Targets are at least
-24 by 24 CSS px, about 44px for coarse pointers.
+- `--ac-white`: clipped white only (display titles, sparkles, hero light); UI
+  text caps at `--ac-strong`.
+- `--ac-art-ink`: dim dither marks only. `--ac-rule`: hairlines, never text.
+  `--ac-control`: small marks only, never resting borders.
+- Cold tint tokens live in `references/tokens.json` and
+  `assets/angelcore-art.css` under `.ac[data-ac-tint="cold"]`. No color tokens
+  exist.
+- **Scale and targets:** spacing 4/8/12/16/24/32 px; rules 1px; focus 2px with
+  offset. Dense UI: 13px main, 12px metadata, 16–20px section titles, 28–32px
+  rows. Website: 16px body, 24–40px titles. Serif display: 28–52px weight 300,
+  tracking `0.32em` uppercase (or `0.42em` lowercase via `data-case="lower"`).
+  Voice list: 13px serif, `0.22em` uppercase. Micro line: 11px, `0.3em`,
+  `--ac-muted`. Contrast >= 4.5:1 for readable text, >= 3:1 for control
+  identification; targets >= 24x24 CSS px (`>= 44x44` on `pointer: coarse`).
+- **Bundled CSS modifiers:** `[data-primary]` (filled primary action),
+  `[data-ac-palette="binary"]` (strict 2-ink `#000`/`#fff` root),
+  `[data-ac-tint="cold"]` (whole-view cold root), `.ac-art[data-light="soft"]`
+  (smooth scaling for whitewash), `.ac-display[data-case="lower"]` (lowercase
+  display tracking), `.ac-fade[data-edge="all|bottom|stack"]` (radial, bottom,
+  or mobile-stacked stage fades), `.ac-orn[data-ink="dim|faint"]`, and
+  `.ac-orn[data-glow]` (3px halo for sparkles only).
 
 ## 6. Two type voices
 
-Mono is the instrument: labels, controls, metadata, code, tables, status.
-Serif is the voice: one display title, one voice list, one micro line, and at
-most one vertical word per view. Never set a button, input label, error, or
-table cell in the serif. Never track body text.
+- **Mono** is the instrument: labels, controls, metadata, code, tables, status.
+- **Serif** is the voice: at most one display title (`.ac-display`), one voice
+  list (`.ac-voice` / `.ac-tracklist`), one micro line (`.ac-micro`), and one
+  vertical word (`.ac-vertical`) per view. Never set buttons, input labels,
+  errors, or tables in serif; never track body copy.
+- **Ghost echo:** optional duplicate inside the display title only (one per
+  view), `aria-hidden="true"`, offset `0.06em 0.09em`, opacity `0.3`, blur
+  `0.6px`:
+  `<h1 class="ac-display ac-ghost">Title<span class="ac-ghost-echo" aria-hidden="true">Title</span></h1>`.
+- Use system stacks unless the host already provides a licensed font; bundle no
+  font files.
 
-Ghost echo: a display title may carry one duplicate inside it, `aria-hidden`,
-offset about 0.06em by 0.09em, opacity 0.3, blur 0.6px. One per view. Never on
-interface text. Markup: `<h1 class="ac-display ac-ghost">Title<span
-class="ac-ghost-echo" aria-hidden="true">Title</span></h1>`.
+## 7. Light pipeline
 
-Fonts: system stacks only unless the host already has a licensed family. No
-font files ship with this bundle. Render at normal size before adjusting.
+Use `tools/whitewash.py` for hero/ambient raster art and `tools/ascii_dither.py`
+for terminals, ASCII, and strict binary.
 
-## 7. The apparition: light pipeline
-
-Two tools, two jobs. `tools/whitewash.py` makes the look. `tools/ascii_dither.py`
-makes dim dither marks and ASCII for terminals and strict binary.
-
-Whitewash order, one seed, one JSON report:
-
-1. Select a permitted source. Record origin and permitted use. Crop first.
-2. Grayscale, resize to the final grid with Lanczos.
-3. Key light: `--key left|right|top|bottom` with `--key-strength 0.6` ramps
-   the source before the crush, so one side clips white and the far side
-   drops into the void. Use it when the source is lit flat.
-4. Crush: `black 28`, `white 110`, `gamma 1.0`. The subject clips to white.
-5. Halation: blur the clipped mask, screen it back. Strength 0.7, radius 36.
-6. Edge loss: `radial`, `left`, `right`, `top`, or `bottom` fade to the void,
-   baked into the tone map, strength 0.9.
-7. Scratches, dust, optional sparkles from the recorded seed.
-8. Band dither: tones under 0.12 and over 0.88 keep their value. Between them,
-   8x8 ordered marks switch between the two band edges, so the mean tone stays
-   continuous and no contour appears. `full` quantizes everything. `none`
-   keeps 8-bit.
-9. Grain in the dark, optional scanline comb, then `--peak` for ambient.
-10. Tint: `neutral` (mode L) or `cold` (RGB from `#04070b` to `#dfe9f1`).
-11. Residue: `--residue HUE --residue-strength 0.12` leaves a washed trace of
-    that hue on the source pixels that carry it. Brightness stays duotone, so
-    the trace is a shade, not a highlight. Full binary dither refuses it.
+Whitewash order (one recorded seed, one JSON report):
+1. Pick a permitted source; record origin/permission; crop first.
+2. Grayscale and Lanczos resize to target grid.
+3. Optional carving key light (`--key left|right|top|bottom`, `--key-strength 0.6`).
+4. Crush (`--black 28 --white 110 --gamma 1.0`).
+5. Halation (`--halo 0.7 --halo-radius 36 --halo-knee 0.7`), screened back.
+6. Edge loss (`--fade radial|left|right|top|bottom --fade-strength 0.9`).
+7. Seeded scratches, dust, and optional sparkles.
+8. Band dither (`--dither band`, 8x8 Bayer in `[0.12, 0.88]` switching between
+   band edges so gradients keep no contour; `full` for binary; `none` for 8-bit).
+9. Dark-weighted grain, optional scanline comb, then `--peak` for ambient.
+10. Tint: `neutral` (L) or `cold` (RGB `#04070b` to `#dfe9f1`).
+11. Optional washed trace (`--residue HUE --residue-strength 0.12`, max `0.25`,
+    rejected by `--dither full`).
 
 ```sh
 python tools/whitewash.py source.png hero.png --seed 3 --sparkles 5 --scan-period 3 --report hero.json
@@ -248,130 +219,93 @@ python tools/whitewash.py portrait.png hero.png --seed 3 --key left --residue 13
 python tools/whitewash.py assets/grain.png --tile 128 --seed 9
 ```
 
-The report prints `void_share`, `white_share`, and `mid_share`. A hero asset
-should land near the covers: void at least 40 percent, white 3 to 12 percent,
-midtone under 20 percent. A large blown subject such as a wing may push white
-higher; keep the void and the midtone limits. `residue_share` stays at or
-under 5 percent. Ambient assets use `--peak 0.3` and have no white.
+**Signature targets:** hero `void_share >= 0.40`, `white_share` 0.03–0.12
+(higher allowed for a large blown subject while keeping void/mid limits),
+`mid_share < 0.20`, `residue_share <= 0.05`. Ambient uses `--peak 0.3`
+(`white_share == 0`).
 
-Dither pipeline for terminals and strict binary stays as before: tone map,
-fixed Bayer matrix, quantize once, map to two inks. Ambient dither marks use
-`--ac-art-ink` on `--ac-bg`. Never dither labels, code, icons, or focus.
-
-Rules that hold for both tools:
-
-- Do not place noise over an unchanged photo. The grain, dots, and halo come
-  from the tone map and the seed, and the seed is recorded.
-- Do not dim a finished asset with CSS opacity. Bake `--peak` instead.
-- A CSS `filter: blur()` is allowed only on a duplicate art image inside a
-  stage (`.ac-halo`), never on chrome, text, or a panel.
-- Hero whitewash assets use `data-light="soft"` so they scale smoothly.
-  Binary dither assets keep `image-rendering: pixelated` and integer scaling.
-- If no usable source exists, ship no image. A labeled synthetic fixture is
-  allowed in an example only.
+**Shared rules:**
+- Never overlay noise/dots on an unchanged photo; record every seed.
+- Bake ambient dimming with `--peak`, never CSS opacity.
+- CSS `filter: blur()` is permitted only on a duplicate art layer (`.ac-halo`)
+  inside `.ac-stage` or `.ac-ghost-echo`, never on chrome or readable text.
+- Whitewash hero art uses `data-light="soft"`; binary dither keeps
+  `image-rendering: pixelated` and integer scaling. Ambient dither maps to
+  `--ac-art-ink` on `--ac-bg`.
+- If no permitted source exists, ship no image (labeled synthetic fixtures are
+  for examples/tests only).
 
 ## 8. Ornaments
 
-`assets/ornaments.svg` holds `orn-sparkle`, `orn-sparkle-wide`, `orn-cross`,
-`orn-sigil`, `orn-filigree`, `orn-halo-broken`, `orn-chain`, and `orn-scratch` as symbols with
-1px strokes in `currentColor`. Use them with `<svg class="ac-orn"
-aria-hidden="true"><use href="assets/ornaments.svg#orn-sparkle"/></svg>`.
+`assets/ornaments.svg` provides eight `currentColor` symbols: `orn-sparkle` and
+`orn-sparkle-wide` are filled paths; `orn-cross`, `orn-sigil`, `orn-filigree`,
+`orn-halo-broken`, `orn-chain`, and `orn-scratch` are 1px non-scaling strokes.
+Embed with `<svg class="ac-orn" aria-hidden="true"><use href="assets/ornaments.svg#orn-sparkle"/></svg>`.
 
-- At most five per view. Vary size. Use at least two different symbols.
-- At least one is cropped by the stage edge.
-- Place them in the void or across the halo, asymmetrically. Never centered.
-- Ink: `--ac-white` for one or two, `data-ink="dim"` or `faint` for the rest.
-  `data-glow` adds a 3px halo to a sparkle only. Ornaments never take color.
-- Never under a control, over interface text, inside a focus path, or on a
-  dense work view. Forced-colors mode removes them.
-- Ornaments are still. No twinkle.
+- Max 5 per view, varied sizes, at least 2 distinct symbols, at least 1 cropped
+  by the stage edge.
+- Place asymmetrically in the void or across the halo, never centered.
+- Ink: `--ac-white` for 1–2, `data-ink="dim"` or `faint` for the rest;
+  `data-glow` on sparkles only; never colored.
+- Never under controls, over UI text, in focus paths, or in dense work views;
+  always still (no twinkle); hidden in forced-colors mode.
 
-## 9. Build the frame before the light
+## 9. Frame first, one job per frame
 
-Start with real content and an image-free layout. Set reading order, labels,
-control behavior, spacing, and type first. Then decide whether an image helps.
+Build real content, semantics, spacing, and states with zero images first; add
+art only if it earns its slot.
+- **Workspace:** collapsible rails sized to content, open main region, idle-only
+  ambient art.
+- **Website:** normal document flow and sections, no fake terminal wrapper;
+  optional `.ac-stage` hero on entry pages.
+- **Hero/cover:** `.ac-stage` with edge-placed art, ground-colored `.ac-fade`
+  behind copy, display title crossing the light, optional voice list/micro line,
+  and void ornaments; instrument chrome resumes below.
+- **Component:** ship only what the component needs; modals may keep one square
+  `--ac-rule` outline.
 
-Workspace: navigation rail, open work region, optional inspector. Size rails
-for content and collapse them before the work region is too narrow. Ambient
-art is idle-only and leaves during dense work.
-
-Website: normal navigation, document flow, sections, links, forms. No fake
-terminal around marketing copy. A hero stage is allowed on an entry page.
-
-Hero or cover: a `.ac-stage` with the art at one edge, a ground-colored fade
-behind the copy, the display title crossing the light, a voice list under it,
-a micro line at the foot, ornaments in the void. Below the stage the page
-returns to the instrument: ruled sections, tables, mono.
-
-Component: only the pieces the component needs. A button has no title bar.
-A modal may have one square outline because it left the page.
-
-Keep empty space where it gives the main work room. Do not use an empty hero
-to hide a lack of usable content.
-
-### One job per frame
-
-Borrowed from uncluttered design and kept inside the look. A frame is a hero,
-a section, or one screen. Each one lands one point or gets one action taken.
-
-- Decide the job and its primary element before markup. A hero is the title,
-  one plain line that says what this is, and one primary action. The art
-  carries the mood, so the words do not have to.
-- One filled primary action per frame. Every other action is a bracketed link.
-- Each fact once. A tracklist in the hero is not repeated as a table below it,
-  and the brand name is not repeated in the footer.
-- Labels, not sentences. No helper text under a field, no subtitle under a
-  screen title, no paragraph that explains the layout or the effects. If it
-  needs explaining, fix the thing.
-- Honesty stays, once per view. One `[local]` or `sample` marker where the
-  person acts, not a disclaimer beside every control.
-- The atmosphere kit is a budget, not a checklist. The micro line, voice list,
-  vertical word, ghost echo, and each ornament earn their place or go. Drop
-  whichever repeats the title.
-- An empty state is one line and its action.
-- Do not strip it bare. A stranger still needs to know what this is, what each
-  control does, and what state it is in.
-
-After the render, run a delete pass: count jobs, primary actions, brand marks,
-and repeats in each frame. Cut what neither does the job nor orients the viewer.
+Every frame (hero, section, or screen) does one job:
+- One filled `[data-primary]` action per frame; secondary actions are plain or
+  bracketed links/buttons.
+- State each fact once (do not repeat hero tracklists below or repeat the brand
+  name in the footer).
+- Labels over sentences: cut helper paragraphs, screen subtitles, and UI
+  explainers. Place one honesty marker (`[local]` / `sample`) where the user
+  acts, not beside every control.
+- Treat micro line, voice list, vertical word, ghost echo, and ornaments as a
+  budget — cut any element that repeats the title or adds noise.
+- Empty states get one line and one action. Run a delete pass after rendering.
 
 ## 10. ASCII and terminal rules
 
-Interface marks use printable ASCII: `> selected`, `[ok]`, `[!]`, `[ ]`,
-`[x]`, `/search`, `[open]`, `+ added`, `- removed`, `... working`. Keep the
-user's Unicode names, code, and content. If the host cannot display a glyph,
-use a labeled fallback and keep the original value. Do not print raw control
-codes from untrusted input.
+Use printable ASCII for interface marks: `> selected`, `[ok]`, `[!]`, `[ ]`,
+`[x]`, `/search`, `[open]`, `+ added`, `- removed`, `... working`. Preserve
+user Unicode values with a labeled display fallback if needed; never emit raw
+untrusted control codes.
 
-Source-derived ASCII art starts with ` .,:;ox%#@`. For width W, height H,
-columns C, and cell ratio a: `rows = round(C * H / W * a)`, start with a = 0.5.
-No Braille, emoji, box drawing, patched fonts, or truecolor required. CLI
-output must be plain when piped. A full TUI handles input, resize, clean exit,
-and terminal restore. Drop art first at narrow widths.
+ASCII art ramp starts at ` .,:;ox%#@` with `rows = round(C * H / W * a)`
+(`a = 0.5` start). No Braille, emoji, box drawing, patched fonts, or truecolor
+required. Keep piped CLI output plain; real TUIs handle input, resize, clean
+exit, and terminal restore, dropping art first when narrow.
 
 ## 11. Component and behavior contract
 
-Read `references/components.md`. Minimum:
+Read `references/components.md`. Minimum contract:
+- Real semantic `<button>` / `<a>` with visible labels; brackets alone do not
+  make a button.
+- Current nav state, working keyboard tabs (or plain links), and full
+  monochrome states (selected, focus, disabled, loading, empty, success, error).
+- Controls do what they claim; mark local-only or sample scope once per view
+  and never fake backend saves or replies.
+- Inline `[!]` field errors retain entered data.
+- Decorative art/ornaments take `alt=""` or `aria-hidden="true"` and
+  `pointer-events: none`.
+- Test 1440, 768, 390, and 320 CSS px, long labels, 200% text, reduced motion,
+  and forced colors; never hide faults with `overflow-x: hidden`.
 
-- Actions are real buttons or links with visible labels. Brackets alone do
-  not make a button.
-- Navigation shows the current item. Tabs have panels and keyboard behavior
-  or are plain navigation.
-- Selection, focus, disabled, loading, empty, success, and error stay in the
-  same visual system. No color to repair unclear state.
-- Search, toggles, menus, and submit actions do what they say. Label local-only
-  behavior and sample data once per view, where the person acts. Never imply a backend, save, upload, or AI reply
-  that did not occur.
-- Errors sit beside the field with `[!]` and useful text. Keep entered data.
-- Web: semantic HTML, logical order, visible focus, keyboard access. Decorative
-  art and ornaments use empty alt or `aria-hidden` and take no pointer input.
-- Responsive: test 1440, 768, 390, and 320 CSS px, longer labels, 200 percent
-  text. One column where needed. No `overflow-x: hidden` to hide faults.
-  Respect reduced motion and forced colors.
+## 12. Build loop
 
-## 12. Required build loop
-
-Record a short working brief in task notes, not as a preamble to the user:
+Record a short brief in task notes (not as user preamble):
 
 ```text
 Purpose and medium:
@@ -384,71 +318,48 @@ States and responsive behavior:
 Must not add: cages, bloom on chrome, grain on text, sparkle spam, a mascot
 ```
 
-Then:
-
-1. Inspect the references. Read `references/look.md`. Open `references/look/`
-   and `references/target-ui.png` when present. A new authorized user
-   reference overrides them. Never claim image inspection that did not happen.
-2. Build the image-free skeleton with the tokens and real content.
-3. Build the required states and the smallest layout.
-4. Convert the source with `whitewash.py` or `ascii_dither.py`. Check the
-   signature numbers. Place the art, the fade, the ornaments.
-5. Render at normal size. Compare mass, brightness, edge loss, mark scale,
-   title tracking, ornament count, and boundaries against the look.
-6. Inspect one active state and one narrow state. Remove the image and the
-   ornaments and check that the frame alone still reads as this system.
-7. Run the available checks. State what ran and what did not.
-
-If rendering is unavailable, deliver the implementation and mark visual review
-as not run. Do not invent screenshots, test results, or a score. The repository's
-[historical evidence](https://github.com/Master0fFate/just-my-skills/tree/main/docs/angelcore-design/evidence)
-records an earlier run, not the current change.
+1. Inspect `references/look.md` (and `references/look/` or `target-ui.png` when
+   present; a user-supplied reference overrides them; never claim unseen files).
+2. Build the image-free skeleton, real content, states, and narrow layout first.
+3. Process art with `whitewash.py` or `ascii_dither.py`, verify signature
+   numbers, and place stage layers/ornaments.
+4. Render at normal size; check active state, narrow state, and no-art state
+   (the bare frame must still read as this system).
+5. Run available checks and report what ran vs. skipped. Never invent visual
+   review, test results, or reuse [historical evidence](https://github.com/Master0fFate/just-my-skills/tree/main/docs/angelcore-design/evidence).
 
 ## 13. Release gate
 
-Do not ship while an applicable hard failure remains:
-
-- Rounded chrome, any hue on chrome, gradients, glow, blur, or shadow on
-  controls or panels.
-- Any vivid color anywhere. A residue above 25 percent saturation, more than
-  one residue hue, a residue over 5 percent of the art, or any color on text,
-  controls, ornaments, focus, state, rules, or surfaces.
-- Angel iconography added to functional UI, or more than one motif in a piece.
-- Flat, evenly lit art with no carving: both sides of the subject the same
-  gray.
-- Four-sided mid-gray or light cages on fields, buttons, chips, cards, or
-  fieldsets. Native bevels left on.
-- Generic card layout, giant mono headlines, or a fake terminal for a website.
-- Readable content made faint, grained, blurred, or tracked for atmosphere.
-- A normal photo under a noise or dot overlay instead of a whitewashed or
-  quantized tone map. An unrecorded seed.
-- A hero asset far from the signature: gray midtones everywhere, no clipped
-  white, no edge loss.
-- More than five ornaments, none cropped, symmetric placement, ornaments on
-  controls or text, or an animated twinkle.
-- Serif used for interface text, or a second ghost echo, or a tinted widget
-  inside a neutral view.
-- Art reused as a required mascot or copied from a reference subject.
-- Explanatory prose in the interface, a disclaimer repeated beside each
-  control, a fact said twice in one frame, or two filled primary actions in
-  one frame.
-- Missing focus, clipped labels, broken controls, or a nonfunctional small
-  layout.
-- A claimed binary asset with intermediate values. A missing helper file.
-  Claimed tests that did not run.
-
-Use `references/quality-check.md` for the full rubric. Its score is a review
-aid, not a measurement.
+Block delivery on any applicable hard failure (full rubric in
+`references/quality-check.md`):
+- Rounded chrome, hue/gradient/glow/blur/shadow on controls or panels, or
+  4-sided mid-gray cages / native desktop bevels.
+- Vivid color anywhere; residue > 25% saturation, > 1 hue, > 5% share, or any
+  color outside raster art.
+- Angel iconography in functional UI, > 1 motif per piece, or mascot reuse.
+- Flat uncarved hero art, noise/dot overlay over an unchanged photo, unrecorded
+  seed, or hero lacking clipped white / edge loss / low midtones.
+- > 5 ornaments, none cropped, symmetric layout, animated twinkle, or ornaments
+  touching controls/text.
+- Serif UI text, > 1 ghost echo, widget-scoped tint, giant mono headlines,
+  generic card grid, or fake terminal around website copy.
+- Explanatory UI prose, repeated disclaimers, duplicated facts, or > 1 filled
+  primary action per frame.
+- Faint/blurred/tracked readable text, missing focus, clipped labels, broken
+  controls, failed narrow layout, non-binary claimed 1-bit output, missing
+  helpers, or unrun claimed tests.
 
 ## 14. Handoff
 
-Deliver editable sources, source notes with permissions, the conversion
-reports with seeds, used token values, a short change record, and actual test
-limits. The reference images are calibration only, never product assets.
+Deliver editable sources, source/permission notes, conversion reports with
+seeds, used tokens, a concise change record, and exact check limits. Reference
+images are calibration only, never product assets.
 
-Read as needed: `references/look.md`, `references/visual-system.md`,
+References: `references/look.md`, `references/visual-system.md`,
 `references/no-cages.md`, `references/components.md`,
 `references/image-treatment.md`, `references/quality-check.md`,
-`references/prompt-recipes.md`, `references/tokens.json`.
-Use `assets/angelcore.css`, `assets/angelcore-art.css`, `assets/ornaments.svg`,
-`tools/whitewash.py`, and `tools/ascii_dither.py` where they fit.
+`references/prompt-recipes.md`, `references/tokens.json`,
+`references/sources.md`, `references/reference-audit.md`.
+Assets and tools: `assets/angelcore.css`, `assets/angelcore-art.css`,
+`assets/ornaments.svg`, `assets/grain.png`, `tools/whitewash.py`,
+`tools/ascii_dither.py`, `tools/audit.py`.

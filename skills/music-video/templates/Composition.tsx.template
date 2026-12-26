@@ -41,7 +41,10 @@ const CueText = ({ cue, world }: { cue: LyricCue; world: WorldState }) => {
 
     fontReady
       .then(() => {
-        if (cancelled || !textRef.current) return;
+        if (cancelled || !textRef.current) {
+          release();
+          return;
+        }
         const element = textRef.current;
         let low = 1;
         let high = maximumSize;

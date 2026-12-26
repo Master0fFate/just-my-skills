@@ -11,7 +11,7 @@ motive from any response.
 | Entry point | For an unfamiliar task, what helps you start? | Goal, model, example, details; familiar versus unfamiliar work |
 | Decisions | When does more analysis stop helping you choose? | Reversible versus irreversible choices, uncertainty, decision threshold |
 | Recommendations | When do you want one answer rather than alternatives? | Execution versus exploration, ranked options, supporting reasons |
-| Explanation | Show an answer with the right amount of detail. What makes it work? | Answer order, density, jargon, examples, optional depth |
+| Explanation | What made a recent answer hit the right level of detail for you? | Answer order, density, jargon, examples, optional depth |
 | Ambiguity | When should I infer and proceed, and when should I ask? | Low-risk assumptions versus consequential choices |
 | Friction | What made you stop reading a recent answer? | Repetition, caveats, jargon, questions, weak recommendations, missing context |
 | Criticism | What makes criticism useful? How should I respond when I am wrong? | Problem, impact, correction, tone; fact versus preference |
@@ -28,5 +28,4 @@ motive from any response.
 - Falsification: “What would be a wrong conclusion from these answers?”
 - Overuse: “What do assistants overdo after learning that preference?”
 
-Do not probe clear evidence just because a probe exists. Before drafting, show
-only the strongest provisional patterns and ask which need correction.
+Do not probe clear evidence just because a probe exists.

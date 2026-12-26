@@ -12,7 +12,9 @@ disable-model-invocation: true
 # Code Sexyness
 
 Make the code clear and correct. Shorten the path to useful evidence, not the
-list of required checks. This playbook includes the rapid iteration workflow.
+list of required checks. This playbook includes the `ACCELERATE` rapid
+build-test-iterate workflow: complete, narrow increments verified by real checks
+without expanding authority.
 
 ## Choose the next increment
 
@@ -93,8 +95,10 @@ scope. A review-only request identifies candidates without removing them.
   for common generated-code problems. For TypeScript, see
   [no-unnecessary-condition](https://typescript-eslint.io/rules/no-unnecessary-condition/)
   and [switch-exhaustiveness-check](https://typescript-eslint.io/rules/switch-exhaustiveness-check/).
-  Run configured checks for the changed scope. Don't install tooling or change
-  lint policy without authorization.
+  If offline or external rule docs are unreachable, rely on the repository's
+  configured linter rules and type checker. Run configured checks for the
+  changed scope. Don't install tooling or change lint policy without
+  authorization.
 
 ## Verify and repeat
 

@@ -67,6 +67,7 @@ export const cutBefore = (t: number) => {
 
 export const curve = (name: CurveName, t: number) => {
   const data = curveData[name];
+  if (!data || data.length === 0) return 0;
   const x = t * song.fps;
   const i = Math.floor(x);
   if (i < 0) return data[0];
@@ -77,7 +78,8 @@ export const curve = (name: CurveName, t: number) => {
 const syllables = (word: string) => Math.max(1, (word.toLowerCase().match(/[aeiouy]+/g) ?? []).length);
 
 const spreadWords = (text: string, start: number, end: number): Word[] => {
-  const tokens = text.split(" ");
+  const tokens = text.trim().split(/\s+/).filter(Boolean);
+  if (tokens.length === 0) return [];
   const weights = tokens.map((token, i) => syllables(token) + (i === tokens.length - 1 ? 1.5 : 0));
   const total = weights.reduce((sum, weight) => sum + weight, 0);
   let cursor = start;

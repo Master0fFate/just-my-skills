@@ -2,7 +2,7 @@
 
 > **Outcome:** A specific observable result.  
 > **Type:** Type of project; adapt the architecture.  
-> **State:** Planning. Proposed structure, not verified implementation.  
+> **Status:** pending — proposed structure, not verified implementation.  
 > **Version:** 0.1  
 > **Updated:** YYYY-MM-DD
 
@@ -20,7 +20,7 @@
 
 ## 0. Using this plan
 
-**State policy:** `[ ]` not verified; `[x]` verified with evidence. `Proposed` is not `Existing`. Update the decision log when structure changes.
+**Status policy:** Use `pending`, `in_progress`, `blocked`, `deferred`, and `done`. `[ ]` is unverified; `[x]` is verified with evidence. `Proposed` is not `Existing`. Update the decision log when structure changes.
 
 ### Project at a glance
 
@@ -43,7 +43,7 @@ PROJECT NAME                              [PROPOSED]
 
 ### 1.2 Who or what benefits
 
-Describe relevant users, stakeholders or intended use.
+Describe relevant users, stakeholders, or intended use.
 
 ### 1.3 Scope boundaries
 
@@ -92,10 +92,10 @@ Input or request
 
 ## 3. Artifacts and folders
 
-**Tree status:** PROPOSED. Do not claim these paths already exist.
+Do not claim proposed paths already exist. Change the tree to match the actual domain and existing layout; for physical projects, use artifact and physical-part trees as needed.
 
 ```text
-project/
+project/                                  [PROPOSED]
 ├── 00-control/
 │   ├── MASTER_PLAN.md
 │   ├── decisions.md
@@ -110,8 +110,6 @@ project/
     └── final/
 ```
 
-Change the tree to match the actual domain and existing layout. For physical projects, use artifact and physical-part trees as needed.
-
 | Path / artifact | Purpose | Existing or proposed | Responsible role | Accepted when |
 |---|---|---|---|---|
 | `00-control/MASTER_PLAN.md` | Project source of truth | Proposed | Project lead | Versioned and reviewed |
@@ -119,7 +117,7 @@ Change the tree to match the actual domain and existing layout. For physical pro
 ## 4. Work breakdown structure
 
 ```text
-PROJECT WORK
+PROJECT WORK                              [PROPOSED]
 ├── WP-01 Confirm direction
 │   ├── WP-01.01 Requirements and constraints
 │   └── WP-01.02 Proof of feasibility
@@ -132,6 +130,7 @@ PROJECT WORK
 
 ### WP-01 — Confirm direction
 
+**Owner:** Unassigned.  
 **Output:** Approved constraints and success criteria.  
 **Depends on:** Inputs from user/stakeholders.  
 **Done when:** An acceptance record exists.
@@ -142,6 +141,7 @@ PROJECT WORK
 
 ### WP-02 — Produce the core deliverables
 
+**Owner:** Unassigned.  
 **Output:** One complete representative result.  
 **Depends on:** WP-01 proof.  
 **Done when:** The main workflow succeeds in a realistic test.
@@ -154,17 +154,23 @@ PROJECT WORK
 
 ### WP-03 — Integrate and verify
 
+**Owner:** Unassigned.  
+**Output:** Integrated deliverables with acceptance evidence.  
+**Depends on:** WP-02 core deliverables.  
+**Done when:** Required acceptance checks pass and exceptions are owned.
+
 - [ ] Verify handoffs between major parts.
 - [ ] Record acceptance evidence for required criteria.
 
-**Done when:** Required acceptance checks pass and exceptions are owned.
-
 ### WP-04 — Deliver and sustain
+
+**Owner:** Unassigned.  
+**Output:** Handed-over final deliverables and maintenance notes.  
+**Depends on:** WP-03 acceptance evidence.  
+**Done when:** Handover is accepted and ownership is clear.
 
 - [ ] Package and hand over the final deliverables.
 - [ ] Confirm the recipient can use or maintain the result.
-
-**Done when:** Handover is accepted and ownership is clear.
 
 ## 5. Dependencies and owners
 
@@ -181,6 +187,7 @@ Validate premise → Core result → Integration → Acceptance → Handover
 
 ### Phase 0 — Establish the true starting state
 
+**Status:** pending  
 **Goal:** Separate known facts from proposed work.  
 **Depends on:** Access to available inputs.
 
@@ -188,10 +195,11 @@ Validate premise → Core result → Integration → Acceptance → Handover
 - [ ] Record key unknowns and choose the smallest feasibility test.
 
 **Deliverable:** Baseline and feasibility plan.  
-**Exit gate:** Existing vs proposed is clear; critical test has a defined result.
+**Exit gate:** Existing vs. proposed is clear; critical test has a defined result.
 
 ### Phase 1 — Complete the first real proof
 
+**Status:** pending  
 **Goal:** Demonstrate the essential result with minimal scope.  
 **Depends on:** Phase 0 gate.
 
@@ -204,6 +212,7 @@ Validate premise → Core result → Integration → Acceptance → Handover
 
 ### Phase 2 — Complete, verify and hand over
 
+**Status:** pending  
 **Goal:** Make the entire intended result reliable and usable.  
 **Depends on:** Phase 1 findings.
 
@@ -229,7 +238,7 @@ Validate premise → Core result → Integration → Acceptance → Handover
 
 ## 8. Decisions and evidence
 
-| ID | Decision or open issue | State | Evidence / reason | Date |
+| ID | Decision or open issue | Status | Evidence / reason | Date |
 |---|---|---|---|---|
 | D-01 | Choose the primary approach | Open | First pilot result | Not set |
 

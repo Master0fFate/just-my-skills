@@ -1,6 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
-import { color } from "../config";
 import { useScene } from "../lib/clock";
 import { mix } from "../lib/motion";
 
@@ -23,20 +22,21 @@ export const Plate = ({
   zoom = [1.06, 1.16],
   pan = [0, 0],
   exposure = 1,
-  saturation = 0.35,
-  contrast = 1.12,
-  tint = color.accent,
-  tintAmount = 0.18,
+  saturation = 1,
+  contrast = 1,
+  tint = "transparent",
+  tintAmount = 0,
   origin = "50% 50%",
   style,
   children,
 }: PlateProps) => {
   const { progress } = useScene();
   const scale = mix(zoom[0], zoom[1], progress);
+  const file = /\.[a-z0-9]{2,5}$/i.test(name) ? name : `${name}.png`;
   return (
     <AbsoluteFill style={{ overflow: "hidden", ...style }}>
       <Img
-        src={staticFile(`plates/${name}.png`)}
+        src={staticFile(`plates/${file}`)}
         style={{
           width: "100%",
           height: "100%",
@@ -46,7 +46,7 @@ export const Plate = ({
           filter: `saturate(${saturation}) contrast(${contrast}) brightness(${exposure})`,
         }}
       />
-      <AbsoluteFill style={{ background: tint, mixBlendMode: "soft-light", opacity: tintAmount }} />
+      {tintAmount > 0 && <AbsoluteFill style={{ background: tint, mixBlendMode: "soft-light", opacity: tintAmount }} />}
       {children}
     </AbsoluteFill>
   );

@@ -15,10 +15,10 @@ from typing import Sequence
 FILES = ["index.html", "styles.css", "app.js", "notes.md", "tokens.json", ".gitignore"]
 PREVIEWS = [
     ["<main class=\"ac\">", "  <h1>Field notes</h1>", "  <button>[open]</button>", "</main>"],
-    [".ac {", "  --ac-bg: #090909;", "  --ac-text: #b8b8b8;", "  border-radius: 0;", "}"],
+    [".ac {", "  --ac-bg: #050505;", "  --ac-text: #b8b8b8;", "  border-radius: 0;", "}"],
     ['const state = { view: "notes" };', "", "// Local sample source only."],
     ["# Working notes", "", "Keep the frame quiet.", "Keep the task clear."],
-    ['{ "background": "#090909",', '  "radius": 0 }'],
+    ['{ "background": "#050505",', '  "radius": 0 }'],
     ["node_modules/", ".cache/", "dist/"],
 ]
 VIEWS = ("files", "review", "empty", "error")
@@ -72,7 +72,7 @@ def render(width: int = 80, height: int = 24, view: str = "files", selected: int
             if height >= 22:
                 lines.extend(["", "-" * width] + preview)
     elif view == "review":
-        lines.extend(["REVIEW / sample diff", "", "  file: styles.css", "- border-radius: 12px;", "+ border-radius: 0;", "+ --ac-bg: #090909;", "", "[ok] Example only. No file was changed."])
+        lines.extend(["REVIEW / sample diff", "", "  file: styles.css", "- border-radius: 12px;", "+ border-radius: 0;", "+ --ac-bg: #050505;", "", "[ok] Example only. No file was changed."])
     elif view == "empty":
         lines.extend(["FILES", "", "No matching sample files.", "Use Tab to change the view." if interactive else "Use --view files to show the sample list."])
     else:

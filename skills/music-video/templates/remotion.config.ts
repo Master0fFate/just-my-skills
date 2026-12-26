@@ -7,4 +7,4 @@ Config.setCrf(16);
 Config.setPixelFormat("yuv420p");
 Config.setAudioBitrate("320k");
 Config.setEntryPoint("src/index.ts");
-Config.setOverwriteOutput(false);
+Config.setOverwriteOutput(true);

@@ -1,6 +1,6 @@
 # Visual system
 
-## The five relationships that must survive
+## The six relationships that must survive
 
 **Geometry:** closed corners are square; surfaces have no decorative depth.
 **Hierarchy:** clear labels are brighter than ambient art, which is brighter than

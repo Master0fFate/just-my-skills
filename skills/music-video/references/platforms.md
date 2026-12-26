@@ -16,9 +16,9 @@ Retain a full-duration master, including the source audio tail. Make only reques
 
 ## Reframe, do not blindly crop
 
-Check the destination's actual overlay areas and preview crops. `SAFE` in the starter is a project margin, not a guarantee about every feed. Recompose focal subjects and necessary text for each aspect; background overflow can be deliberate. Requested credits must survive their intended view, but no credits, artist/title labels, watermark, or final title card are required by default.
+Check the destination's actual overlay areas and preview crops. `SAFE` in the starter is a project margin, not a guarantee about every feed. Recompose focal subjects and necessary text for each aspect; background overflow can be deliberate. Requested credits must survive their intended view.
 
-If muted previews matter, make a strong intentional thumbnail or cover frame. The film itself may still begin with a deliberate dark or quiet image. Do not fill it with labels to satisfy a presumed feed convention.
+If muted previews matter, make a strong intentional thumbnail or cover frame. The film itself may still begin with a deliberate dark or quiet image.
 
 ## Encode only when needed
 

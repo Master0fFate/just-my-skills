@@ -11,7 +11,14 @@ from typing import Sequence
 import numpy as np
 from PIL import Image, ImageFilter, UnidentifiedImageError
 
-from ascii_dither import binary_pixels, load_source, output_size, parse_crop, same_file
+try:
+    from ascii_dither import binary_pixels, load_source, output_size, parse_crop, same_file
+except ImportError:
+    import sys
+    _tools_dir = str(Path(__file__).resolve().parent)
+    if _tools_dir not in sys.path:
+        sys.path.insert(0, _tools_dir)
+    from ascii_dither import binary_pixels, load_source, output_size, parse_crop, same_file
 
 TINTS = {
     "neutral": ((0, 0, 0), (255, 255, 255)),
@@ -50,6 +57,8 @@ def screen(base: np.ndarray, light: np.ndarray) -> np.ndarray:
 
 
 def halation(value: np.ndarray, knee: float, radius: float, strength: float) -> np.ndarray:
+    if not math.isfinite(knee) or not 0 <= knee < 1:
+        raise ValueError("Halo knee must be in [0, 1).")
     if radius <= 0 or strength <= 0:
         return value
     glow = blur(np.clip((value - knee) / (1 - knee), 0, 1), radius) * strength
@@ -103,15 +112,19 @@ def dust(value: np.ndarray, rng: np.random.Generator, count: int, strength: floa
 
 def sparkles(value: np.ndarray, rng: np.random.Generator, count: int, size: float) -> np.ndarray:
     rows, cols = value.shape
+    if count <= 0 or size <= 0 or rows == 0 or cols == 0:
+        return value
     light = np.zeros_like(value)
     for _ in range(count):
         length = size * rng.uniform(0.5, 1.5)
         tall = length * 1.3
         width = max(1.0, length * 0.07)
-        cy = rng.uniform(tall, rows - tall)
-        cx = rng.uniform(length, cols - length)
-        y0, y1 = int(cy - tall) - 1, int(cy + tall) + 2
-        x0, x1 = int(cx - length) - 1, int(cx + length) + 2
+        cy = rng.uniform(tall, rows - tall) if rows > 2 * tall else rng.uniform(0, rows)
+        cx = rng.uniform(length, cols - length) if cols > 2 * length else rng.uniform(0, cols)
+        y0, y1 = max(0, int(cy - tall) - 1), min(rows, int(cy + tall) + 2)
+        x0, x1 = max(0, int(cx - length) - 1), min(cols, int(cx + length) + 2)
+        if y0 >= y1 or x0 >= x1:
+            continue
         dy = np.arange(y0, y1)[:, None] - cy
         dx = np.arange(x0, x1)[None, :] - cx
         arm_v = np.clip(1 - np.abs(dy) / tall, 0, 1) ** 3 * np.clip(1 - np.abs(dx) / width, 0, 1)
@@ -236,7 +249,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--grain", type=float, default=0.07, help="Noise sigma in [0, 1] tone units.")
     parser.add_argument("--scan-period", type=int, default=0, help="Darken every Nth row; 0 disables.")
     parser.add_argument("--scan-depth", type=float, default=0.2)
-    parser.add_argument("--peak", type=float, default=1.0, help="Scale the final light; use about 0.35 for ambient art.")
+    parser.add_argument("--peak", type=float, default=1.0, help="Scale the final light; use about 0.3 for ambient art.")
     parser.add_argument("--dither", choices=DITHERS, default="band")
     parser.add_argument("--matrix", type=int, choices=(2, 4, 8), default=8)
     parser.add_argument("--tint", choices=tuple(TINTS), default="neutral")
@@ -252,7 +265,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             if args.source is not None:
                 raise ValueError("A grain tile takes no source.")
             image = grain_tile(args.tile, rng, args.tile_alpha)
-            record = {"output": str(args.output), "mode": "grain-tile", "size": args.tile,
+            record = {"output": args.output.as_posix(), "mode": "grain-tile", "size": args.tile,
                       "alpha": args.tile_alpha, "seed": args.seed}
         else:
             if args.source is None:
@@ -261,6 +274,18 @@ def main(argv: Sequence[str] | None = None) -> int:
                 raise ValueError("Source and output must be different files.")
             if not 0 < args.peak <= 1:
                 raise ValueError("Peak must be in (0, 1].")
+            if not math.isfinite(args.halo_knee) or not 0 <= args.halo_knee < 1:
+                raise ValueError("Halo knee must be in [0, 1).")
+            if args.dust < 0 or args.scratches < 0 or args.sparkles < 0:
+                raise ValueError("Counts (--dust, --scratches, --sparkles) must be non-negative.")
+            if not math.isfinite(args.sparkle_size) or args.sparkle_size < 0:
+                raise ValueError("Sparkle size must be non-negative.")
+            if not math.isfinite(args.grain) or args.grain < 0:
+                raise ValueError("Grain must be non-negative.")
+            if (args.halo < 0 or args.halo_radius < 0 or args.fade_strength < 0
+                    or args.scratch_strength < 0 or args.key_strength < 0
+                    or args.scan_period < 0 or args.scan_depth < 0):
+                raise ValueError("Effect strengths, radii, and periods must be non-negative.")
             if args.residue is not None and not (0 <= args.residue < 360 and 0 < args.residue_width <= 90
                                                  and 0 < args.residue_strength <= RESIDUE_MAX):
                 raise ValueError(f"Residue hue must be in [0, 360), width in (0, 90], strength in (0, {RESIDUE_MAX}].")
@@ -277,8 +302,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 mask, hue = residue_mask(color, args.residue, args.residue_width)
                 image = residue(image, mask, hue, args.residue_strength)
             digest = hashlib.sha256(args.source.read_bytes()).hexdigest()
-            record = {"source": str(args.source), "source_sha256": digest, "crop": list(args.crop) if args.crop else None,
-                      "output": str(args.output), "mode": "whitewash", "grid": list(size), "seed": args.seed,
+            record = {"source": args.source.as_posix(), "source_sha256": digest, "crop": list(args.crop) if args.crop else None,
+                      "output": args.output.as_posix(), "mode": "whitewash", "grid": list(size), "seed": args.seed,
                       "key": {"side": args.key, "strength": args.key_strength},
                       "residue": ({"hue": args.residue, "width": args.residue_width, "strength": args.residue_strength}
                                   if args.residue is not None else None),

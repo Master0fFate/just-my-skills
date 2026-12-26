@@ -1,10 +1,10 @@
 # Human editing and meaning preservation
 
-Use for humanizing prose, documentation, PR descriptions, articles, or substantial product copy. Edit the passage as connected writing rather than replacing a list of forbidden words.
+Use for humanizing prose, documentation, PR descriptions, articles, or substantial product copy. Edit as connected writing rather than word-swapping from a ban list.
 
-Preserve facts, names, numbers, dates, quotations, citations, rankings, uncertainty, and material claims. Never invent anecdotes, credentials, reactions, or attribution to make prose feel human. If a claim needs unavailable evidence, retain its uncertainty or identify the gap. Do not quietly delete a substantive claim under the label of filler.
+Preserve facts, names, numbers, dates, quotations, citations, rankings, uncertainty, and material claims. Never invent anecdotes, credentials, reactions, or attribution; if evidence is missing, retain the uncertainty or flag the gap instead of cutting a real claim as filler.
 
-Match a supplied writing sample's formality, rhythm, vocabulary, punctuation, and deliberate quirks. Keep real specificity, mixed feelings, humor, useful asides, and sentence-length variation. Technical and reference text stays appropriately neutral. Ordinary formal language is not evidence of AI authorship.
+Match a supplied sample's formality, rhythm, vocabulary, punctuation, and deliberate quirks. Keep specificity, mixed feelings, humor, useful asides, and varied sentence lengths. Technical and reference text stays neutral; ordinary formal writing is not AI slop.
 
 ## Patterns to inspect
 
@@ -18,7 +18,7 @@ Match a supplied writing sample's formality, rhythm, vocabulary, punctuation, an
 - Fake-candid hooks, unsupported defenses against unnamed objections, and implausible alternatives introduced only to reject them.
 - Documentation about the previous draft when the document should describe current behavior. Keep history in release notes and migration guides when it serves their purpose.
 
-These are contextual signals, not automatic bans. Preserve quoted text, proper names, real alternatives, useful scope limits, legal notices, deliberate repetition, and punctuation that belongs to the writer. Do not infer AI authorship from a phrase, correct grammar, or a dash.
+Treat these as contextual signals, not automatic bans. Keep quoted text, proper names, real alternatives, scope limits, legal notices, deliberate repetition, and the writer's own punctuation; a single phrase, clean grammar, or an em dash does not prove AI authorship.
 
 ## Pass and delivery
 

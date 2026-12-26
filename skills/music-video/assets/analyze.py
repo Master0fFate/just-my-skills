@@ -39,6 +39,8 @@ def smooth(values, attack, release):
 
 
 def per_frame(feature, sr, hop, n_frames):
+    if n_frames <= 0 or len(feature) == 0:
+        return np.zeros(max(0, n_frames))
     times = librosa.frames_to_time(np.arange(len(feature)), sr=sr, hop_length=hop)
     return np.interp(np.arange(n_frames) / FPS, times, feature)
 
@@ -59,7 +61,7 @@ def lyrics():
     with CSV.open(newline="", encoding="utf-8-sig") as f:
         for index, row in enumerate(csv.DictReader(f), start=1):
             start, end = parse_time(field(row, "start", "start_sec")), parse_time(field(row, "end", "end_sec"))
-            if start is None:
+            if start is None or end is None or end <= start:
                 continue
             row_id = field(row, "id", "row")
             rows.append({"id": int(row_id) if row_id else index, "section": field(row, "section"), "text": field(row, "text", "lyric"), "start": start, "end": end})
@@ -67,7 +69,7 @@ def lyrics():
     for a, b in zip(rows, rows[1:]):
         if a["end"] > b["start"]:
             a["end"] = b["start"]
-    return rows
+    return [r for r in rows if r["end"] > r["start"]]
 
 
 def main():
@@ -91,10 +93,14 @@ def main():
     kick_frames = librosa.onset.onset_detect(onset_envelope=low_onset, sr=sr, hop_length=hop, backtrack=False, delta=0.25, wait=8)
     kicks = librosa.frames_to_time(kick_frames, sr=sr, hop_length=hop)
 
-    low_at_beats = np.interp(beats, librosa.frames_to_time(np.arange(len(low)), sr=sr, hop_length=hop), low)
-    phase_scores = [low_at_beats[p::4].mean() for p in range(4)]
-    downbeat_phase = int(np.argmax(phase_scores))
-    downbeats = beats[downbeat_phase::4]
+    if len(beats) >= 4:
+        low_at_beats = np.interp(beats, librosa.frames_to_time(np.arange(len(low)), sr=sr, hop_length=hop), low)
+        phase_scores = [float(low_at_beats[p::4].mean()) for p in range(4)]
+        downbeat_phase = int(np.argmax(phase_scores))
+        downbeats = beats[downbeat_phase::4]
+    else:
+        downbeat_phase = 0
+        downbeats = beats[:1] if len(beats) > 0 else np.array([], dtype=float)
 
     frame_low = normalize(per_frame(low, sr, hop, n_frames))
     frame_mid = normalize(per_frame(mid, sr, hop, n_frames))
@@ -103,7 +109,9 @@ def main():
     frame_onset = normalize(per_frame(onset_env, sr, hop, n_frames), 99.5)
 
     energy = smooth(frame_rms, 0.08, 0.02)
-    energy = energy / energy.max()
+    max_energy = float(energy.max()) if len(energy) > 0 else 0.0
+    if max_energy > 0:
+        energy = energy / max_energy
 
     data = {
         "fps": FPS,
@@ -125,14 +133,16 @@ def main():
     }
 
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "song.json").write_text(json.dumps(data, indent=1))
-    (OUT / "curves.json").write_text(json.dumps({k: [round(float(v), 3) for v in arr] for k, arr in curves.items()}))
+    (OUT / "song.json").write_text(json.dumps(data, indent=1), encoding="utf-8")
+    (OUT / "curves.json").write_text(json.dumps({k: [round(float(v), 3) for v in arr] for k, arr in curves.items()}), encoding="utf-8")
 
     print(f"duration {duration:.2f}s frames {n_frames} bpm {data['bpm']:.2f} beats {len(beats)} kicks {len(kicks)} downbeat phase {downbeat_phase}")
     step = 2.0
     for t in np.arange(0, duration, step):
         i = int(t * FPS)
         j = min(int((t + step) * FPS), n_frames)
+        if j <= i:
+            continue
         print(f"{int(t // 60)}:{t % 60:05.2f} e={energy[i:j].mean():.2f} low={frame_low[i:j].mean():.2f} hi={frame_high[i:j].mean():.2f} " + "#" * int(energy[i:j].mean() * 40))
 
 

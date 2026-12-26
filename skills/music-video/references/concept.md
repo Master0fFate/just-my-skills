@@ -40,7 +40,7 @@ Give one motif a state change with consequences. A seam can begin closed, leak l
 
 Plan an ending that makes the video's form feel intentional: completion, refusal, disappearance, a changed return, or an unresolved image held deliberately. No title card is required. Credits or other requested graphics are opt-in and belong where they serve the brief.
 
-Do not fill corners with counters, stickers, track labels, timecodes, or replacement generic slogans. A diegetic object must have a specific dramatic job in this world; “it makes the frame look designed” is not one.
+Any diegetic graphic must have a specific dramatic job in this world; “it makes the frame look designed” is not one.
 
 ## Compose the song's visual form
 
@@ -53,7 +53,7 @@ Give phrases and sections different jobs. Decide where the audience learns a spa
 
 Cuts should answer a perceptual reason: reveal, interruption, gaze, shape match, contrast, or musical arrival. Select a few exact sync points and let other phrases breathe. A held shot across several beats can make the next cut land harder. No moving camera, pulse, or new scene is owed to every beat or line.
 
-For lyric-led work, write the phrase-to-environment event map from [lyrics drive the world](lyric-worlds.md). A lyric can control a force, material, light path, spatial reveal, or camera relationship without becoming a literal illustration. Type and environment share the same authored trigger and state; an unrelated looping backdrop is not integration. An explicitly fast disco/cosmic brief needs clearly visible spatial action, not a quiet treatment chosen out of habit.
+For lyric-led work, write the phrase-to-environment event map from [lyrics drive the world](lyric-worlds.md). A lyric can control a force, material, light path, spatial reveal, or camera relationship without becoming a literal illustration. Type and environment share the same authored trigger and state; an unrelated looping backdrop is not integration.
 
 ## Prove the direction before scaling
 

@@ -10,11 +10,11 @@ disable-model-invocation: true
 
 # Website Readiness Sexyness
 
-Use for shipping a public website or a scoped readiness check. Follow the
-[parent working contract](../../SKILL.md): reviews and audits are read-only unless
-fixes are requested. This is not a broad repository-readiness audit, a visual
-redesign, or legal advice. Use sibling playbooks for distinct, necessary code,
-architecture, smoothness, accessibility, or performance work.
+Use for shipping a public website or running a scoped readiness check. Follow
+the [parent working contract](../../SKILL.md): reviews stay read-only unless
+fixes are requested. This playbook is not a whole-repo audit, visual redesign,
+or legal certification; route distinct code, architecture, smoothness,
+accessibility, or performance work to sibling playbooks.
 
 ## Scope and workflow
 
@@ -93,13 +93,12 @@ architecture, smoothness, accessibility, or performance work.
     information out of URLs.
 15. **Privacy policy page.** Determine applicability from actual data, vendors,
     retention, contacts, transfers, rights, and jurisdictions. Require truthful,
-    owner-approved content; missing facts or review are blockers. Do not invent
-    legal text or claim compliance because a page exists.
-16. **Terms page.** Determine applicability from the service and commercial and
-    legal needs. Where applicable, use approved actual entity details, obligations,
-    limits, and contacts, reachable in context. Different sites have different needs;
-    unknown legal applicability is blocked, not automatically not applicable.
-    This check is not legal certification.
+    owner-approved content; missing facts or review are blockers. Never invent
+    legal text or treat a page's existence as compliance.
+16. **Terms page.** Determine applicability from the service and commercial or
+    legal needs, using owner-approved entity details, obligations, limits, and
+    contacts reachable in context. Unknown applicability is blocked, not
+    automatically not applicable.
 17. **Cookie banner.** Inventory actual cookies, storage, and SDKs; assess the
     applicable jurisdiction and exemptions. Implement consent only when required,
     not as a decorative notice. Where required, block non-exempt storage, SDKs,
@@ -134,8 +133,8 @@ polished screenshot as completed functionality.
 
 Report route and environment scope, item statuses and evidence, changes, checks
 actually run, and remaining blockers. Without the app, host, or required access,
-static inspection is not a runtime pass. The result is scoped readiness, not a
-blanket production-ready, legal, or SEO assurance.
+static inspection is not a runtime pass, and scoped checks do not certify full
+production, legal, or SEO readiness.
 
 ## References
 

@@ -155,12 +155,23 @@ export const SpaceGoldDiscoBackground = ({
     const opacity = Math.min(3, Math.floor(light * 4));
     const diameter = point(radius * 2);
     dust[color * 4 + opacity] += `M${point(x - radius)} ${point(y)}a${point(radius)} ${point(radius)} 0 1 0 ${diameter} 0a${point(radius)} ${point(radius)} 0 1 0 -${diameter} 0`;
-    const tangent = gatheredAngle + Math.PI / 2;
+    const gatherTangent = gatheredAngle + Math.PI / 2;
+    const orbitTangent = orbitAngle + Math.PI / 2;
+    const curlBase = radius * (2 + localZ * 3.5);
+    const gatherCurl = formation.gather * curlBase;
+    const orbitCurl = formation.orbit * curlBase;
     const streak = formation.rush * (1 - depth) ** 2.4 * unit * 0.13;
-    const curl = (formation.gather + formation.orbit) * radius * (2 + localZ * 3.5);
     const burstTrail = formation.burst * unit * (0.003 + particle.depth * 0.014);
-    const tailX = Math.cos(tangent) * curl + Math.cos(particle.angle) * streak + Math.cos(burstAngle) * burstTrail;
-    const tailY = Math.sin(tangent) * curl + Math.sin(particle.angle) * streak + Math.sin(burstAngle) * burstTrail;
+    const tailX =
+      Math.cos(gatherTangent) * gatherCurl +
+      Math.cos(orbitTangent) * orbitCurl +
+      Math.cos(particle.angle) * streak +
+      Math.cos(burstAngle) * burstTrail;
+    const tailY =
+      Math.sin(gatherTangent) * gatherCurl +
+      Math.sin(orbitTangent) * orbitCurl +
+      Math.sin(particle.angle) * streak +
+      Math.sin(burstAngle) * burstTrail;
     if (particle.size > 0.48) {
       const weight = Math.min(2, Math.floor(localZ * 3));
       trails[color * 3 + weight] += `M${point(x - tailX)} ${point(y - tailY)}L${point(x)} ${point(y)}`;

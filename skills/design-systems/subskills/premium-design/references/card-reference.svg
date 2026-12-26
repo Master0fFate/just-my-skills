@@ -8,14 +8,14 @@
       <stop offset=".8" stop-color="#000000"/>
       <stop offset="1" stop-color="#000000"/>
     </linearGradient>
-    <g id="ellipsis" fill="#f2f2f2">
+    <g id="ellipsis" fill="#FAFAFA">
       <circle cx="-7" r="1.7"/><circle r="1.7"/><circle cx="7" r="1.7"/>
     </g>
     <style>
       text { font-family: system-ui, sans-serif; }
-      .heading { font-size: 26px; font-weight: 600; letter-spacing: -.2px; fill: #f2f2f2; }
-      .metadata { font-size: 20px; fill: #999999; }
-      .topic { font-size: 22px; font-weight: 600; fill: #f2f2f2; }
+      .heading { font-size: 26px; font-weight: 600; letter-spacing: -.2px; fill: #FAFAFA; }
+      .metadata { font-size: 20px; fill: #BDBDBD; }
+      .topic { font-size: 22px; font-weight: 600; fill: #FAFAFA; }
       .more { font-size: 22px; fill: #1d9bf0; }
     </style>
   </defs>

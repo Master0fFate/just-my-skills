@@ -55,7 +55,6 @@
   --crf-phosphor-rgb: 255 73 63;
   --crf-phosphor-core: #FF9B86;
   --crf-screen-bg: #0D0506;
-  --crf-glow-panel: inset 0 0 20px rgb(255 73 63 / 0.08), 0 0 4px rgb(255 73 63 / 0.3), 0 0 30px rgb(255 73 63 / 0.13);
 }
 
 [data-crf="light"] {
@@ -88,7 +87,6 @@
   --crf-phosphor-rgb: 181 38 32;
   --crf-phosphor-core: #8F211C;
   --crf-screen-bg: #FAF7F1;
-  --crf-glow-panel: none;
 }
 
 @media print {
@@ -122,6 +120,5 @@
   --crf-phosphor-rgb: 181 38 32;
   --crf-phosphor-core: #8F211C;
   --crf-screen-bg: #FAF7F1;
-  --crf-glow-panel: none;
 }
 }

@@ -6,13 +6,11 @@ Load only when text belongs in the film. A non-lyric video can contain no text a
 
 Decide whether a phrase is read, felt as a mass, embedded in the world, or transformed into space. If the audience must read it, protect its readable state before distorting it. If the words are the hero image, design their silhouette, scale, material, and relationship to the frame as carefully as a physical subject.
 
-No literal pun is owed to a lyric. An abstract sustained shot can carry a verse more truthfully than illustrating each noun. Do not add invented ad-libs, slogans, stamps, badges, track metadata, or counters to make a sparse layout seem busy. Requested credits and justified diegetic text remain opt-in.
+No literal pun is owed to a lyric. An abstract sustained shot can carry a verse more truthfully than illustrating each noun. Requested credits and justified diegetic text remain opt-in.
 
 ## Connect type to the environment
 
-In lyric-led work, use the event map in [lyrics drive the world](lyric-worlds.md). A featured phrase changes the environment, and the text responds through the same event's timing, direction, focal point, or material behavior. Attraction can pull dust and type toward a shared region; release can scatter the formation while the word makes one readable outward gesture. Do not animate the phrase and background with two unrelated clocks or use matching color as the only relationship.
-
-For fast disco/cosmic briefs, make entrances and transitions energetic while keeping a stable readable state. Protect the lyric against bright dust, preserve unsung-word timing, and let the environment carry most of the sustained movement after the phrase lands. See the quick template's shared visual state as one implementation, not a fixed look for every song.
+In lyric-led work, use the event map in [lyrics drive the world](lyric-worlds.md). A featured phrase changes the environment, and the text responds through the same event's timing, direction, focal point, or material behavior. Attraction can pull particles and type toward a shared region; release can scatter the formation while the word makes one readable outward gesture. Do not animate the phrase and background with two unrelated clocks or use matching color as the only relationship. Protect legibility over active backgrounds and preserve unsung-word timing.
 
 ## Timing without false precision
 

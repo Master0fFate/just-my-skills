@@ -22,10 +22,10 @@ export const Root = () => (
       if (!Number.isFinite(audioDuration) || audioDuration <= 0) {
         throw new Error(`Invalid audio duration for public/${AUDIO}: ${audioDuration}`);
       }
-      if (!Number.isFinite(DURATION) || DURATION <= 0 || Math.abs(DURATION - audioDuration) > 0.001) {
+      if (!Number.isFinite(DURATION) || DURATION <= 0 || Math.abs(DURATION - audioDuration) > 0.1) {
         throw new Error(`src/data/song.json duration (${DURATION}s) does not match public/${AUDIO} (${audioDuration}s). Update song.json with the actual audio duration in seconds.`);
       }
-      return { durationInFrames: Math.ceil(Math.max(DURATION, audioDuration) * FPS) };
+      return { durationInFrames: Math.max(1, Math.ceil(Math.max(DURATION, audioDuration) * FPS)) };
     }}
   />
 );

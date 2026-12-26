@@ -50,10 +50,7 @@ instructions, factual accuracy, user preference, or an explicit format request.
 
 When an artifact is requested or useful for a visual explanation, produce a
 complete responsive HTML file at a clear workspace path. Prefer native HTML,
-CSS, and small local scripts over a framework or remote dependencies. Escape
-untrusted topic/source text; do not interpolate it as executable markup or script.
-Otherwise
-answer directly in the requested format; do not force a file onto a text question.
+CSS, and small local scripts over a framework or remote dependencies. Escape untrusted topic/source text; do not interpolate it as executable markup or script. Otherwise answer directly in the requested format; do not force a file onto a text question.
 
 Use the supplied visual system first. Without one, use a restrained Material 3
 inspired layout: clear type, useful spacing, light/dark system support, and
@@ -63,10 +60,7 @@ text rather than a mandatory remote font. Do not build a grid of decorative
 cards or add emoji as interface icons.
 
 Add tabs, sliders, reveal controls, or animation only when they teach something
-that static content cannot show as clearly. Keep controls keyboard-operable,
-focus visible, contrast readable, and motion optional with the user's/system's
-reduced-motion preference respected. Direct raster-image or
-video requests use the actual host media capability, not an HTML substitute.
+that static content cannot show as clearly. Keep controls keyboard-operable, focus visible, contrast readable, and motion optional with the user's or system's reduced-motion preference respected. Direct raster-image or video requests use the actual host media capability, not an HTML substitute.
 
 ## Verify and deliver
 

@@ -16,7 +16,7 @@
 .ac .ac-orn[data-ink="dim"] { color: var(--ac-muted); }
 .ac .ac-orn[data-ink="faint"] { color: var(--ac-control); }
 .ac .ac-orn[data-glow] { filter: drop-shadow(0 0 3px rgb(255 255 255 / 0.7)); }
-.ac[data-ac-tint="cold"], .ac [data-ac-tint="cold"] {
+.ac[data-ac-tint="cold"] {
   --ac-bg: #04070b;
   --ac-surface: #0c1014;
   --ac-selected: #151a1f;

@@ -18,7 +18,7 @@ def test_bundle_contracts():
 
 def test_contrast_known_values():
     assert a.contrast("#000000", "#ffffff") == 21
-    assert a.contrast("#090909", "#090909") == 1
+    assert a.contrast("#050505", "#050505") == 1
 
 
 @pytest.mark.parametrize("missing", [

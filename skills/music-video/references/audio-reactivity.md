@@ -1,6 +1,6 @@
 # Invisible synchronization
 
-Load when a shot needs rhythmic or spectral behavior. Timing is machinery, not on-screen content. Beat markers, meters, timecodes, and waveform graphics are not required to prove synchronization.
+Load when a shot needs rhythmic or spectral behavior. Timing is machinery, not on-screen content.
 
 ## Choose the right evidence
 
@@ -8,7 +8,7 @@ A manually checked cue can be stronger than an automatic grid. Use phrase bounda
 
 BPM gives a periodic tempo hypothesis. It does not identify actual kicks, snares, meter, or the first downbeat. A low-frequency peak is not necessarily a kick. Automatic beat and downbeat candidates require listening/review, especially with pickups, tempo changes, swing, rubato, or sparse drums. Do not call beats 2 and 4 “detected snares.”
 
-Unknown BPM means no fabricated rhythm. Leave beat/downbeat arrays empty and set the full-route schema's `bpm` to `0`. Use checked cues, slow phrase choreography, or bounded audio-derived values instead. Quick-route optional beat settings may be absent. Do not substitute a plausible genre tempo.
+Unknown BPM means no fabricated rhythm. Leave beat/downbeat arrays empty and set the full-route schema's `bpm` to `0`. Use checked cues, slow phrase choreography, or bounded audio-derived values instead. Do not substitute a plausible genre tempo.
 
 ## Global source time versus local scene time
 
@@ -63,7 +63,7 @@ Call this only after `audioData` has loaded. `globalSourceFrame` must address th
 
 Map a signal to one controlled property with a bounded range. For example, a reflective surface can become slightly rougher through a dense passage while the camera remains fixed. A light source can respond in a small part of the image without flashing the entire frame. Establish a designed baseline so silence still produces a composed image.
 
-For smoothing, sample a deterministic neighborhood of source data or precompute curves. Do not accumulate levels from the previous rendered frame: Remotion can render out of order. Never use live audio playback events, wall-clock timers, or mutable simulation history as the animation clock.
+For smoothing, sample a deterministic neighborhood of source data or precompute curves rather than accumulating from previously rendered frames; see `stack.md` §5.
 
 ## Cue quantization
 

@@ -1,6 +1,6 @@
 # Independent first-use review
 
-Use this focused procedure when discoverability or task completion merits a first-use pass. The [task template](../assets/first-use-task.md) and [shared review report](../../../assets/ui-review-report.md) are optional; use the [shared quality loop](../../../references/quality-loop.md) for evidence and status. An agent walkthrough is a simulation, not research with actual users.
+Use this focused procedure when discoverability or task completion merits a first-use pass. The [task template](../assets/first-use-task.md) and [UI review report](../../../assets/ui-review-report.md) are optional; use the [shared quality loop](../../../references/quality-loop.md) for evidence and status. An agent walkthrough is a simulation, not research with actual users.
 
 ## Set up safely
 

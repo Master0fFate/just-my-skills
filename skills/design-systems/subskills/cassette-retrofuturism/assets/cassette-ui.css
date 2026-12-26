@@ -203,11 +203,12 @@ body:where([data-crf]) { margin: 0; }
   :where([data-crf]) .crf-brand-glow { text-shadow: none; }
 }
 @media print {
-  :where([data-crf]) { background: white; color: black; }
+  :where([data-crf]) { background: var(--crf-panel, #FAF7F1); color: var(--crf-text, #22211D); }
   :where([data-crf]) * { box-shadow: none !important; text-shadow: none !important; }
   :where([data-crf]) :where(.crf-panel, .crf-header, .crf-table th, .crf-input) {
-    background: white; color: black; border-color: #777;
+    background: var(--crf-panel, #FAF7F1); color: var(--crf-text, #22211D); border-color: var(--crf-control-border, #80786D);
   }
-  :where([data-crf]) :where(.crf-muted, .crf-accent, .crf-help, .crf-status, a) { color: black; }
+  :where([data-crf]) :where(.crf-muted, .crf-help, .crf-status) { color: var(--crf-muted, #615C54); }
+  :where([data-crf]) :where(.crf-accent, a) { color: var(--crf-accent, #B52620); }
   :where([data-crf]) :where(.crf-screen-only, .crf-stripes) { display: none; }
 }

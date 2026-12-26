@@ -14,6 +14,7 @@ Name the screen’s job and its one primary action. Inspect the current screen, 
 
 - **Native app:** Read [the design system](references/design-system.md). Use [the tokens](references/tokens.json) for values and [the original desktop layout](references/seam-desktop.png) for composition only.
 - **Landing page:** Read [Graphite landing pages](references/landing-pages.md). Keep the hero open; reserve the card treatment for a panel that does real work. Use the browser review in that reference rather than applying native window or gesture rules.
+- **Provenance:** See [sources](references/sources.md) for reference origins and reuse boundaries.
 
 ## Native apps
 1. Apply the card material to the primary pane, not the shell behind it. Keep supporting content quiet and mostly unboxed. Use one type family, a neutral ramp, and the lightest surface for the primary action. Recess editable fields into the pane so they do not look like buttons.

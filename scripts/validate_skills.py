@@ -129,6 +129,8 @@ def validate(root: Path) -> tuple[list[str], dict]:
         hidden = data.get("disable-model-invocation")
         if hidden is not None and not isinstance(hidden, bool):
             errors.append(f"{label}: disable-model-invocation must be boolean")
+        if path.parent.parent != root / "skills" and hidden is not True:
+            errors.append(f"{label}: nested subskills must set disable-model-invocation: true")
         metadata = data.get("metadata")
         if metadata is not None and (
             not isinstance(metadata, dict)
@@ -139,6 +141,47 @@ def validate(root: Path) -> tuple[list[str], dict]:
             errors.append(f"{label}: empty skill body")
         if path.parent.parent == root / "skills":
             root_skills.append(path)
+
+    heading_cache: dict[Path, set[str]] = {}
+
+    def heading_slugs(md_path: Path) -> set[str]:
+        cached = heading_cache.get(md_path)
+        if cached is not None:
+            return cached
+        slugs: set[str] = set()
+        fence = None
+        for line in md_path.read_text(encoding="utf-8-sig").splitlines():
+            marker = re.match(r"^\s{0,3}(`{3,}|~{3,})", line)
+            if marker:
+                token = marker.group(1)
+                if fence is None:
+                    if token[0] == "`" and "`" in line[marker.end():]:
+                        continue
+                    fence = token
+                elif token[0] == fence[0] and len(token) >= len(fence):
+                    fence = None
+                continue
+            if fence is not None:
+                continue
+            heading = re.match(r"^\s{0,3}#{1,6}\s+(.*?)\s*#*\s*$", line)
+            if not heading:
+                continue
+            text_only = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", heading.group(1))
+            text_only = re.sub(r"[`*_~]", "", text_only).lower()
+            text_only = re.sub(r"[^\w\s-]", "", text_only).strip()
+            base = re.sub(r"\s+", "-", text_only)
+            gfm = text_only.replace(" ", "-")
+            for candidate in (base, gfm):
+                if not candidate:
+                    continue
+                slug = candidate
+                suffix = 0
+                while slug in slugs:
+                    suffix += 1
+                    slug = f"{candidate}-{suffix}"
+                slugs.add(slug)
+        heading_cache[md_path] = slugs
+        return slugs
 
     markdown_paths = [root / "README.md"]
     for folder in ("skills", "docs"):
@@ -152,13 +195,20 @@ def validate(root: Path) -> tuple[list[str], dict]:
             except ValueError as exc:
                 errors.append(f"{path.relative_to(root)}: invalid link {link}: {exc}")
                 continue
-            if parsed.scheme or parsed.netloc or not parsed.path:
+            if parsed.scheme or parsed.netloc:
+                continue
+            if not parsed.path:
+                if parsed.fragment and unquote(parsed.fragment).lower() not in heading_slugs(path):
+                    errors.append(f"{path.relative_to(root)}: missing local anchor: {link}")
                 continue
             target = (path.parent / unquote(parsed.path)).resolve()
             if not target.is_relative_to(root):
                 errors.append(f"{path.relative_to(root)}: link escapes repository: {link}")
             elif not target.exists():
                 errors.append(f"{path.relative_to(root)}: missing local link: {link}")
+            elif parsed.fragment and target.is_file() and target.suffix.lower() == ".md":
+                if unquote(parsed.fragment).lower() not in heading_slugs(target):
+                    errors.append(f"{path.relative_to(root)}: missing local anchor: {link}")
 
     catalog = root / "skills" / "README.md"
     if not catalog.is_file():

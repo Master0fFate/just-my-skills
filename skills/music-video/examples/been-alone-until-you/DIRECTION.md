@@ -1,5 +1,7 @@
 # BEEN ALONE UNTIL YOU — music video direction (shared by all scene workers)
 
+> Historical single-song example only. Do not copy its HUD, beat dots, strobes, or viral-X target as defaults for new projects.
+
 `PROJECT` below means the generated Remotion project directory. Paths are relative to that project.
 
 ## The goal
@@ -11,7 +13,7 @@ The story: someone lived alone for six years (cold, quiet, monochrome, one white
 ## Color script (strict)
 
 - `color.ink #07070b` background, `color.night #0e0e18`, `color.paper #f2f1ee` main type, `color.ash #8b8b98` secondary, `color.smoke #3a3a46` ghost/lines.
-- `color.you #6666ff` = "you". `color.youHi #a6a6ff` highlights/glow cores, `color.youDeep #23238a` dark violet.
+- `color.accent #6666ff` = "you". `color.accentHi #a6a6ff` highlights/glow cores, `color.accentDeep #23238a` dark violet.
 - `color.warm #ffb36b` = mornings/warmth. Appears only from Mornings (98.5 s) onward.
 - 0 s – 30.5 s: monochrome only. The ONE exception: the word "YOU" in the Hook is violet (a tease of what is coming).
 - From the Door scene (30.5 s) violet enters and stays.
@@ -42,7 +44,7 @@ Everything is a pure function of time. Rendering happens frame by frame, out of 
 - Word timing: `line(id).words` — per-word sung times. A separate process may refine src/data/words.json while you work, so NEVER hardcode word times; always read them from `line(id).words` / `useWords(id)`. Line windows (start/end) are fixed.
 - Lyric component (src/components/Lyric.tsx): `<Lyric id mode="pop|rise|slam|blur|type" size family weight stretch tint ghost upper italic align stack lead hold exit style wordStyle />` and hook `useWords(id)` → `{ t, line, words: [{ w, start, end, index, age, on, active, p }] }`. Use it as a quick base, but most scenes should build custom word layouts with `useWords` so the words become part of the scene's idea.
 - 3D: `<Stage3D camera={{ fov, position, near, far }}>` (src/components/Stage3D.tsx) wraps ThreeCanvas at full frame; inside it React context works, so `useTime()` works in 3D components. Max one Stage3D per scene. Use instancing for many objects. For text in 3D either render text to a CanvasTexture (fonts are loaded) or use CSS 3D transforms on DOM text instead (often crisper).
-- Photo plates: `<Plate name="room" zoom={[1.06,1.16]} pan={[x,y]} exposure saturation contrast tint tintAmount origin>` (src/components/Plate.tsx) renders public/plates/<name>.png graded (desaturated, contrast, soft-light tint) with a slow push across the scene. Plates are being generated right now by another worker (928x1664, upscaled with cover): room (empty room, one chair, moonlight window), ceiling (cracked plaster ceiling, bare bulb, top-down), door (dark hallway, violet light spilling through an open door), sink (top-down sink with dirty plates), counter (single plate on a kitchen counter, no chair), blinds (blinds with warm sunrise stripes), mugs (two mugs on a sunrise windowsill). Check `ls PROJECT/public/plates` — a plate is only usable when its png exists; if yours isn't there yet, build the graphic layer first and check again later. Look at the plate image (Read tool) before laying graphics over it.
+- Photo plates: `<Plate name="room" zoom={[1.06,1.16]} pan={[x,y]} exposure saturation contrast tint tintAmount origin>` (src/components/Plate.tsx) renders public/plates/<name>.png graded (desaturated, contrast, soft-light tint) with a slow push across the scene. Plates are being generated right now by another worker (928x1664, upscaled with cover): room (empty room, one chair, moonlight window), ceiling (cracked plaster ceiling, bare bulb, top-down), door (dark hallway, violet light spilling through an open door), sink (top-down sink with dirty plates), counter (single plate on a kitchen counter, no chair), blinds (blinds with warm sunrise stripes). Check `ls PROJECT/public/plates` — a plate is only usable when its png exists; if yours isn't there yet, build the graphic layer first and check again later. Look at the plate image (Read tool) before laying graphics over it.
 - Colors/fonts/frame constants: src/config.ts (`color`, `font`, `SAFE`, `FPS`, `WIDTH`, `HEIGHT`).
 
 ## Performance (the full video is 13,380 frames at 60 fps)
@@ -141,7 +143,7 @@ Outro (world): back to the tower at night, wide: the one lit window now holds TW
 
 ## Verify your work visually (mandatory)
 
-- Render stills and contact sheets as described in the skill's references/stack.md §8, then look at every image. Check several moments per scene: first frame, word entrances (a few frames apart, e.g. word.start + 0.03, +0.1, +0.3), beat hits, the exit, and the last frame.
+- Render stills and contact sheets as described in the skill's references/stack.md §6, then look at every image. Check several moments per scene: first frame, word entrances (a few frames apart, e.g. word.start + 0.03, +0.1, +0.3), beat hits, the exit, and the last frame.
 - Iterate until it genuinely looks like a premium motion-design piece. Fix weak composition, empty frames, unreadable text, text outside the safe band, misaligned overlays.
 - `npx tsc -p .` must pass with no errors before you finish.
 - Delete your out/*.jpg stills when done.

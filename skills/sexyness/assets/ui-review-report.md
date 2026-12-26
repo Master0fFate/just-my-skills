@@ -1,4 +1,4 @@
-# UI review record
+# UI review report
 
 Use this template when a substantial flow or repair needs evidence that another person can replay. Keep only the relevant fields; a small edit does not need a report file.
 

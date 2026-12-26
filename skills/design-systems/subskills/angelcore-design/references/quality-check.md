@@ -42,7 +42,7 @@ Use 0 for absent, half credit for inconsistent, and full credit for consistent.
 
 | Area | Points | What to inspect |
 | --- | ---: | --- |
-| Geometry and flatness | 15 | Square corners, no unneeded depth or floating cards. |
+| Geometry and flatness | 10 | Square corners, no unneeded depth or floating cards. |
 | Palette and hierarchy | 15 | Neutral tokens, clear text, dim ambient art, controlled highlights. |
 | Type and density | 15 | Compact tool rhythm; readable website copy; native terminal scale. |
 | Layout and boundaries | 15 | Shared alignment, thin useful rules, no 4-sided cages on every control. |

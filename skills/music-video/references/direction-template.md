@@ -29,7 +29,7 @@ Typography, if used: `<role, faces, hierarchy, legibility, timing policy>`.
 References are vocabulary, not a reproduction target. Optional inherited archetype: `<only if useful; invent another freely>`.
 
 Do not include: `<project-specific visual clichés or tempting distractions>`.
-Graphics/credits: `<requested items or none; a diegetic object needs a dramatic purpose>`. No default player UI, title/artist overlay, timecode, beat marks, meters, labels, stickers, or counters.
+Graphics/credits: `<requested items or none; any diegetic object needs a dramatic purpose>`.
 
 ## Form and development
 
@@ -57,9 +57,7 @@ For each shot or reusable visual family:
 
 ## Lyric/environment events
 
-For lyric-led work, author the map yourself from verified words and the brief. For each featured phrase, record `<source phrase → intended meaning → environment action → type action → trigger/source-frame and timing confidence → lasting result>`. Unfeatured lines may hold or develop the established world. A shared event drives type and environment; do not invent keyword-matching rules or merely place a caption over a stock image.
-
-For an energetic space/gold-dust/disco brief, specify depth layers, the gold formation, speed changes, local reflection accents, and the protected reading area. Name two genuinely different actions to prove in motion. Read `lyric-worlds.md` before implementing.
+For lyric-led work, author the map yourself from verified words and the brief (see `lyric-worlds.md`). For each featured phrase, record `<source phrase → intended meaning → environment action → type action → trigger/source-frame and timing confidence → lasting result>`. Unfeatured lines may hold or develop the established world. A shared event drives type and environment; do not invent keyword-matching rules or merely place a caption over a stock image.
 
 ## Creative proof
 
@@ -72,15 +70,11 @@ Do not expand into the full timeline until this proof works in motion with the r
 
 ## Build contract
 
-Read `<SKILL>/references/stack.md` and existing project code before changing it. Main route uses `Video`, `src/index.ts`, and config `AUDIO`, `FPS`, `ASPECT`, `SAFE`, `color`. Quick route uses `MusicVideo` and `src/lyricsData.ts`; do not mix contracts. Keep pinned dependency versions aligned.
-
-Use global source time for audio, lyrics, and analysis; scene-local time for choreography. All animation must resolve deterministically when seeking directly to any frame. Use shared rounded, half-open shot boundaries. Preserve the verified full audio tail and mount the source recording once. Word spreading is approximate unless aligned and checked.
+Read `<SKILL>/references/stack.md` and existing project code before changing it. Main route uses `Video`, `src/index.ts`, and config `AUDIO`, `FPS`, `ASPECT`, `SAFE`, `color`. Quick route uses `MusicVideo` and `src/lyricsData.ts`; do not mix contracts. Follow the timing, determinism, and audio-tail rules in `stack.md` and keep pinned dependency versions aligned.
 
 Safe area: `<destination-informed margins and what may crop>`.
 Assets: `<actual available files, provenance/permissions, acquisition needs>`.
 Performance constraints: `<measured bottlenecks or budget, not assumed hardware promises>`.
-
-Do not use full-screen flashes or rapid contrast inversions by default. Any deliberate high-risk effect needs separate review; opacity or a frequency shortcut does not establish safety.
 
 ## Acceptance and handoff
 

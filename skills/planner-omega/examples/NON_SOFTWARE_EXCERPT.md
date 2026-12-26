@@ -1,7 +1,7 @@
 # Example excerpt — Community Workshop Event
 
 > **Example only:** Demonstrates the same planning method without a codebase.  
-> **State:** Proposed event; venue, schedule, and suppliers are not confirmed.
+> **Status:** pending — proposed event; venue, schedule, and suppliers are not confirmed.
 
 ## Project anatomy
 
@@ -21,7 +21,7 @@ WORKSHOP EXPERIENCE                       [PROPOSED]
 ## Artifact organization
 
 ```text
-workshop/                                 [PROPOSED DOCUMENT FOLDERS]
+workshop/                                 [PROPOSED]
 ├── 00-control/
 │   ├── MASTER_PLAN.md
 │   ├── approvals.md
@@ -44,7 +44,7 @@ workshop/                                 [PROPOSED DOCUMENT FOLDERS]
 ## Work breakdown
 
 ```text
-EVENT WORK
+EVENT WORK                                [PROPOSED]
 ├── WP-01 Establish capacity and constraints
 ├── WP-02 Confirm venue and personnel
 ├── WP-03 Prepare program and materials
@@ -56,7 +56,8 @@ EVENT WORK
 
 **Inputs:** Venue plan, agenda, materials list, confirmed roles.  
 **Outputs:** Tested run-of-show and issue list.  
-**Owner:** Event coordinator (role not assigned to a person).  
+**Owner:** Unassigned (role: event coordinator).  
+**Boundary:** Covers readiness rehearsal only, not live delivery or post-event close-out.  
 **Depends on:** WP-02 venue confirmation and WP-03 material readiness.
 
 - [ ] Walk the arrival route and check accessibility against event requirements.

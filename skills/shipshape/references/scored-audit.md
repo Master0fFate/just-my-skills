@@ -1,8 +1,8 @@
 # Evidence-based scored audit
 
 Use when the user requests grades, dimensional scores, a cross-domain audit, or
-an independent assessment. This preserves the useful Universal Auditor method
-without mandatory report bulk or unsupported professional assurance.
+an independent assessment. Keep the report proportional to the decision and
+avoid unsupported claims of professional assurance.
 
 ## Scope and independence
 
@@ -50,10 +50,11 @@ of the average score. Grade bands, when requested, must be defined before use.
 ## Material findings and action
 
 For each material finding include the observed condition, expected criterion,
-evidence location, impact, severity, root cause (or hypothesis), and acceptance
-check. Add likelihood and urgency when supported. Link a concrete remedy to
-that finding, with expected outcome, effort, owner if known, and dependencies.
-Do not manufacture three findings when only one is supported.
+evidence location, user effect/impact, priority (P0–P3), confidence, root cause
+(or hypothesis), and acceptance check. Add likelihood and urgency when
+supported. Link a concrete remedy to that finding, with expected outcome,
+effort, owner if known, and dependencies. Do not manufacture three findings
+when only one is supported.
 
 Default report: scope/limits → verdict → scorecard if requested → prioritized
 findings → actions. Optional audit-opinion labels can be used if the user needs

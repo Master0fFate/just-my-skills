@@ -58,13 +58,3 @@ Return the recommendation, preserved essence, only material ledger entries, evid
 In follow-ups show only: current conclusion, meaningful change, decision needed if any, recommended default, and consequence. Ask fewer, better questions. Proceed on explicit assumptions for nonblocking gaps. Stop when the decision is actionable; do not require repeated confirmation or perfect certainty.
 
 Record measurement and review triggers to continue, modify, pause, stop, or reopen parked options. If evidence is incomplete, deliver a provisional decision plus the first test—not “more research needed” without a next action.
-
-## Optional background
-
-These inherited research pointers explain design choices; they are not newly verified evidence for the user's claims or universal guarantees. Inspect before citing in a result.
-
-- Generation before selection: [Diehl & Stroebe (1987)](https://doi.org/10.1037/0022-3514.53.3.497).
-- Novelty versus impact: [Rietzschel et al. (2010)](https://doi.org/10.1348/000712609X414204).
-- Consider alternatives: [Hirt & Markman (1995)](https://doi.org/10.1037/0022-3514.69.6.1069).
-- Failure pre-mortem: [Mitchell et al. (1989)](https://doi.org/10.1002/bdm.3960020103).
-- If-then action rules: [Gollwitzer & Sheeran (2006)](https://doi.org/10.1016/S0065-2601(06)38002-1).

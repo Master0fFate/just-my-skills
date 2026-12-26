@@ -2,141 +2,94 @@
 
 ## 1. Work-package contract
 
-A work package is more than a task bucket. It connects **requirements → outputs → owner → dependencies → acceptance → evidence**.
-
-Use this shape for consequential work:
+A work package links **requirements → outputs → owner → dependencies → acceptance → evidence**. Use this shape for consequential work:
 
 ```markdown
 ### WP-03 — Prototype the primary workflow
 
-**Objective:** Prove the key result with minimum cost.  
+**Status:** pending  
 **Owner:** Unassigned (role: delivery lead).  
-**Inputs:** Approved concept and test materials.  
-**Outputs:** Tested prototype + findings report.  
-**Depends on:** WP-01 feasibility; WP-02 access to inputs.
+**Output:** Tested prototype and findings report.  
+**Depends on:** WP-01 feasibility; WP-02 access to inputs.  
+**Done when:** Another person reproduces the result using documented inputs, and critical failures have owners.
 
 - [ ] Prepare a realistic sample and success criteria.
-  - [ ] Record the sample's source and any constraints.
+  - [ ] Record the sample's source and constraints.
 - [ ] Produce a minimal working result.
 - [ ] Test success, failure, and recovery cases.
-- [ ] Save evidence and record changes needed.
-
-**Done when:** Another person can reproduce the result using the documented inputs, and all critical failures have owners.
+- [ ] Save evidence and record required changes.
 ```
 
-If no owner is known, write `Unassigned` and create an assignment task when needed. Do not guess a role/person solely to fill a table.
+Write `Unassigned` when no owner is known; never invent a name to fill a field.
 
 ## 2. Work tree → checklist → evidence
 
-The WBS tree is for scope, not work tracking. The checklist is for actions. The evidence register is for proof.
+The WBS tree defines scope; checkboxes track executable actions; the evidence register holds proof. Do not mark a WBS branch `done` solely because a subset of its checkboxes are ticked.
 
-```text
-WP-02 Deliver core capability
-├── WP-02.01 Prepare inputs
-├── WP-02.02 Build a small complete result
-└── WP-02.03 Verify and package the result
-```
+## 3. Adaptive execution phases
 
-```markdown
-- [ ] **WP-02.01 — Prepare required inputs.**
-  - [ ] Confirm input owners and required formats.
-  - [ ] Save an approved input bundle.
-- [ ] **WP-02.02 — Produce a complete demonstration.**
-  - [ ] Execute the workflow on one representative case.
-  - [ ] Record deviations and correct blocking issues.
-```
+Example phase progression (rename and combine to fit the domain — e.g. commissioning for physical work, rehearsal/delivery for events, publication for research):
 
-Do not mark the WBS tree complete merely because some of its checkboxes are checked.
-
-## 3. Phases must make sense in dependency order
-
-An example **adaptive** phase pattern, not a required sequence:
-
-| Phase shape | Result | Gate |
+| Phase shape | Result | Exit gate |
 |---|---|---|
-| Frame | Agreed outcome, assumptions and boundaries | Critical unknowns documented |
-| Prove | One representative end-to-end outcome | Proof recorded; major risk bounded |
+| Frame | Agreed outcome, assumptions, and boundaries | Critical unknowns documented |
+| Prove | One representative end-to-end outcome | Proof recorded; top risk bounded |
 | Build | Core deliverables assembled | Primary acceptance criteria pass |
-| Integrate | Components/people/processes work together | Handoffs verified |
-| Validate | Safety, quality, user and operational checks pass | Evidence complete |
+| Integrate | Components, people, and processes work together | Handoffs verified |
+| Validate | Safety, quality, user, and operational checks pass | Evidence complete |
 | Deliver | Handover and initial operation | Recipient can use or operate the result |
 
-For an event, delivery may be the event itself; for research, it may be publication or a handoff; for a physical project, it may be inspection and commissioning. Choose names that reflect the actual initiative.
-
-Every phase contains:
-- **Goal** (one sentence).
-- **Depends on** (real prerequisites).
-- **Tasks** (nested actionable `- [ ]`).
-- **Deliverable** (artifact/capability/result).
-- **Exit gate** (objective proof).
-- **State** (`Not started`, `In progress`, `Blocked`, `Verified complete`; no fabricated percentages).
+Every phase specifies:
+- **Status:** `pending`, `in_progress`, `blocked`, `deferred`, or `done` (never fabricated percentages).
+- **Goal:** one sentence.
+- **Depends on:** real prerequisites.
+- **Tasks:** nested actionable `- [ ]` items.
+- **Deliverable:** tangible artifact, capability, or result.
+- **Exit gate:** objective proof.
 
 ## 4. Acceptance criteria
 
-Good acceptance checks are measurable or observable:
+Make checks observable:
+- A deliverable exists at a named path with a reviewed version.
+- A test or rehearsal matches expected behavior and logs exceptions.
+- A stakeholder records approval or a downstream owner confirms input format/quality.
 
-- A deliverable exists at a named location and has a reviewed version.
-- A test result matches a defined expected outcome; exceptions are tracked.
-- A rehearsal or handover runs without intervention beyond the allowed threshold.
-- A stakeholder confirms approval and the record is saved.
-- A dependency owner acknowledges receipt of an input with format/quality requirements met.
+Avoid vague words ("ready", "works", "looks professional", "fully tested") without defining the check.
 
-Avoid “ready”, “works”, “done”, “looks professional”, and “fully tested” without a test definition.
+## 5. Risk-first sequencing
 
-## 5. Risk-first, not polish-first
+Answer project-killing questions before polishing:
+1. Which key premise could be false?
+2. Which external permission, material, or tool could block progress?
+3. Which boundary could fail even when individual parts work?
+4. What is the cheapest realistic end-to-end proof?
+5. What finding would force an architecture or scope change?
 
-Order work to answer the project-killing questions early:
+Turn these into early validation checkboxes; reserve late phases for hardening and polish.
 
-1. What key premise might be false?
-2. What external permission/material/tool might be unavailable?
-3. Which boundary/interface could fail even when components work independently?
-4. What is the cheapest realistic end-to-end test?
-5. What would force a change in architecture or scope?
+## 6. Status index and first session
 
-Write these as **validation checkboxes** with evidence requirements. Reserve late phases for refinement, operational hardening and polish.
-
-## 6. Status and progress control
-
-Prefer a compact state index:
+Track package state in a compact index using the unified vocabulary (`pending`, `in_progress`, `blocked`, `deferred`, `done`):
 
 | ID | Outcome | Status | Next proof | Blocker |
 |---|---|---|---|---|
-| WP-01 | Requirements approved | Not started | Recorded decision | None known |
-| WP-02 | First demonstration | Blocked | Input access test | Missing input |
+| WP-01 | Requirements approved | pending | Recorded decision | None known |
+| WP-02 | First demonstration | blocked | Input access test | Missing input |
 
-Only set `[x]` when evidenced. Preserve `[x]` in updates unless evidence contradicts it; if it does, explain correction in change log. Phase exit gates are stronger than task counts. Do not calculate “84% done” from heterogeneous checkboxes and imply scientific precision.
+Phase exit gates outweigh raw checkbox counts; never compute faux-precise completion percentages across heterogeneous tasks.
 
-## 7. Exact first session
+Close every master plan with Section 9 (**First work session** — see `assets/MASTER_PLAN_SKELETON.md`): 4–8 concrete actions grounded in the user's current context leading to one visible proof. Adapt every item to the actual project rather than pasting boilerplate.
 
-The last major section must identify a **small, executable sequence** from the current known state, usually 4–8 tasks:
+## 7. Cadence and maintenance
 
-- [ ] Locate or create the single source-of-truth plan.
-- [ ] Inspect existing materials and record what exists versus what is proposed.
-- [ ] Confirm the highest-risk assumption with a small test.
-- [ ] Create the minimum deliverable skeleton, not the whole future system.
-- [ ] Run the first representative workflow and save results.
-- [ ] Record the next blocker and adjust the plan.
-
-Adapt every action to the real project. Do not call this list “first session” unchanged for all users.
-
-## 8. Meeting, handoff and maintenance cadence
-
-Where a project lasts weeks or involves multiple parties, add:
-
-- Review interval: e.g., weekly, or `To decide` if unknown.
-- Artifact custodian: who keeps the plan current.
-- Entry/exit criteria for each handoff.
-- Decision protocol: who can approve changes.
-- Change log: date, reason, affected WBS IDs, downstream impact.
-
-For solo short projects, keep governance minimal; structure should reduce work, not become the work.
+For multi-week or multi-party work, define a review interval (or `To decide`), plan custodian, handoff entry/exit criteria, approval authority, and a brief change log (see `references/plan-contract.md` for the change-note format). Keep solo short projects lightweight.
 
 ### Agile feedback loop
 
-Use this when feedback could change the order or value of the remaining work. It draws on the [Agile Manifesto principles](https://agilemanifesto.org/principles.html); it does not require sprints or a separate backlog.
+Use this when user feedback could reorder remaining work. It draws on the [Agile Manifesto principles](https://agilemanifesto.org/principles.html) without requiring sprints or a separate backlog.
 
-1. Plan the next usable piece in detail: name who can try it, what they should be able to do, and what you want to learn. Keep later work provisional while preserving known dependencies and required checks.
-2. After each demo, record the acceptance result separately from what the user did or said. If nobody has tried it yet, mark feedback as pending; a passing test is not user feedback.
-3. Update the existing plan: note what moves up, waits, drops, or stays put and why. Keep the affected task IDs, respect dependencies, and name the next unblocked action. Propose out-of-scope ideas rather than silently adding them.
+1. Plan the next usable slice in detail: name who will try it, what they should be able to do, and what you want to learn. Keep later slices provisional while preserving hard dependencies and required checks.
+2. After each demo, record technical acceptance separately from observed user behavior and feedback. If nobody has tried it, mark feedback `pending` — a passing test is not user feedback.
+3. Update the existing plan: note what moves up, waits, drops, or stays put and why. Keep affected task IDs, honor dependencies, and name the next unblocked action. Propose out-of-scope ideas instead of silently adding them.
 
-For example, a user can create a task card and move it to Done, but cannot tell who owns it. The move check passes; the ownership feedback moves the planned assignment feature ahead of card colors.
+Example: a user can create a task card and move it to Done, but cannot see who owns it. The move check passes; the ownership feedback moves task assignment ahead of card colors.

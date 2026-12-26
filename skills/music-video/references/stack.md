@@ -42,13 +42,13 @@ cd PROJECT
 npm install
 ```
 
-Its composition ID is `MusicVideo`, entry is `src/index.ts`. `src/lyricsData.ts` exports `video` with `fps`, `width`, `height`, `audioFile`, and `previewDurationInSeconds`, plus `lyrics: LyricCue[]`. Defaults are 30 fps, 1920×1080, and empty lyrics. `audioFile: null` is a silent scaffold preview, not a finished video. Assign a real public-relative filename before delivery. Optional beat settings are only for a known tempo/offset; inspect the actual exported shape rather than inventing fields.
+Its composition ID is `MusicVideo`, entry is `src/index.ts`. `src/lyricsData.ts` exports `video` with `fps`, `width`, `height`, `audioFile`, and `previewDurationInSeconds`, plus `lyrics: LyricCue[]`. Defaults are 30 fps, 1920×1080, and empty lyrics. `audioFile: null` is a silent scaffold preview, not a finished video; assign a real public-relative filename before delivery.
 
 The quick root calculates duration from the real source when assigned; the composition plays that file once. Preview duration is only for the null-audio scaffold. Do not replace source duration with the last cue.
 
 A quick `LyricCue` may include `visual: { action, atFrame, intensity }`. `action` is `gather`, `burst`, `orbit`, or `rush`; `atFrame` is an absolute integer inside that cue's half-open frame interval; `intensity` is finite from 0 to 1. Author these mappings from the phrase's meaning, not a keyword classifier. Lines without a new event continue the established world. The root rejects a real-audio lyric export if all cues are unmapped, while `lyrics: []` remains valid for a visual-only film.
 
-`Background.tsx` supplies the explicitly named space/gold-dust/disco reference treatment and shared event evaluation. Composition passes the same event state to the environment and focal type, preserving the result across gaps and the tail. See [lyrics drive the world](lyric-worlds.md) for the event map, geometry-change diagnostic, and creative acceptance gates. Adapt the material and choreography to the actual song; neither the default look nor passing cue validation makes the video finished.
+`Background.tsx` provides the reference visual layer and shared event evaluation; `Composition.tsx` passes the same event state to both background and focal type, preserving results across gaps and the tail. See [lyrics drive the world](lyric-worlds.md) for the event map, coupling diagnostics, and creative gates. Adapt the material and choreography to the song; passing cue validation alone does not finish the video.
 
 ### Versions and commands
 
@@ -106,7 +106,7 @@ Construct shots around the phrase/section plan, not one file per lyric. A shot c
 Useful full-route components, when needed:
 
 - `Lyric` and `useWords(id)` for lyric layouts; inspect their actual props.
-- `Plate` for an existing `public/plates/<name>.png`; its default movement is not a camera rule.
+- `Plate` for an existing image under `public/plates/` (defaults to `.png` when no extension is given); its default movement is not a camera rule.
 - `Stage3D` for a Three.js shot; favor a single canvas and instancing within a shot.
 - `Grade` and `Hud` as opt-in historical helpers, not required global layers.
 - `Placeholder` for development only; replace before delivery.

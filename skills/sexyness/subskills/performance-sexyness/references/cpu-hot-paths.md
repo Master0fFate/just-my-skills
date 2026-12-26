@@ -251,4 +251,4 @@ Run the same correctness and protected-budget checks before and after each
 candidate. Compare repeated, representative end-to-end results as well as the
 hot-path measurement; counters and assembly explain a result, not its user impact.
 Keep only reproducible improvements, and report the workload, uncertainty,
-tradeoffs, and any unmeasured cases. Editing this guide measures no performance.
+tradeoffs, and any unmeasured cases.

@@ -1,7 +1,7 @@
 {
   "catalog_version": 1,
   "title": "Original synthetic cases for data stress tests",
-  "provenance": "All fixture examples in this file are original. S03 informed the general test method; no source dataset is reproduced.",
+  "provenance": "All fixture examples in this file are original. The break-ui skill method informed the general test categories; no source dataset is reproduced.",
   "source_method": "https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/break-ui/SKILL.md",
   "usage": {
     "field_names": "Semantic roles only. Adapt them to the existing application schema, types, units, and relationships.",
@@ -513,12 +513,12 @@
         "title": ""
       },
       "schema_check": "Use only when the verified contract rejects an empty required title.",
-      "candidate_suite": "validation",
       "check_goals": [
         "Reject the value with a useful field error.",
         "Retain other valid input and allow correction."
       ],
-      "validity": "depends_on_schema"
+      "validity": "depends_on_schema",
+      "candidate_suite": "validation"
     },
     {
       "id": "validation.wrong_number_type",
@@ -526,12 +526,12 @@
         "count": "several"
       },
       "schema_check": "Use only when the verified contract requires a numeric value.",
-      "candidate_suite": "validation",
       "check_goals": [
         "Reject invalid input safely.",
         "Avoid displaying an invalid calculation or corrupting stored data."
       ],
-      "validity": "depends_on_schema"
+      "validity": "depends_on_schema",
+      "candidate_suite": "validation"
     }
   ]
 }

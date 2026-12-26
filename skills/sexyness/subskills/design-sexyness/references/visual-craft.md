@@ -2,7 +2,7 @@
 
 Consult only the sections relevant to the task. The [entrypoint](../SKILL.md) governs; these are starting points, not rigid requirements. For behavior and motion, follow its owner routing.
 
-Contents: [anti-template rules](#anti-template-rules) · [hierarchy](#hierarchy-and-perception) · [layout](#grid-spacing-and-whitespace) · [type](#typography) · [color](#color) · [depth](#depth-shadows-borders-surfaces) · [components](#components) · [microcopy](#microcopy) · [personality](#personality) · [tokens](#implementation-tokens)
+Contents: [anti-template rules](#anti-template-rules) · [hierarchy](#hierarchy-and-perception) · [layout](#grid-spacing-and-whitespace) · [type](#typography) · [color](#color) · [depth](#depth-shadows-borders-surfaces) · [components](#components) · [microcopy](#microcopy) · [personality](#personality) · [tokens](#implementation-tokens) · [quick scan](#quick-visual-scan)
 
 ## Anti-template rules
 
@@ -23,7 +23,7 @@ These common AI design patterns are exclusions by default, not evidence of autho
 13. **Cursor-following beam:** Avoid pointer-chasing decoration or replacing the cursor. Let the content and controls carry the interface.
 14. **Buttons fade on hover:** Avoid lowering an active button's whole opacity on hover. Use readable fill, border, or press states, retain focus visibility, and distinguish disabled opacity.
 15. **Inconsistent spacing:** Avoid ad hoc gaps. Use shared spacing tokens and proximity to make groups clear.
-16. **Em dashes everywhere:** Avoid relying on em dashes throughout the copy. Write short, direct sentences with normal punctuation, preserving quoted and legal text.
+16. **Em dashes everywhere:** Avoid relying on em dashes by habit. Write short, direct sentences with normal punctuation, while preserving quoted text, legal text, and supplied author voice.
 17. **Generic buzzword copy:** Avoid “revolutionary,” “seamless,” “unleash,” and “supercharge” filler. State the actual product action or outcome using supported facts, never fabricated claims.
 18. **Serif italic accents:** Avoid a random serif italic word as a decorative headline flourish. Choose typography from the hierarchy and actual emphasis.
 19. **Space Grotesk + Instrument Serif:** Avoid this stock pairing by reflex. Choose type to fit the brief rather than swapping in another canned pair.
@@ -75,9 +75,7 @@ The user's eye follows a predictable path. You control it with a small set of le
 - E-commerce trick: cut product photos out of their backgrounds ("unboxed" products) — instant whitespace and cleanliness.
 
 ### Scrolling
-- For a bounded custom scroll region, measure the content's overflow on its intended scroll axis in CSS pixels. Below **3px**, prevent scrolling and scrollbars; at **3px or more**, enable native scrolling. Base this on the actual layout, not an item count. Respect the platform's scrollbar visibility settings.
-- Reserve enough trailing space that sub-3px overflow cannot clip content, controls, or focus indicators. If that cannot be guaranteed, fix the layout or preserve access instead of applying the threshold. Don't hide unrelated horizontal overflow or change native control behavior.
-- Recalculate when the content or scrollport changes size. Keep keyboard, touch, and wheel access when scrolling is enabled. For a vertical web implementation and its layout constraints, see [the scroll threshold recipe](css-recipes.md#scroll-threshold).
+- For bounded custom scroll regions, apply the 3 CSS px measured-overflow rule from [SKILL.md](../SKILL.md) and see the [scroll threshold recipe](css-recipes.md#scroll-threshold) for the vertical web implementation and layout constraints.
 
 ---
 
@@ -173,7 +171,7 @@ Hue = the color. Saturation = pure ↔ gray. Lightness = black ↔ white. Tint =
 - Shadows say "this is raised and probably interactive." Put them on **cards, buttons, popovers, dropdowns, modals, drag handles** — not on text, inputs, disabled things, or static panels.
 - **Soft shadows look expensive**: large blur, low opacity (**5–12%**), some Y offset. `0 1px 2px` for a raised button; `0 4px 12px` for a card; `0 12px 40px` for a modal. Harsh `0 4px 4px 25%` is the default-settings look — avoid.
 - **Tint the shadow**: use a dark shade from your gray ramp or the surface's own hue at low alpha, never pure black. On a colored button, a shadow in the button's own hue (e.g., `0 8px 24px rgba(62,142,244,.35)`) makes it glow and feel premium.
-- **Layer two shadows** for realism: a tight one for contact (`0 1px 2px rgba(0,0,0,.06)`) plus a wide one for ambient (`0 8px 24px rgba(0,0,0,.08)`).
+- **Layer two shadows** for realism: a tight one for contact (`0 1px 2px rgba(27,32,39,.06)`) plus a wide one for ambient (`0 8px 24px rgba(27,32,39,.08)`).
 - Define 3–4 elevation levels as tokens and use only those.
 - Inner shadows read as "pressed into the surface" — rare; use only for pressed states or wells, never for inputs (confusing).
 - Borders are the quieter alternative to shadows: `1px` in `gray-200`-ish works for cards on flat/minimal personalities. Pick borders *or* shadows per surface type, not both, and keep it consistent.
@@ -238,7 +236,7 @@ Goal = completion rate. Every rule serves that.
 - Always show **where you are** (active state, breadcrumb, page title) and **how to go back**.
 
 ### Imagery
-- Choose real assets for a concrete role. Reserve dimensions, use appropriate image formats/sizes, and verify font loading and fallback behavior. Image generation remains optional and follows imagegen-sexyness when useful.
+- Choose real assets for a concrete role. Reserve dimensions, use appropriate image formats/sizes, and verify font loading and fallback behavior. Image generation remains optional and follows [imagegen-sexyness](../../imagegen-sexyness/SKILL.md) when useful.
 - A "bad photo" is one that doesn't serve the page's purpose, regardless of quality. Travel page ≠ grocery aisle photo.
 - **Real over stock**: natural expressions, real settings, no handshake-in-front-of-a-laptop clichés. Mild emotion reads authentic; ecstatic stock-faces read fake.
 - **Photos sell emotion, not inventory**: show the outcome (people cooking together), not just the object (a pile of forks) — except on product pages, where the exact product must be shown accurately.
@@ -271,15 +269,11 @@ Goal = completion rate. Every rule serves that.
 
 ## Microcopy
 
-You own the words on buttons, labels, empty states, errors and dialogs. They are UI.
-- Put the essential information first and remove redundant instructions. Keep the labels, feedback, and consequences people need to act safely.
-- **Buttons: specific verb + object.** "Next step" > "Next"; "Add to favorites" > "Favorite". Not over-descriptive: "Go to the next step of the process" is noise.
-- **No double negatives.** "Cancel subscription?" with a "Cancel" button is a trap. Use "Keep subscription" / "Cancel subscription".
-- **Errors say what happened and what to do**: "No internet connection. Check your Wi-Fi and try again." — not "Error 0x3F" or "Something went wrong".
-- **Sound human.** Short sentences, contractions ("don't", "you're"), second person, present tense. Dial up formality for banking/legal/enterprise personalities.
-- **Front-load the useful word.** "Payment failed — card declined" over "We're sorry, but unfortunately your transaction could not be…".
-- **Never lorem ipsum.** Write plausible real content; it changes layout decisions (long titles, real numbers, real names). For long articles, paste real text from the domain as a stand-in.
-- Labels: sentence case ("Email address"), no colons, no trailing periods; title case only for proper nouns and nav items if the brand style says so.
+Words on buttons, labels, empty states, errors, and dialogs are UI. Keep them clear, factual, and direct; for deeper copy editing and voice preservation, see [copy-sexyness](../../copy-sexyness/SKILL.md).
+
+- Use specific verb + object button labels ("Save changes", "Delete file") and avoid double negatives ("Keep subscription" / "Cancel subscription").
+- Write actionable errors that state what happened and how to recover; use sentence-case labels without colons or trailing periods.
+- Always design with plausible real content instead of lorem ipsum.
 
 ---
 
@@ -308,43 +302,38 @@ Personality is the thread that connects every asset choice. Decide it first; che
 
 ## Implementation tokens
 
-Set token roles before building components. Adapt these example values to the product. For timing and easing decisions, see [smoothness-sexyness](../../smoothness-sexyness/SKILL.md#motion-that-serves-the-task).
+Set token roles before building components. Adapt these example values to the product; replace `"Brand Sans"` with the chosen product typeface, use `--primary` (>= 4.5:1) for filled buttons and normal links, and reserve `--primary-ui` (>= 3:1) strictly for non-text icons, focus rings, and borders. For timing and easing decisions, see [smoothness-sexyness](../../smoothness-sexyness/SKILL.md#motion-that-serves-the-task).
 
 ```css
 :root {
-  /* type */
-  --font-sans: system-ui, sans-serif;
+  --font-sans: "Brand Sans", system-ui, sans-serif;
   --text-xs: 12px; --text-sm: 14px; --text-base: 16px; --text-lg: 18px;
-  --text-xl: 20px; --text-2xl: 24px; --text-3xl: 32px; --text-4xl: 40px; --text-5xl: 56px;
-  --leading-tight: 1.15; --leading-snug: 1.3; --leading-normal: 1.55;
+  --text-xl: 20px; --text-2xl: 24px; --text-3xl: 32px; --text-4xl: 40px;
+  --leading-tight: 1.2; --leading-snug: 1.25; --leading-normal: 1.5;
   --tracking-tight: -0.02em; --tracking-caps: 0.06em;
 
-  /* spacing (4/8 scale) */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px;
   --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px;
 
-  /* radius */
   --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-full: 999px;
 
-  /* color roles (light) — fill from your palette */
   --bg: #fcfcfd; --bg-subtle: #f4f5f7; --surface: #ffffff;
   --border: #e4e7ec; --border-strong: #cfd4dc;
+  --scrim: rgba(17,20,24,.55);
   --text: #14191f; --text-muted: #5b6573; --text-disabled: #9aa3ae;
-  --primary: #0c64d4; --primary-hover: #0a52ae; --primary-active: #084087;   /* filled buttons: white text passes 4.5:1 */
-  --primary-ui: #3e8ef4; --brand: #3e8ef4;                                   /* links, icons, rings, logo: >= 3:1 on white */
+  --primary: #0c64d4; --primary-hover: #0a52ae; --primary-active: #084087;
+  --primary-ui: #3e8ef4; --brand: #3e8ef4;
   --primary-subtle: #f1f7fd; --primary-subtle-text: #084087; --on-primary: #ffffff;
   --success: #1b743c; --success-ui: #27a555; --success-subtle: #f3fbf6; --success-text: #1b743c; --on-success: #ffffff;
   --warning: #f6a71d; --warning-ui: #b17307; --warning-subtle: #fdf9f1; --warning-text: #895905; --on-warning: #14191f;
   --danger:  #db2a24; --danger-ui:  #db2a24; --danger-subtle:  #fcf3f3; --danger-text:  #7b1814; --on-danger:  #ffffff;
   --info:    #0e7381; --info-ui:    #1294a6; --info-subtle:    #f2fbfd; --info-text:    #0e7381; --on-info:    #ffffff;
 
-  /* elevation (tinted, soft) */
-  --shadow-1: 0 1px 2px rgba(20,25,31,.06);
-  --shadow-2: 0 1px 2px rgba(20,25,31,.05), 0 4px 12px rgba(20,25,31,.08);
-  --shadow-3: 0 2px 4px rgba(20,25,31,.05), 0 12px 32px rgba(20,25,31,.12);
+  --shadow-1: 0 1px 2px rgba(27,32,39,.06);
+  --shadow-2: 0 1px 2px rgba(27,32,39,.05), 0 4px 12px rgba(27,32,39,.08);
+  --shadow-3: 0 2px 4px rgba(27,32,39,.05), 0 12px 32px rgba(27,32,39,.12);
   --shadow-primary: 0 8px 24px rgba(62,142,244,.30);
 
-  /* motion */
   --ease-out: cubic-bezier(.23,1,.32,1);
   --ease-in-out: cubic-bezier(.65,0,.35,1);
   --dur-fast: 150ms; --dur-base: 200ms; --dur-slow: 280ms;
@@ -352,6 +341,7 @@ Set token roles before building components. Adapt these example values to the pr
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0f1115; --bg-subtle: #161a20; --surface: #1b2028;
   --border: #2a313b; --border-strong: #3a4350;
+  --scrim: rgba(11,15,20,.65);
   --text: #e8eaee; --text-muted: #9aa3b2; --text-disabled: #5e6775;
   --primary: #5ea1f7; --primary-hover: #74b0f9; --primary-active: #4a90ee; --primary-ui: #8bbbf8;
   --primary-subtle: #172a44; --primary-subtle-text: #c0d8f6; --on-primary: #0b1526;
@@ -359,8 +349,21 @@ Set token roles before building components. Adapt these example values to the pr
   --warning: #f8ba4e; --warning-ui: #fad189; --warning-subtle: #372507; --warning-text: #fad189; --on-warning: #14191f;
   --danger:  #e56661; --danger-ui:  #ee9996; --danger-subtle:  #310d0c; --danger-text:  #ee9996; --on-danger:  #14191f;
   --info:    #59dced; --info-ui:    #91e7f3; --info-subtle:    #0a2f33; --info-text:    #91e7f3; --on-info:    #0b1526;
-  --shadow-1: none; --shadow-2: 0 0 0 1px rgba(255,255,255,.04); --shadow-3: 0 16px 48px rgba(0,0,0,.5);
+  --shadow-1: none; --shadow-2: 0 0 0 1px rgba(255,255,255,.04); --shadow-3: 0 16px 48px rgba(11,15,20,.5);
 }}
+:root[data-theme="dark"] {
+  --bg: #0f1115; --bg-subtle: #161a20; --surface: #1b2028;
+  --border: #2a313b; --border-strong: #3a4350;
+  --scrim: rgba(11,15,20,.65);
+  --text: #e8eaee; --text-muted: #9aa3b2; --text-disabled: #5e6775;
+  --primary: #5ea1f7; --primary-hover: #74b0f9; --primary-active: #4a90ee; --primary-ui: #8bbbf8;
+  --primary-subtle: #172a44; --primary-subtle-text: #c0d8f6; --on-primary: #0b1526;
+  --success: #6adc94; --success-ui: #9ce8b8; --success-subtle: #0f2f1a; --success-text: #9ce8b8; --on-success: #0b1526;
+  --warning: #f8ba4e; --warning-ui: #fad189; --warning-subtle: #372507; --warning-text: #fad189; --on-warning: #14191f;
+  --danger:  #e56661; --danger-ui:  #ee9996; --danger-subtle:  #310d0c; --danger-text:  #ee9996; --on-danger:  #14191f;
+  --info:    #59dced; --info-ui:    #91e7f3; --info-subtle:    #0a2f33; --info-text:    #91e7f3; --on-info:    #0b1526;
+  --shadow-1: none; --shadow-2: 0 0 0 1px rgba(255,255,255,.04); --shadow-3: 0 16px 48px rgba(11,15,20,.5);
+}
 @media (prefers-reduced-motion: reduce) { :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; } }
 ```
 

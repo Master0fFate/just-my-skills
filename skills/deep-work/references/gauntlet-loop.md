@@ -1,5 +1,10 @@
 # Gauntlet Loop
 
+Follow the shared operating rules, subagent guardrails (model/effort inheritance,
+no recursive invocation or nested spawning, concurrency/resource limits, and
+isolated single-writer edits), evidence rules, work records, and reporting
+standards in [SKILL.md](../SKILL.md).
+
 ## Set the bar
 
 Use the supplied benchmark or choose an inspectable real-world reference that
@@ -32,10 +37,11 @@ tool, and approval limits.
    with the same benchmark and criteria. Advance only after a pass. If a check
    is blocked, seek the missing evidence only within authorized scope.
 
-Use real subagents when the host supports them. The lead can build a slice, but
-cannot be its blind critic. If there is no isolated reviewer, run the available
-objective checks and label any same-context critique as self-review. Do not
-count it as a blind pass.
+Use real subagents when the host supports them, applying the shared subagent
+guardrails from `SKILL.md`. The lead can build a slice, but cannot be its blind
+critic. If there is no isolated reviewer, run the available objective checks
+and label any same-context critique as self-review. Do not count it as a blind
+pass.
 
 ## Finish
 

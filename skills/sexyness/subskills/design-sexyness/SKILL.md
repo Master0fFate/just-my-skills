@@ -1,11 +1,16 @@
 ---
 name: design-sexyness
-description: Top-tier UI/UX craft for anything a person will look at or click — web pages, app screens, dashboards, landing pages, forms, components, design systems, HTML/React/Tailwind/SwiftUI/Flutter code, Figma-style specs, or design critiques. Use whenever asked to build, style, redesign, polish, review, or critique an interface, or before writing front-end markup or styles, even if the user never says design or UX. Covers product direction, reference flows, visual and information architecture, components, and design review.
+description: >-
+  UI/UX craft for web pages, app screens, dashboards, landing pages, forms,
+  components, design systems, specs, and interface critiques. Covers product
+  direction, reference flows, visual and information architecture, components,
+  and design review.
+disable-model-invocation: true
 ---
 
-# design-sexyness
+# Design Sexyness
 
-Make interfaces **usable first, delightful second, and consistent throughout**. Design for the audience and their task, not a showcase thumbnail. The entrypoint owns visual and information architecture craft; follow the selective references and domain routes only when relevant.
+Make interfaces **usable first, delightful second, and consistent throughout**. Design for the audience and their task, not a showcase thumbnail. Follow the selective references and domain routes below only when relevant.
 
 ## 1. Mindset
 
@@ -42,7 +47,7 @@ For a new product surface or substantial redesign, use [product direction and re
 - Let content drive card and navigation structure; previews should contain the facts people need to decide what to open.
 - Empty states should explain what belongs there and offer a relevant next action when one exists.
 - Reserve image dimensions, use appropriate licensed assets and crops, and provide useful missing-image behavior. Avoid fabricated claims and decorative assets that compete with the task.
-- For a bounded custom scroll region, measure actual overflow on its scroll axis: below **3 CSS px**, prevent scrolling and scrollbars; at **3px or more**, enable native scrolling. Recalculate on size changes, respect platform scrollbar settings, and keep keyboard, touch, and wheel access. Reserve trailing space for content and focus ink; if that cannot be guaranteed, fix the layout or preserve native access. Do not hide unrelated horizontal overflow. See the [scroll threshold recipe](references/css-recipes.md#scroll-threshold).
+- For a bounded custom scroll region, suppress scrolling below **3 CSS px** of measured axis overflow and enable native scrolling at **3px or more**, recalculating on resize while keeping keyboard, touch, and wheel access, trailing space for content and focus ink, and unrelated horizontal overflow intact. See the [scroll threshold recipe](references/css-recipes.md#scroll-threshold).
 - The [20 named anti-template rules](references/visual-craft.md#anti-template-rules) are exclusions by default across all recipes. Exceptions require an explicit request or established brand requirement, never just a premium look; accessibility is non-negotiable.
 
 ## 4. Accessibility baseline
@@ -65,11 +70,14 @@ Read only the section needed; no full reference read is required for the common 
 - [Architecture](../architecture-sexyness/SKILL.md): system graceful degradation, liveness, deadlock freedom, and linearizability. Design owns the honest user-visible degraded experience above.
 - [Performance](../performance-sexyness/SKILL.md): measuring responsiveness-related latency and verifying performance rather than guessing.
 - [Code](../code-sexyness/SKILL.md): vacuously true claims and local concurrency. For realistic difficult input, use [UI data stress](../code-sexyness/references/ui-data-stress.md) to exercise actual components through existing fixture boundaries.
+- [Copy](../copy-sexyness/SKILL.md): UI copy, microcopy, and prose editing while preserving facts, uncertainty, and voice.
+- [Image generation](../imagegen-sexyness/SKILL.md): requested concept art or bitmap assets when imagery is needed.
 - [Accessibility](../accessibility-sexyness/SKILL.md): targeted accessibility work or conformance checks, separate from the baseline above.
+- [Website readiness](../website-readiness-sexyness/SKILL.md): scoped public-site launch checks (404s, metadata, indexing, forms, consent, analytics, contacts).
 
 For provenance only, see the [Design With Intent source notes](references/design-with-intent-sources.md).
 
-If present, `scripts/palette.py` generates tints, shades, tinted grays, and contrast checks from a primary color: `python3 scripts/palette.py "#3E8EF4"`. Otherwise use the manual palette method in the visual reference. Check actual foreground/background pairs, not just generated colors.
+If present, `scripts/palette.py` generates tints, shades, tinted grays, and contrast checks from a primary color: `python <skill-dir>/scripts/palette.py "#3E8EF4"`. Otherwise use the manual palette method in the visual reference. Check actual foreground/background pairs, not just generated colors.
 
 ## 6. Review checklist — run before shipping
 

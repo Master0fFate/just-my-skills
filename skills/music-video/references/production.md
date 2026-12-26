@@ -30,8 +30,7 @@ Do not scale up until:
 - Changes in the recording have meaningful visual responses; a continuous or uniformly quiet track sustains attention through subtle development rather than an invented peak.
 - Removing decorative overlays makes the idea no weaker.
 - Swapping in an unrelated recording would damage the visual logic.
-- In lyric-led work, featured phrases have visible environmental consequences driven by the same authored events as the type. Changing only the caption over an unchanged background loop fails.
-- For an energetic brief, at least two different lyric/environment actions read clearly at normal speed. Slow wallpaper, static plates with only a pan, flat random dots, muddy detail, or effects hiding small type fail the background-quality gate in [lyrics drive the world](lyric-worlds.md).
+- In lyric-led work, featured phrases have visible environmental consequences driven by the same authored events as the type, and energetic proofs pass the background-quality gates in [lyrics drive the world](lyric-worlds.md). Changing only the caption over an unchanged background loop fails.
 
 A failed gate means revise and review, not assign a fictional numerical quality score. A render that compiles but feels generic has failed the creative gate.
 
@@ -52,7 +51,7 @@ Review in order, with the recording, not just as isolated screenshots:
 - Identity: material, shape, space, and motion remain authored across different scenes.
 - Development: repeated choruses change meaning or state, not just effect intensity.
 - Focal hierarchy: the image survives at delivery size; text, if present, is readable and necessary.
-- Restraint: no persistent HUD, song metadata, beat dots, VU, chyron, fake labels, or stickers unless specifically requested or justified within the concept.
+- Restraint: no unrequested HUD, metadata overlays, or ornamental filler.
 - Ending: the final passage earns its place and preserves the recording's tail; no compulsory title card.
 
 If full audiovisual review is unavailable, report that limit. Do not replace listening with a claim that an energy curve proves the edit works.
@@ -61,11 +60,9 @@ If full audiovisual review is unavailable, report that limit. Do not replace lis
 
 Run the project typecheck. Inspect first/last frames, both sides of every cut, selected entrances, and consecutive frames around difficult motion. Verify direct seeking at nonzero global times, especially nested sequences and late-song audio reactivity.
 
-For lyric-led proofs, compare two authored actions at the same frame with identical particle seeds; the environment must change spatially. Temporarily hide the text to inspect that event, then restore it and verify the shared trigger and reading area. This checks a real coupling path rather than a promise in the direction document.
+For lyric-led proofs, run the two coupling diagnostics in [lyrics drive the world](lyric-worlds.md) to verify the environment responds geometrically and shares the trigger with the type.
 
-Check actual source playback once, source/output duration, missing assets, unwanted clipping, font readiness, wrong crops, black gaps, accidental double audio, and unintentional texture flicker. Deterministic animation can still contain unpleasant jitter; reproducible is not the same as comfortable.
-
-Avoid full-screen flashes and rapid contrast inversions by default. Small opacity, short duration, or a chosen flashes-per-second number does not certify safety. If intense flashing is explicitly part of the brief, use appropriate specialist assessment and offer a restrained alternative; do not claim medical safety.
+Check actual source playback once, source/output duration, missing assets, unwanted clipping, font readiness, wrong crops, black gaps, accidental double audio, and unintentional texture flicker. Follow the comfort rules in [visual effects](visual-effects.md) for any intense flashing or contrast inversions.
 
 ## 7. Render and delivery gate
 

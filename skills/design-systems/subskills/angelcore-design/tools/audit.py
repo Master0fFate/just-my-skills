@@ -79,24 +79,34 @@ def audit(root: Path = ROOT, require_reference: bool = False) -> dict:
         ratio = contrast(colors[c["boundary_token"]], colors[surface])
         check(f"Control contrast on {surface}", ratio >= c["boundary_min"], {"ratio": ratio, "minimum": c["boundary_min"]})
     for path in ("assets/angelcore.css", "examples/web/demo.css"):
-        source = (root / path).read_text()
+        source = (root / path).read_text(encoding="utf-8")
         declarations = re.findall(r"border-radius\s*:\s*([^;}]+)", source)
         check(f"Square radius declarations: {path}", all(x.strip() in ("0", "0px", "var(--ac-radius)") for x in declarations), declarations)
         check(f"No decorative effects in CSS: {path}", not re.search(r"(?:linear|radial|conic)-gradient\(|(?:backdrop-)?filter\s*:\s*(?!none)", source), "Static CSS check only")
         for value in set(re.findall(r"#[0-9a-fA-F]{6}\b", source)):
             check(f"Neutral declared hex: {path} {value}", value[1:3].lower() == value[3:5].lower() == value[5:7].lower())
-    art = (root / "assets/angelcore-art.css").read_text(encoding="utf-8")
+    art = re.sub(r"/\*.*?\*/", "", (root / "assets/angelcore-art.css").read_text(encoding="utf-8"), flags=re.S)
     declarations = re.findall(r"border-radius\s*:\s*([^;}]+)", art)
     check("Square radius declarations: assets/angelcore-art.css", all(x.strip() in ("0", "0px", "var(--ac-radius)") for x in declarations), declarations)
     stray_effects, stray_hex = [], []
+    cold_bodies = []
     for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", art):
         selector = selector.strip()
         if re.search(r"(?:linear|radial|conic)-gradient\(|(?:backdrop-)?filter\s*:\s*(?!none)", body) and not re.search(ART_SELECTOR, selector):
             stray_effects.append(selector)
         if any(v[1:3].lower() != v[3:5].lower() or v[3:5].lower() != v[5:7].lower() for v in re.findall(r"#[0-9a-fA-F]{6}\b", body)) and "data-ac-tint" not in selector:
             stray_hex.append(selector)
+        if re.search(r'\.ac\[data-ac-tint="cold"\]', selector):
+            cold_bodies.append(body)
     check("Light-layer effects stay on art selectors: assets/angelcore-art.css", not stray_effects, stray_effects)
     check("Non-neutral hex only inside tint rules: assets/angelcore-art.css", not stray_hex, stray_hex)
+    check("No descendant widget tint selector: assets/angelcore-art.css", not re.search(r"\.ac\s+\[data-ac-tint\b", art))
+    cold_tokens = tokens.get("tints", {}).get("cold", {})
+    cold_css = "\n".join(cold_bodies)
+    for name, value in cold_tokens.items():
+        if name.startswith("image_"):
+            continue
+        check(f"Art CSS matches cold tint token {name}", f"--ac-{name}: {value};" in cold_css, value)
     check("No bundled font files", not any(path.suffix.lower() in (".ttf", ".otf", ".woff", ".woff2") for path in root.rglob("*")))
     return result()
 
@@ -110,7 +120,7 @@ def main():
     text = json.dumps(report, indent=2) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(text)
+        args.output.write_text(text, encoding="utf-8")
     print(text, end="")
     return 0 if report["passed"] else 1
 

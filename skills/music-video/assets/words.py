@@ -41,15 +41,24 @@ def load_asr():
 
 
 def transcribe(asr, audio, line):
-    offset = line["start"] - PAD_BEFORE
-    clip = audio[int(offset * SAMPLE_RATE):int((line["end"] + PAD_AFTER) * SAMPLE_RATE)]
+    offset = max(0.0, line["start"] - PAD_BEFORE)
+    clip_end = min(len(audio) / SAMPLE_RATE, line["end"] + PAD_AFTER)
+    clip = audio[int(offset * SAMPLE_RATE):int(clip_end * SAMPLE_RATE)]
     prompt = asr.tokenizer.get_prompt_ids(line["text"], return_tensors="pt")
     result = asr(
         {"raw": clip, "sampling_rate": SAMPLE_RATE},
         return_timestamps="word",
         generate_kwargs={"language": LANGUAGE, "task": "transcribe", "prompt_ids": prompt},
     )
-    return [(normalize(c["text"]), offset + c["timestamp"][0], offset + c["timestamp"][1]) for c in result["chunks"]]
+    clip_dur = len(clip) / SAMPLE_RATE
+    chunks = []
+    for c in result["chunks"]:
+        ts_start, ts_end = c["timestamp"]
+        if ts_start is None:
+            continue
+        end_val = clip_dur if ts_end is None else ts_end
+        chunks.append((normalize(c["text"]), offset + ts_start, offset + max(ts_start, end_val)))
+    return chunks
 
 
 def match_words(known, heard):
@@ -111,11 +120,15 @@ def place_words(known, heard, pairs, lo, hi):
 
 def regularize(spans, lo, hi):
     count = len(spans)
+    if count == 0:
+        return []
+    hi = max(lo, hi)
+    min_step = min(MIN_WORD, (hi - lo) / count)
     cursor = lo
     fitted = []
     for i, (start, end) in enumerate(spans):
-        start = min(max(start, cursor), hi - MIN_WORD * (count - i))
-        end = min(max(end, start + MIN_WORD), hi - MIN_WORD * (count - i - 1))
+        start = min(max(start, cursor), hi - min_step * (count - i))
+        end = min(max(end, start + min_step), hi - min_step * (count - i - 1))
         fitted.append((start, end))
         cursor = end
     return fitted
@@ -132,7 +145,9 @@ def window(line):
 
 
 def align_line(asr, audio, line):
-    known = line["text"].split(" ")
+    known = line["text"].split()
+    if not known:
+        return [], False
     lo, hi = window(line)
     heard = transcribe(asr, audio, line)
     pairs = match_words(known, heard)
